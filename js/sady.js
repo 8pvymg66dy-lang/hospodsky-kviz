@@ -1,5 +1,5 @@
 // Sady otázek: kontrola, import (vlastní formát, původní formát v01, tabulka), export.
-import { cislo } from './jadro.js?v=2.1.2';
+import { cislo } from './jadro.js?v=2.2';
 
 export const id = () => Math.random().toString(36).slice(2, 10);
 export const prazdnaOtazka = (typ = 'abcd') => ({
@@ -37,6 +37,7 @@ function otazkaZ(x, kde) {
   const b = cele(x.body, 1, 20), l = cele(x.limit ?? x.timeLimit, 5, 600);
   if (b && b !== 1) o.body = b;
   if (l) o.limit = l;
+  if (t(x.kdy)) o.kdy = t(x.kdy, 40);
   if (t(x.poznamka)) o.poznamka = t(x.poznamka);
   if (t(x.vysvetleni)) o.vysvetleni = t(x.vysvetleni);
   if (bezpecnyObrazek(x.obrazek)) o.obrazek = x.obrazek;
@@ -52,10 +53,13 @@ export function zkontroluj(d) {
     okruhy: okruhy.map((o, i) => {
       const nazev = t(o.nazev || o.name, 60) || `${i + 1}. okruh`, ot = o.otazky || o.questions;
       if (!Array.isArray(ot) || !ot.length) throw Error(`Okruh „${nazev}“ nemá žádnou otázku`);
-      return { nazev, otazky: ot.map((x, j) => otazkaZ(x, `${nazev}, otázka ${j + 1}`)) };
+      return { nazev, ...(t(o.pribeh) && { pribeh: t(o.pribeh, 300) }), otazky: ot.map((x, j) => otazkaZ(x, `${nazev}, otázka ${j + 1}`)) };
     }),
   };
   if (d.rozstrel && t(d.rozstrel.text)) s.rozstrel = otazkaZ({ ...d.rozstrel, typ: 'odhad' }, 'Rozstřel');
+  // Závěr příběhu podle toho, kolik procent bodů tým získal.
+  const konce = [].concat(d.konce || []).filter((k) => k && t(k.text)).map((k) => ({ od: cislo(k.od) ?? 0, text: t(k.text, 200) })).sort((a, b) => b.od - a.od);
+  if (konce.length) s.konce = konce;
   return s;
 }
 

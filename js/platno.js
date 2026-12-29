@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.1.2';
-import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.1.2';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.2';
+import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.2';
 
 const P = $('.platno'), hlava = $('header', P), hl = $('main', P), kod = cistyKod(location.hash.slice(1));
 let S = null, pohled = 'auto', cislo = null, obrazky = {}, podpis = '', spoj = {}, K, zvuk = null;
@@ -23,12 +23,13 @@ const vstupenka = (text) => h('div', { class: 'vstup' }, vstup(), h('div', {}, h
 function listky(tymy, finale) {
   const n = tymy.length, sl = n <= 7 ? 1 : n <= 16 ? 2 : n <= 30 ? 3 : 4, fs = n <= 5 ? 4.6 : n <= 7 ? 3.9 : n <= 16 ? 3.4 : n <= 30 ? 2.6 : 2.1;
   const vzad = (i) => (finale ? (i < 3 ? (Math.min(n, 3) - i) * 1.6 : 0) : Math.min(i * .06, 1));
-  return h('div', { class: 'listky nastup', style: `--sl:${sl};--fs:${fs}vmin` }, tymy.map((t, i) => h('div', { class: 'listek', style: `--i:${vzad(i)}` }, h('span', { class: 'misto' }, t.misto + '.'), h('span', { class: 'jm' }, t.jm), sl < 3 && carky(t.b, sl === 1 ? 40 : 20), h('b', {}, t.b))));
+  return h('div', { class: 'listky nastup', style: `--sl:${sl};--fs:${finale && S.konce && n > 5 ? fs * .82 : fs}vmin` }, tymy.map((t, i) => h('div', { class: 'listek', style: `--i:${vzad(i)}` }, h('span', { class: 'misto' }, t.misto + '.'), h('span', { class: 'jm' }, t.jm), sl < 3 && carky(t.b, sl === 1 ? 40 : 20), h('b', {}, t.b))));
 }
 const sklenice = () => { const g = pullitr(); g.nastav(S.konec - Date.now(), S.celkem); g.addEventListener('vterina', (e) => { if (e.detail <= 5 && e.detail > 0) pip(660); if (e.detail === 0) pip(330, .7, .3); }); return g; };
 
 function otazka() {
   const o = S.ot, odhal = 'spravne' in S, ven = [];
+  if (o.kdy && !S.rozstrel) ven.push(h('p', { class: 'kdy' }, o.kdy));
   ven.push(h('div', { class: 'zadani' }, S.faze === 'otazka' && sklenice(), h('h1', { class: o.text.length > 90 || o.obr ? 'dlouha' : '' }, o.text), o.obr && obrazky[o.k] && h('img', { class: 'fotka', src: obrazky[o.k], alt: '' })));
   if (o.typ === 'abcd') ven.push(h('div', { class: 'mrizka' + (odhal ? ' odhal' : '') }, o.moznosti.map((m, i) => h('div', { class: odhal && S.spravne === i ? 'dobre' : '' }, h('span', { class: 'tacek' }, 'ABCDEF'[i]), m, S.pocty && h('span', { class: 'pocet' }, S.pocty[i] + '×')))));
   else if (odhal) {
@@ -48,10 +49,10 @@ function obsah() {
   if (S.pauza) return [h('h1', { class: 'obr' }, S.pauza.text), h('p', { class: 'velka', id: 'pauza' }, '')];
   switch (S.faze) {
     case 'lobby': return [vstupenka(S.nazev)];
-    case 'okruh': return [h('p', { class: 'velka tlum' }, `${S.okruh.i + 1}. okruh z ${S.okruh.z}`), h('h1', { class: 'obr' }, S.okruh.nazev), h('p', { class: 'velka' }, `Ve hře je ${bodu(S.okruh.bodu)}.${S.zolik ? ' Teď můžete v telefonu vsadit žolíka, body se zdvojnásobí.' : ''}`), h('div', { class: 'jmena', id: 'zolici' })];
+    case 'okruh': return [h('p', { class: 'velka tlum' }, `${S.okruh.i + 1}. okruh z ${S.okruh.z}`), h('h1', { class: 'obr' }, S.okruh.nazev), S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh), h('p', { class: 'velka' }, `Ve hře je ${bodu(S.okruh.bodu)}.${S.zolik ? ' Teď můžete v telefonu vsadit žolíka, body se zdvojnásobí.' : ''}`), h('div', { class: 'jmena', id: 'zolici' })];
     case 'tabulka': return [h('h1', {}, 'Průběžné pořadí'), listky(S.tymy)];
     case 'scitani': return [h('h1', { class: 'obr' }, 'Sčítáme čárky…')];
-    case 'finale': return [h('h1', {}, 'Konečné pořadí'), listky(S.tymy, true)];
+    case 'finale': return [h('h1', {}, 'Konečné pořadí'), listky(S.tymy, true), S.konce && S.tymy.length > 0 && S.tymy.length <= 16 && h('p', { class: 'pribeh' }, `${S.tymy[0].jm}: ${S.konce[S.tymy[0].k]}`)];
     default: return otazka();
   }
 }

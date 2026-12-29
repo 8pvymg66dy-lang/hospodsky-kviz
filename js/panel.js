@@ -1,5 +1,5 @@
 // Ovládání hry. Stejný panel používá správce i moderátor na telefonu.
-import { h, pullitr, jistota, bodu } from './ui.js?v=2.1.2';
+import { h, pullitr, jistota, bodu } from './ui.js?v=2.2';
 
 const FAZE = { lobby: 'Týmy se přihlašují', okruh: 'Úvod okruhu', otazka: 'Odpovídá se', stop: 'Odpovědi uzavřené', odhaleni: 'Správná odpověď je venku', kontrola: 'Procházíme odpovědi', tabulka: 'Průběžné pořadí', scitani: 'Sčítání', finale: 'Konec, vítěz vyhlášen' };
 let otevrene = {};
@@ -17,6 +17,8 @@ export function panel(el, M, posli) {
     h('div', { class: 'ted' },
       h('p', { class: 'tlum' }, [S.pauza ? `Pauza: ${S.pauza.text}` : FAZE[S.faze], S.okruh && !S.rozstrel && `okruh ${S.okruh.i + 1}/${S.okruh.z}`, ot && (S.rozstrel ? 'rozstřel' : `otázka ${ot.i + 1}/${S.okruh.otazek}`)].filter(Boolean).join(', ')),
       h('div', { class: 'zadani' }, sklo, h('h2', {}, ot ? ot.text : S.okruh && S.faze === 'okruh' ? S.okruh.nazev : S.nazev)),
+      !ot && S.faze === 'okruh' && S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh),
+      ot?.kdy && !S.rozstrel && h('p', { class: 'kdy' }, ot.kdy),
       ot && h('div', { class: 'spravne' }, h('b', {}, M.spravne), M.poznamka && h('p', {}, 'Poznámka: ' + M.poznamka), M.vysvetleni && h('p', {}, M.vysvetleni)),
       ot && h('p', {}, `Odpovědělo ${od} z ${ma}.`, S.faze === 'otazka' && neodp.length > 0 && neodp.length <= 6 ? ` Čeká se na: ${neodp.join(', ')}.` : ''),
       S.faze === 'lobby' && h('p', {}, `Přihlášeno: ${S.tymy.length}`),

@@ -71,3 +71,7 @@ label { display: grid; gap: .3rem; font-weight: 600; } .rada { display: flex; ga
 .demo { padding: 1rem 1.4rem 2rem; max-width: 110rem; margin: 0 auto; display: grid; gap: 1rem; } .demo > header { display: flex; gap: .6rem 1.4rem; align-items: center; flex-wrap: wrap; } .demo > header p { flex: 1 1 22rem; }
 .demo .stul { display: grid; grid-template-columns: minmax(0, 1fr) 21rem 21rem; gap: 1.2rem; align-items: start; } .demo figure { margin: 0; display: grid; gap: .4rem; } .demo figcaption { font-weight: 700; } .demo iframe { width: 100%; border: 0; border-radius: 10px; background: var(--lahev2); outline: 2px solid var(--lahev3); } .demo .f-platno iframe { aspect-ratio: 16/9; } .demo .f-mobil iframe { height: 43rem; } .demo .f-sprava iframe { height: 34rem; } .demo .vlevo { display: grid; gap: 1.2rem; }
 @media (max-width: 1150px) { .demo .stul { grid-template-columns: 1fr 1fr; } .demo .vlevo { grid-column: 1 / -1; } } @media (max-width: 640px) { .demo .stul { grid-template-columns: 1fr; } .demo { padding: .8rem; } }
+
+/* příběhové sady */
+.kdy { color: var(--pivo); font-weight: 700; } .pribeh { font-size: 1.12rem; line-height: 1.45; max-width: 60ch; }
+.platno .kdy { font-size: 4.4vmin; } .platno .pribeh { font-size: 4.2vmin; line-height: 1.3; max-width: none; }

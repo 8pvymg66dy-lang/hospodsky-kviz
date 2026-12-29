@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.1.2';
-import { h, $, pullitr, carky, bdeni, bodu, cisloCz, hlaska, DEMO } from './ui.js?v=2.1.2';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.2';
+import { h, $, pullitr, carky, bdeni, bodu, cisloCz, hlaska, DEMO } from './ui.js?v=2.2';
 
 const hlava = $('.hrac > header'), hl = $('.hrac main');
 const kod = cistyKod(location.hash.slice(1));
@@ -42,7 +42,7 @@ const potvrzeni = (k) => h('p', { role: 'status' }, moje[k] === undefined ? '' :
 
 function otazka() {
   const o = S.ot, hraje = !S.rozstrel || S.rozstrel.includes(ja.id), otevreno = S.faze === 'otazka' && hraje, m = moje[o.k];
-  const ven = [h('p', { class: 'tlum' }, S.rozstrel ? 'Rozstřel o první místo' : `${S.okruh.nazev}, otázka ${o.i + 1} z ${S.okruh.otazek}${o.body > 1 ? `, za ${bodu(o.body)}` : ''}`)];
+  const ven = [h('p', { class: 'tlum' }, S.rozstrel ? 'Rozstřel o první místo' : `${S.okruh.nazev}, otázka ${o.i + 1} z ${S.okruh.otazek}${o.body > 1 ? `, za ${bodu(o.body)}` : ''}`), o.kdy && !S.rozstrel && h('p', { class: 'kdy' }, o.kdy)];
   let sklo; if (S.faze === 'otazka') { sklo = pullitr(); sklo.nastav(S.konec - Date.now(), S.celkem); }
   ven.push(h('div', { class: 'zadani' }, sklo, h('h2', {}, o.text)));
   if (o.obr) ven.push(obrazky[o.k] ? h('img', { class: 'fotka', src: obrazky[o.k], alt: 'Obrázek k otázce' }) : h('p', { class: 'tlum' }, 'Načítám obrázek…'));
@@ -72,12 +72,12 @@ function obsah() {
     case 'lobby': return [h('h1', {}, 'Jste ve hře'), h('p', {}, 'Otázky uvidíte tady i na plátně. Za chvíli začínáme.'), h('p', { class: 'tlum' }, 'Kdyby se vybil telefon, na jiném se přihlásíte stejným názvem a PINem ', h('b', {}, ja.pin), '.')];
     case 'okruh': {
       const vsazen = ja.zolik;
-      return [h('p', { class: 'tlum' }, `${S.okruh.i + 1}. okruh z ${S.okruh.z}`), h('h1', {}, S.okruh.nazev), h('p', {}, `Otázek: ${S.okruh.otazek}. Ve hře je ${bodu(S.okruh.bodu)}.`),
+      return [h('p', { class: 'tlum' }, `${S.okruh.i + 1}. okruh z ${S.okruh.z}`), h('h1', {}, S.okruh.nazev), S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh), h('p', {}, `Otázek: ${S.okruh.otazek}. Ve hře je ${bodu(S.okruh.bodu)}.`),
         S.zolik && (vsazen === S.okruh.i ? h('p', {}, h('b', {}, 'Žolík vsazen. V tomto okruhu máte body dvakrát.')) : vsazen === null && [h('p', {}, 'Věříte si? Žolík zdvojnásobí body z celého okruhu. Máte jen jednoho.'), h('button', { onclick: () => K.posli({ t: 'zolik' }) }, 'Vsadit žolíka na tento okruh')])];
     }
     case 'tabulka': return [h('h1', {}, 'Průběžné pořadí'), tabulka()];
     case 'scitani': return [h('h1', {}, 'Sčítáme čárky'), h('p', {}, 'Sledujte plátno.')];
-    case 'finale': { const m = S.tymy.find((t) => t.id === ja.id); return [h('h1', {}, m.misto === 1 ? 'Vyhráli jste!' : `Konečné ${m.misto}. místo`), tabulka()]; }
+    case 'finale': { const m = S.tymy.find((t) => t.id === ja.id); return [h('h1', {}, m.misto === 1 ? 'Vyhráli jste!' : `Konečné ${m.misto}. místo`), S.konce && h('p', { class: 'pribeh' }, S.konce[m.k]), tabulka()]; }
     default: return otazka();
   }
 }

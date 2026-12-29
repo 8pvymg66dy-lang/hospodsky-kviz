@@ -77,3 +77,18 @@ test('import: ukázka, původní formát, tabulka, chyby', () => {
   assert.equal(o[0].otazky[0].moznosti[o[0].otazky[0].spravne], 'Já'); assert.equal(o[0].otazky[1].typ, 'odhad'); assert.equal(o[1].otazky[0].spravne.length, 2);
   assert.throws(() => importuj('{"okruhy":[{"nazev":"N","otazky":[{"text":"t","moznosti":["a","b"]}]}]}'), /N, otázka 1/);
 });
+
+test('příběhová sada: rok a příběh se ukážou, konec podle bodů, odpověď předem neunikne', () => {
+  const s = importuj(readFileSync(new URL('../sady/zivot.json', import.meta.url), 'utf8'));
+  assert.equal(s.okruhy.flatMap((o) => o.otazky).length, 21); assert.equal(s.konce.length, 4);
+  const G = J.novaHra(s), a = J.prihlas(G, 'c1', 'Alfa').id, b = J.prihlas(G, 'c2', 'Beta').id;
+  dal(G); assert.match(J.verejny(G, 0).okruh.pribeh, /Jarda/);
+  while (G.faze !== 'finale') {
+    if (G.faze === 'otazka') {
+      const S = J.verejny(G, 0), ot = J.otazka(G); if (!G.rozstrel) assert.ok(S.ot.kdy);
+      assert.ok(!('spravne' in S) && !('konce' in S)); J.odpovez(G, a, J.klic(G), [].concat(ot.spravne)[0], 1);
+    }
+    dal(G);
+  }
+  const t = Object.fromEntries(J.verejny(G, 0).tymy.map((x) => [x.id, x.k])); assert.deepEqual([t[a], t[b]], [0, 3]);
+});

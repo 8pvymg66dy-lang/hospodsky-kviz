@@ -240,14 +240,19 @@ export function verejny(G, ted) {
     })),
   };
   if (tajne) S.tymy.sort((a, b) => a.jm.localeCompare(b.jm, 'cs'));
+  if (G.faze === 'finale' && G.sada.konce) {
+    const celkem = G.sada.okruhy.flatMap((o) => o.otazky).reduce((a, x) => a + (x.body || 1), 0), z = G.sada.konce;
+    S.konce = z.map((k) => k.text);
+    for (const t of S.tymy) { const i = z.findIndex((k) => (t.b / celkem) * 100 >= k.od); t.k = i < 0 ? z.length - 1 : i; }
+  }
   if (G.pauza) S.pauza = { text: G.pauza.text, zbyva: G.pauza.do ? Math.max(0, G.pauza.do - ted) : null };
   if (G.faze !== 'lobby') {
     const o = okruh(G);
-    S.okruh = { i: G.o, z: G.sada.okruhy.length, nazev: o.nazev, otazek: o.otazky.length, bodu: o.otazky.reduce((a, x) => a + (x.body || 1), 0) };
+    S.okruh = { ...(G.faze === 'okruh' && { pribeh: o.pribeh }), i: G.o, z: G.sada.okruhy.length, nazev: o.nazev, otazek: o.otazky.length, bodu: o.otazky.reduce((a, x) => a + (x.body || 1), 0) };
   }
   if (['otazka', 'stop', 'odhaleni', 'kontrola'].includes(G.faze)) {
     const ot = otazka(G), k = klic(G);
-    S.ot = { k, i: G.q, typ: ot.typ, text: ot.text, moznosti: ot.moznosti, jednotka: ot.jednotka, body: ot.body || 1, obr: !!ot.obrazek };
+    S.ot = { k, i: G.q, typ: ot.typ, kdy: ot.kdy, text: ot.text, moznosti: ot.moznosti, jednotka: ot.jednotka, body: ot.body || 1, obr: !!ot.obrazek };
     if (G.rozstrel) S.rozstrel = G.rozstrel;
     if (G.faze === 'otazka') { S.zbyva = Math.max(0, G.konec - ted); S.celkem = Math.max(limitOt(G), G.konec - G.start); }
     if (G.faze === 'odhaleni' || G.faze === 'kontrola') {

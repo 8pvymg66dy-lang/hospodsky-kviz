@@ -1,0 +1,321 @@
+{
+ "nazev": "Jardův život: od kapesného po důchod",
+ "okruhy": [
+  {
+   "nazev": "Kapesné",
+   "pribeh": "Dnes jste všichni Jarda, narozený v červnu 1945. Prožijete jeho život od prvního kapesného po poslední důchod. Jarda je vymyšlený, čísla jsou skutečná.",
+   "otazky": [
+    {
+     "typ": "abcd",
+     "kdy": "1953, 7 let",
+     "text": "Babička vám dala kapesné, stokorunu ve starých penězích. Od 1. června 1953 platí měnová reforma a hotovost do 300 Kčs se mění v poměru 5 : 1. Kolik nových korun máte?",
+     "moznosti": [
+      "2 Kčs",
+      "20 Kčs",
+      "50 Kčs",
+      "100 Kčs"
+     ],
+     "spravne": 1,
+     "vysvetleni": "Těsně před reformou prezident Zápotocký lidi ujišťoval, že měna je pevná.",
+     "poznamka": "Zdroj: Seznam Zprávy, ČT24 (měnová reforma 1953)",
+     "limit": 40
+    },
+    {
+     "typ": "odhad",
+     "kdy": "1953, 7 let",
+     "text": "Děda má doma v hotovosti 3 000 Kčs. Prvních 300 se mění 5 : 1, zbytek 50 : 1. Kolik nových korun dostane?",
+     "spravne": 114,
+     "jednotka": "Kčs",
+     "vysvetleni": "60 korun za první tři stovky a 54 korun za zbytek. Vklady na knížkách se přepočítávaly mírněji.",
+     "poznamka": "Zdroj: výpočet z kurzů reformy 1953",
+     "limit": 60
+    },
+    {
+     "typ": "odhad",
+     "kdy": "1960, 15 let",
+     "text": "Jdete do učení. Kolik korun hrubého měsíčně tehdy byla průměrná mzda?",
+     "spravne": 1303,
+     "jednotka": "Kčs",
+     "vysvetleni": "Úřední statistika začíná rokem 1955, kdy to bylo 1 192 korun. Za pět let tedy přibylo asi sto korun.",
+     "poznamka": "Zdroj: ČSÚ, časová řada mezd"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "1965, 20 let",
+     "text": "Co podle úřední statistiky udělaly ceny za deset let od roku 1955?",
+     "moznosti": [
+      "Zdvojnásobily se",
+      "Vzrostly o čtvrtinu",
+      "Vzrostly o desetinu",
+      "Klesly asi o 8 %"
+     ],
+     "spravne": 3,
+     "vysvetleni": "Ceny určoval stát. Když něco chybělo, nepoznalo se to na ceně, ale na frontě.",
+     "poznamka": "Zdroj: ČSÚ, index spotřebitelských cen 1956–1965 (součin, vychází 0,917)"
+    }
+   ]
+  },
+  {
+   "nazev": "Výplata, svatba, auto",
+   "pribeh": "Máte po vojně, první výplaty a velké plány. Peněz není moc, ale ani není moc za co je utratit.",
+   "otazky": [
+    {
+     "typ": "abcd",
+     "kdy": "1970, 25 let",
+     "text": "Úspory nosíte do spořitelny na vkladní knížku bez výpovědní lhůty. Kolik procent ročně nese?",
+     "moznosti": [
+      "Nic",
+      "2 %",
+      "6 %",
+      "10 %"
+     ],
+     "spravne": 1,
+     "vysvetleni": "S roční výpovědní lhůtou to byla 4 %.",
+     "poznamka": "Zdroj: Seznam Zprávy (vkladní knížky za socialismu)"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "1973, 28 let",
+     "text": "Ženíte se. Mladí manželé si nově mohou výhodně půjčit až 30 000 Kčs. Kolik průměrných hrubých mezd to je?",
+     "moznosti": [
+      "Asi 4",
+      "Asi 8",
+      "Asi 14",
+      "Asi 30"
+     ],
+     "spravne": 2,
+     "vysvetleni": "Průměrná mzda byla 2 164 Kčs. Oběma manželům nesmělo být víc než třicet, stihli jste to.",
+     "poznamka": "Zdroj: zákon/nařízení č. 14/1973 Sb., mzdy ČSÚ"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "1975, 30 let",
+     "text": "Narodilo se vám první dítě. O kolik vám stát sníží dluh z novomanželské půjčky?",
+     "moznosti": [
+      "O 500 Kčs",
+      "O 10 000 Kčs",
+      "Odpustí ho celý",
+      "O 2 000 Kčs"
+     ],
+     "spravne": 3,
+     "vysvetleni": "Za každé další dítě to byly 4 000 Kčs.",
+     "poznamka": "Zdroj: předpis č. 14/1973 Sb., § 4"
+    },
+    {
+     "typ": "odhad",
+     "kdy": "1977, 32 let",
+     "text": "Rodina chce auto. Nejlevnější Trabant stojí 36 500 Kčs. Kolik průměrných hrubých mezd to je?",
+     "spravne": 14.8,
+     "jednotka": "mezd",
+     "vysvetleni": "Průměrná mzda byla 2 462 Kčs. A to jste ještě museli auto sehnat.",
+     "poznamka": "Zdroj: E15 (ceník Mototechny 1977), mzdy ČSÚ"
+    }
+   ]
+  },
+  {
+   "nazev": "Divoká devadesátá",
+   "pribeh": "Je po revoluci, vám je přes čtyřicet a všichni najednou podnikají. Kdo neriskuje, jako by nebyl. Kdo riskuje, často taky ne.",
+   "otazky": [
+    {
+     "typ": "odhad",
+     "kdy": "1991, 46 let",
+     "text": "Stát uvolnil ceny. O kolik procent za jediný rok vzrostly?",
+     "spravne": 56.6,
+     "jednotka": "%",
+     "vysvetleni": "Průměrná mzda po odečtení inflace zároveň klesla zhruba o čtvrtinu.",
+     "poznamka": "Zdroj: ČSÚ, inflace 1991; index reálné mzdy 73,7"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "1992, 47 let",
+     "text": "Kupónová knížka se známkou vás vyšla na 1 035 Kčs. Jakou část průměrné hrubé mzdy to tehdy bylo?",
+     "moznosti": [
+      "Asi pětinu",
+      "Asi polovinu",
+      "Skoro celou",
+      "Asi dvacetinu"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Průměrná mzda byla 4 644 Kčs. Kupóny v první vlně použilo 8,5 milionu lidí.",
+     "poznamka": "Zdroj: ČT24, Finex, mzdy ČSÚ"
+    },
+    {
+     "typ": "text",
+     "kdy": "1992, 47 let",
+     "text": "Harvardské fondy lákaly držitele kupónů na „jistotu…“ Čeho? Stačí jedno slovo.",
+     "spravne": [
+      "desetinásobku",
+      "desetinásobek",
+      "desetinásobná",
+      "10násobku",
+      "desateronásobku"
+     ],
+     "vysvetleni": "Podle ČT z fondů zmizelo 16 miliard korun. Vysoký výnos a jistota spolu nechodí.",
+     "poznamka": "Uznat i „desetinásobného zisku“. Zdroj: ČT24"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "1998, 53 let",
+     "text": "Index pražské burzy začínal v dubnu 1994 na 1 000 bodech. Kolik měl na dně v říjnu 1998?",
+     "moznosti": [
+      "920 bodů",
+      "740 bodů",
+      "316 bodů",
+      "95 bodů"
+     ],
+     "spravne": 2,
+     "vysvetleni": "Kdo vložil na začátku a na dně prodal, přišel asi o dvě třetiny. Dividendy index nepočítá.",
+     "poznamka": "Zdroj: index PX, burza Praha (Wikipedie)"
+    }
+   ]
+  },
+  {
+   "nazev": "Finiš před důchodem",
+   "pribeh": "Děti jsou z domu a důchod na dohled. Teď se ukáže, kdo si něco odložil, a hlavně kam.",
+   "otazky": [
+    {
+     "typ": "abcd",
+     "kdy": "2003, 58 let",
+     "text": "V obchodě máte pocit, že všechno zdražuje. Jaká byla ale v roce 2003 průměrná inflace?",
+     "moznosti": [
+      "0,1 %",
+      "2,8 %",
+      "5,6 %",
+      "10,7 %"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Nejnižší roční inflace od vzniku samostatné České republiky.",
+     "poznamka": "Zdroj: ČSÚ, průměrná roční míra inflace"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "2006, 61 let",
+     "text": "V kolika letech má Jarda, muž narozený v roce 1945, nárok na řádný starobní důchod?",
+     "moznosti": [
+      "V 60 letech",
+      "V 65 letech",
+      "V 63 letech",
+      "V 61 letech a 8 měsících"
+     ],
+     "spravne": 3,
+     "vysvetleni": "Tedy v únoru 2007. U mužů se tehdy hranice posouvala o dva měsíce s každým ročníkem.",
+     "poznamka": "Zdroj: ČSSZ, Příručka budoucího důchodce 2009"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "2007, 62 let",
+     "text": "Soused koupil akcie z indexu PX na dně v říjnu 1998 a držel je do konce roku 2007. Kolikrát víc měl?",
+     "moznosti": [
+      "Skoro 2×",
+      "Skoro 6×",
+      "Skoro 3×",
+      "Skoro 12×"
+     ],
+     "spravne": 1,
+     "vysvetleni": "Index vyrostl z 316 na 1 815 bodů. Trefit dno je ale štěstí, ne plán.",
+     "poznamka": "Zdroj: index PX, bez dividend a poplatků"
+    },
+    {
+     "typ": "odhad",
+     "kdy": "2008, 63 let",
+     "text": "Přišla světová krize. O kolik procent spadl index pražské burzy za rok 2008?",
+     "spravne": 52.7,
+     "jednotka": "%",
+     "vysvetleni": "Kdo peníze zrovna potřeboval, prodával za půlku. Na nejbližší roky je lepší mít peníze jinde než v akciích.",
+     "poznamka": "Zdroj: burza Praha, výsledky 2008 (858,2 bodu, −52,72 %)"
+    }
+   ]
+  },
+  {
+   "nazev": "Jarda v penzi",
+   "pribeh": "Hodinky od kolegů, první důchod a konečně čas na hospodu. Zbývá otázka, jestli peníze vydrží stejně dlouho jako vy.",
+   "otazky": [
+    {
+     "typ": "odhad",
+     "kdy": "Konec roku 2007, 62 let",
+     "text": "Kolik korun měsíčně byl tehdy průměrný starobní důchod?",
+     "spravne": 8747,
+     "jednotka": "Kč",
+     "vysvetleni": "Jarda je průměrný, takže počítejte s ním. Kdo si nic neodložil, žil jen z toho.",
+     "poznamka": "Zdroj: ČSSZ, sólo starobní důchod k 31. 12. 2007"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "2022, 77 let",
+     "text": "Energie i jídlo letí nahoru. Jaká byla průměrná inflace za rok 2022?",
+     "moznosti": [
+      "7,9 %",
+      "11,4 %",
+      "15,1 %",
+      "21,3 %"
+     ],
+     "spravne": 2,
+     "vysvetleni": "Nejvyšší od roku 1993, kdy ceny vzrostly o 20,8 %.",
+     "poznamka": "Zdroj: ČSÚ"
+    },
+    {
+     "typ": "odhad",
+     "kdy": "2025, 80 let",
+     "text": "V obálce doma leží od roku 2007 sto tisíc korun. Kolik z nich zbylo, když se počítá, co se za ně dá koupit?",
+     "spravne": 55000,
+     "jednotka": "Kč",
+     "vysvetleni": "Ceny mezi roky 2007 a 2025 vzrostly asi o 82 %. V obálce je pořád sto tisíc, nákup je skoro poloviční.",
+     "poznamka": "Zdroj: výpočet z ročních inflací ČSÚ 2008–2025 (55 009 Kč)",
+     "limit": 45
+    },
+    {
+     "typ": "abcd",
+     "kdy": "2026, 81 let",
+     "text": "Volá „bankéř“: váš účet je napadený, převeďte peníze na bezpečný účet. Co uděláte?",
+     "moznosti": [
+      "Převedu je, spěchá to",
+      "Nadiktuju mu kód z SMS",
+      "Nainstaluju program, který radí",
+      "Zavěsím a zavolám do banky sám"
+     ],
+     "spravne": 3,
+     "vysvetleni": "Průměrná škoda okradeného klienta byla za prvních sedm měsíců roku 2026 přes 30 tisíc korun.",
+     "poznamka": "Zdroj: Česká bankovní asociace, září 2026 (30 335 Kč)"
+    },
+    {
+     "typ": "abcd",
+     "kdy": "Listopad 2026, 81 let",
+     "text": "Přišel poslední důchod. Průměr je dnes 21 814 Kč. Kolikrát víc než na konci roku 2007?",
+     "moznosti": [
+      "Asi 1,2×",
+      "Asi 1,7×",
+      "Asi 2,5×",
+      "Asi 4×"
+     ],
+     "spravne": 2,
+     "vysvetleni": "Ceny za tu dobu stouply asi 1,9×. Průměrný důchod tedy inflaci utekl, peníze v obálce ne.",
+     "poznamka": "Zdroj: ČSSZ, sólo starobní důchod k září 2026",
+     "body": 2
+    }
+   ]
+  }
+ ],
+ "rozstrel": {
+  "text": "Jarda bral důchod od února 2007 do listopadu 2026 včetně. Kolik měsíčních důchodů dostal?",
+  "spravne": 238,
+  "jednotka": "důchodů"
+ },
+ "konce": [
+  {
+   "od": 60,
+   "text": "Váš Jarda dožil v klidu. Byt splacený, rezerva v bance a vnoučatům zbylo na start."
+  },
+  {
+   "od": 40,
+   "text": "Váš Jarda vyšel. K důchodu si přidával z úspor, jen na chalupu už nedošlo."
+  },
+  {
+   "od": 20,
+   "text": "Váš Jarda žil od důchodu k důchodu. Pár chyb z devadesátek už nedohnal."
+  },
+  {
+   "od": 0,
+   "text": "Váš Jarda věřil, že to nějak dopadne. Kupóny zmizely, obálku sežrala inflace, ale historky má nejlepší."
+  }
+ ]
+}

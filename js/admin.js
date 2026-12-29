@@ -1,22 +1,26 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.1.2';
-import * as J from './jadro.js?v=2.1.2';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.1.2';
-import { panel } from './panel.js?v=2.1.2';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.1.2';
-import { POVOLENE_KODY } from '../config.js?v=2.1.2';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.1.2';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.2';
+import * as J from './jadro.js?v=2.2';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.2';
+import { panel } from './panel.js?v=2.2';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.2';
+import { POVOLENE_KODY } from '../config.js?v=2.2';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.2';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
+const VERZE = new URL(import.meta.url).searchParams.get('v') || '';
 const trezor = DEMO ? demoTrezor() : await odemkni($('#obsah'), POVOLENE_KODY.length > 0);
 const { cti, uloz } = trezor;
 let sady = cti('sady', null), nast = { ...J.VYCHOZI_NASTAVENI, ...cti('nastaveni', {}) }, klice = cti('klice', null);
 let G = cti('hra', null); if (G) { G.sada = cti('hra.sada', null); if (!G.sada) G = null; }
 let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = {}, naposled = {}, posledniStav = 0, odeslanyObr = null;
 
-if (!sady) {
-  sady = [];
-  for (const n of DEMO ? ['demo'] : ['demo', 'ukazka']) try { sady.push({ ...zkontroluj(await (await fetch(`sady/${n}.json`)).json()), id: n }); } catch {}
-  uloz('sady', sady);
+// Vestavěné sady se přidají jednou. Kdo si některou smaže, tomu se nevrátí, ale nové sady dostane i stará správa.
+{
+  const VESTAVENE = DEMO ? ['demo', 'zivot'] : ['demo', 'ukazka', 'zivot'];
+  const mam = sady ? cti('vestavene', ['demo', 'ukazka']) : [], nove = VESTAVENE.filter((n) => !mam.includes(n));
+  sady ||= [];
+  for (const n of nove) try { if (!sady.some((s) => s.id === n)) sady.push({ ...zkontroluj(await (await fetch(`sady/${n}.json?v=${VERZE}`)).json()), id: n }); mam.push(n); } catch {}
+  if (nove.length) { await uloz('sady', sady); await uloz('vestavene', mam); }
 }
 if (!klice) uloz('klice', (klice = await noveKlice()));
 
@@ -144,7 +148,7 @@ function kresliEditor(otevri) {
   const popisek = (t, e) => h('label', {}, t, e);
   const posun = (pole, i, o) => { const [x] = pole.splice(i, 1); pole.splice(i + o, 0, x); };
   const telo = (o, okr, i) => {
-    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
+    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'kdy', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
     const foto = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => { try { o.obrazek = await zmensi(e.target.files[0]); znovu(o); } catch { hlaska('Obrázek se nepodařilo načíst', true); } } });
     return h('div', { class: 'telo' },
       popisek('Otázka', h('textarea', { value: o.text, maxlength: 400, oninput: (e) => { o.text = e.target.value; ul(); } })),
@@ -152,6 +156,7 @@ function kresliEditor(otevri) {
       o.typ === 'text' && popisek('Správná odpověď, další uznávané odděl lomítkem', h('input', { value: o.spravne.join(' / '), oninput: (e) => { o.spravne = e.target.value.split('/').map((x) => x.trim()); ul(); } })),
       o.typ === 'odhad' && h('div', { class: 'male' }, popisek('Správné číslo', vstup(o, 'spravne', { inputmode: 'decimal' })), popisek('Jednotka', vstup(o, 'jednotka', { vol: true, placeholder: 'm, kg, Kč…' }))),
       h('div', { class: 'male' }, popisek('Typ', typ), popisek('Body', vstup(o, 'body', { type: 'number', min: 1, max: 20, placeholder: '1', vol: true })), popisek('Čas v sekundách', vstup(o, 'limit', { type: 'number', min: 5, max: 600, placeholder: String(nast.limit), vol: true }))),
+      popisek('Rok a věk u příběhu (nepovinné)', vstup(o, 'kdy', { vol: true, maxlength: 40, placeholder: '1992, 47 let' })),
       h('div', { class: 'male' }, popisek('Zajímavost k odpovědi (uvidí všichni)', vstup(o, 'vysvetleni', { vol: true })), popisek('Poznámka jen pro moderátora', vstup(o, 'poznamka', { vol: true }))),
       o.obrazek && h('img', { class: 'fotka', style: 'max-height:9rem;margin:0', src: o.obrazek, alt: 'Obrázek k otázce' }),
       h('div', { class: 'rada' }, h('button', { onclick: () => foto.click() }, o.obrazek ? 'Vyměnit obrázek' : 'Přidat obrázek'), foto, o.obrazek && h('button', { class: 'tichy', onclick: () => { delete o.obrazek; znovu(o); } }, 'Odebrat obrázek'),
@@ -161,6 +166,7 @@ function kresliEditor(otevri) {
     h('div', { class: 'rada' }, h('button', { onclick: () => { clearTimeout(c); uloz('sady', sady); try { zkontroluj(s); } catch (e) { hlaska('Uloženo, ale ještě chybí: ' + e.message, true); } upravuji = null; kresliSady(); } }, 'Hotovo'), h('span', { class: 'tlum' }, 'Ukládá se průběžně do tohoto prohlížeče.')),
     popisek('Název sady', vstup(s, 'nazev', { maxlength: 80 })),
     s.okruhy.map((okr, oi) => h('div', { class: 'okr' }, h('div', { class: 'rada' }, vstup(okr, 'nazev', { 'aria-label': 'Název okruhu', maxlength: 60 }), h('button', { class: 'tichy', disabled: oi === 0, onclick: () => { posun(s.okruhy, oi, -1); znovu(); } }, 'Nahoru'), jistota('Smazat okruh', 'I s otázkami?', () => { s.okruhy.splice(oi, 1); znovu(); }, { class: 'tichy' })),
+      popisek('Příběh na úvod okruhu (nepovinné)', vstup(okr, 'pribeh', { vol: true, maxlength: 300 })),
       okr.otazky.map((o, i) => { const d = h('details', { open: otevri === o, ontoggle: () => { if (d.open && !$('.telo', d)) d.append(telo(o, okr, i)); } }, h('summary', {}, `${i + 1}. ${o.text || 'Nová otázka'}`)); if (otevri === o) d.append(telo(o, okr, i)); return d; }),
       h('div', {}, h('button', { onclick: () => { const n = prazdnaOtazka(); okr.otazky.push(n); znovu(n); } }, 'Přidat otázku')))),
     h('div', {}, h('button', { onclick: () => { s.okruhy.push({ nazev: `${s.okruhy.length + 1}. okruh`, otazky: [prazdnaOtazka()] }); znovu(); } }, 'Přidat okruh')),
@@ -222,7 +228,7 @@ function cvicni() {
 async function start() {
   if (!DEMO && !povoleny(await kodSpravce(klice))) return obsah.replaceChildren(h('div', { class: 'zamek' }, h('h1', {}, 'Tenhle kód tu není povolený'), h('p', {}, `Tvůj kód je ${peknyKod(await kodSpravce(klice))}. Majitel webu ho musí přidat do config.js.`), h('div', { class: 'rada' }, obnova())));
   H = await hostitel(klice, { prijem, zmena: (jo) => { kresliHlavu(); if (jo) zmena(); } });
-  if (DEMO) { if (!G || G.faze === 'finale') await spustSadu(sady[0]); if (G) srovnej(); botKlic = G.faze === 'otazka' ? '' : botKlic; }
+  if (DEMO) { const ch = sady.find((s) => s.id === new URLSearchParams(location.search).get('sada')); if (!G || G.faze === 'finale' || (ch && G.sada.id !== ch.id)) await spustSadu(ch || sady[0]); if (G) srovnej(); botKlic = G.faze === 'otazka' ? '' : botKlic; }
   bdeni(); kresli(); vysli();
   // Časovač běží ve workeru, protože karty na pozadí prohlížeč zpomaluje.
   const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'])));

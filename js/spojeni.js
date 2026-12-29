@@ -5,7 +5,7 @@
 //  - vše od správce je podepsané; kód místnosti je otisk jeho klíče, takže se za něj nikdo nevydává
 //  - vše od hráčů a moderátora i osobní odpovědi jsou šifrované mezi oběma stranami (ECDH + AES-GCM)
 //  - společný stav je zašifrovaný klíčem odvozeným z kódu místnosti
-import { UZLY, POVOLENE_KODY } from '../config.js?v=2.1.2';
+import { UZLY, POVOLENE_KODY } from '../config.js?v=2.2';
 
 const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, SG = { name: 'ECDSA', namedCurve: 'P-256' }, SH = { name: 'ECDSA', hash: 'SHA-256' };

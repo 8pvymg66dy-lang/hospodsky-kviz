@@ -1,8 +1,8 @@
 // Trezor správce: otázky, klíče ke hře i rozehraná hra leží v prohlížeči zašifrované heslem.
 // Bez hesla je nepřečte ani ten, kdo si sedne k počítači. Heslo se nikam neposílá a nejde obnovit.
-import { h, $, jistota, hlaska } from './ui.js?v=2.1.2';
+import { h, $, jistota, hlaska } from './ui.js?v=2.2';
 
-const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder(), POLOZKY = ['klice', 'sady', 'nastaveni', 'hra', 'hra.sada'], IT = 600000;
+const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder(), POLOZKY = ['klice', 'sady', 'vestavene', 'nastaveni', 'hra', 'hra.sada'], IT = 600000;
 const b64 = (u) => { u = new Uint8Array(u); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const z64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const surovy = async (heslo, sul, it) => new Uint8Array(await S.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: sul, iterations: it }, await S.importKey('raw', enc.encode(heslo), 'PBKDF2', false, ['deriveBits']), 256));
@@ -44,7 +44,7 @@ async function otevreny(k) {
       for (const n of POLOZKY) { const s = localStorage.getItem(T(n)); if (s) d[n] = JSON.parse(await desifruj(k, s)); }
       await zaloz(nove, d); location.reload(); return true;
     },
-    zaloha: async () => { await rada; return JSON.stringify({ zalohaKvizu: 1, trezor: hlavicka(), data: Object.fromEntries(['klice', 'sady', 'nastaveni'].map((n) => [n, localStorage.getItem(T(n))]).filter(([, v]) => v)) }); },
+    zaloha: async () => { await rada; return JSON.stringify({ zalohaKvizu: 1, trezor: hlavicka(), data: Object.fromEntries(['klice', 'sady', 'vestavene', 'nastaveni'].map((n) => [n, localStorage.getItem(T(n))]).filter(([, v]) => v)) }); },
   };
 }
 
@@ -55,7 +55,7 @@ export function obnova(a = {}) {
   const f = h('input', { type: 'file', accept: '.json', hidden: true, onchange: async (e) => {
     try {
       const d = JSON.parse(await e.target.files[0].text()); if (!d.zalohaKvizu || !d.trezor?.sul || !d.trezor.test || !d.data?.klice) throw 0;
-      smazVse(); for (const n of ['klice', 'sady', 'nastaveni']) if (typeof d.data[n] === 'string') localStorage.setItem(T(n), d.data[n]);
+      smazVse(); for (const n of ['klice', 'sady', 'vestavene', 'nastaveni']) if (typeof d.data[n] === 'string') localStorage.setItem(T(n), d.data[n]);
       localStorage.setItem(H, JSON.stringify(d.trezor)); location.reload();
     } catch { hlaska('Tohle není záloha kvízu', true); e.target.value = ''; }
   } });
