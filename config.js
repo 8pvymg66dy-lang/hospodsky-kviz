@@ -6,3 +6,8 @@ export const UZLY = [
   'wss://broker.hivemq.com:8884/mqtt',
   'wss://test.mosquitto.org:8081/mqtt',
 ];
+
+// Kódy kvízů, které na tomhle webu smějí běžet (kód najdeš ve správě vpravo nahoře, např. 'ABCD-1234').
+// Prázdný seznam: správu si na webu může založit kdokoli, vždy ale jen svou vlastní.
+// Vyplněný seznam: cizí správa se neotevře a cizí QR kódy tu nefungují.
+export const POVOLENE_KODY = [];

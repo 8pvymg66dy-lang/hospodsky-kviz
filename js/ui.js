@@ -61,7 +61,10 @@ export function qr(text) {
     s('rect', { width: n + 6, height: n + 6, fill: '#fff' }), s('path', { d, fill: '#000' }));
 }
 
-export const adresa = (stranka, kotva) => new URL(stranka, location.href.split(/[?#]/)[0]).href.replace(/index\.html$/, '') + location.search + '#' + kotva;
+// Do odkazů patří jen přepínač dema a vývojový uzel, ne ostatní parametry stránky.
+const parametry = () => { const p = new URLSearchParams(); for (const k of ['demo', 'uzel']) { const v = new URLSearchParams(location.search).get(k); if (v) p.set(k, v); } return p.size ? '?' + p : ''; };
+export const adresa = (stranka, kotva) => new URL(stranka, location.href.split(/[?#]/)[0]).href.replace(/index\.html$/, '') + parametry() + '#' + kotva;
+export const DEMO = new URLSearchParams(location.search).get('demo') === '1';
 
 export function bdeni() { // displej během hry nezhasne
   const chci = async () => { try { if (!document.hidden) await navigator.wakeLock?.request('screen'); } catch {} };

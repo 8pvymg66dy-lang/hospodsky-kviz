@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod } from './spojeni.js';
-import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, tymu, cisloCz, cas } from './ui.js';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js';
+import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, tymu, cisloCz, cas, DEMO } from './ui.js';
 
 const P = $('.platno'), hlava = $('header', P), hl = $('main', P), kod = cistyKod(location.hash.slice(1));
 let S = null, pohled = 'auto', cislo = null, obrazky = {}, podpis = '', spoj = {}, K, zvuk = null;
@@ -65,7 +65,7 @@ function kresli() {
 }
 setInterval(() => { const p = $('#pauza'); if (p) p.textContent = S?.pauzaDo ? (S.pauzaDo > Date.now() ? `Pokračujeme za ${cas(S.pauzaDo - Date.now())}` : 'Hned pokračujeme') : 'Za chvíli pokračujeme'; }, 300);
 
-if (kod.length !== 8) hl.replaceChildren(h('h1', {}, 'Chybí kód kvízu'), h('p', {}, 'Otevři projekci odkazem ze správy.'));
+if (kod.length !== 8 || (!DEMO && !povoleny(kod))) hl.replaceChildren(h('h1', {}, 'Chybí kód kvízu'), h('p', {}, 'Otevři projekci odkazem ze správy.'));
 else {
   kresli(); bdeni();
   K = await klient(kod, 'platno', { takt: 5000, ahoj: () => ({}), zmena: (s) => { spoj = s; kresli(); }, prijem: (z) => {

@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod } from './spojeni.js';
-import { h, $, pullitr, carky, bdeni, bodu, cisloCz, hlaska } from './ui.js';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js';
+import { h, $, pullitr, carky, bdeni, bodu, cisloCz, hlaska, DEMO } from './ui.js';
 
 const hlava = $('.hrac > header'), hl = $('.hrac main');
 const kod = cistyKod(location.hash.slice(1));
@@ -12,7 +12,7 @@ function zadejKod() {
   const i = h('input', { class: 'kod', placeholder: 'ABCD-1234', autocomplete: 'off', autocapitalize: 'characters', 'aria-label': 'Kód kvízu', maxlength: 9 });
   hl.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('p', {}, 'Naskenuj QR kód ze stolu nebo z plátna. Když to nejde, opiš kód.'),
     h('form', { onsubmit: (e) => { e.preventDefault(); const k = cistyKod(i.value); k.length === 8 ? (location.hash = k) : hlaska('Kód má 8 znaků', true); } }, i, h('button', { class: 'hl' }, 'Vstoupit')),
-    h('p', { class: 'tlum' }, 'Pořádáš kvíz? ', h('a', { href: 'admin.html' + location.search }, 'Otevři správu.')));
+    h('p', { class: 'tlum' }, 'Pořádáš kvíz? ', h('a', { href: 'admin.html' + location.search }, 'Otevři správu'), ' nebo ', h('a', { href: 'demo.html' }, 'zkus demo'), '.'));
 }
 
 const vHre = () => ja && S?.tymy.some((t) => t.id === ja.id);
@@ -94,6 +94,7 @@ function kresli(sila) {
 }
 
 if (kod.length !== 8) zadejKod();
+else if (!DEMO && !povoleny(kod)) hl.replaceChildren(h('h1', {}, 'Tenhle kvíz tu neběží'), h('p', {}, 'Zkontroluj kód u pořadatele.'), h('a', { href: location.pathname }, 'Zadat jiný kód'));
 else {
   kresli(); bdeni();
   K = await klient(kod, 'hrac', {

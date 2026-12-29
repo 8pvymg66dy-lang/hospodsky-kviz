@@ -7,7 +7,8 @@ Kvíz do prohlížeče. Hráči odpovídají z mobilu, moderátor řídí hru z 
 | `index.html` | hráči, vstup QR kódem nebo osmimístným kódem |
 | `moderator.html` | moderátor na telefonu, vidí správné odpovědi |
 | `platno.html` | projekce, otevřít lze kolikrát je potřeba |
-| `admin.html` | správce: sady otázek, QR kódy, projekce, pravidla |
+| `admin.html` | správce: sady otázek, QR kódy, projekce, pravidla; za heslem |
+| `demo.html` | ukázka na jedné stránce se cvičnými týmy, bez hesla |
 
 ## Spuštění na GitHubu
 Settings → Pages → Source: *Deploy from a branch*, větev `main`, složka `/ (root)`. Web poběží na `https://<účet>.github.io/hospodsky-kviz/`.
@@ -16,6 +17,11 @@ Settings → Pages → Source: *Deploy from a branch*, větev `main`, složka `/
 Hru řídí otevřený panel správce, musí tedy běžet po celou dobu kvízu. Zprávy mezi zařízeními roznášejí tři veřejné MQTT uzly naráz (`config.js`). Zprávy správce jsou podepsané, odpovědi hráčů a povely moderátora šifrované. Uzly jsou bez záruky provozu; pro větší akci si lze do `config.js` doplnit vlastní.
 
 Sady otázek, klíče i rozehraná hra jsou uložené jen v prohlížeči správce. **Ostré sady s odpověďmi do tohoto veřejného repozitáře nenahrávej.** Zálohu stáhneš v Nastavení.
+
+## Zabezpečení správy
+- Správa se otevře až po zadání hesla. Heslem jsou zašifrované sady, klíče i rozehraná hra (PBKDF2 a AES-GCM). Heslo nejde obnovit.
+- Hru umí řídit jen držitel klíče nebo odkazu pro moderátora. Kdo otevře `admin.html` jinde, k cizí hře se nedostane.
+- Když do `POVOLENE_KODY` v `config.js` napíšeš svůj kód, na webu nepůjde založit ani spustit žádný jiný kvíz.
 
 ## Vývoj
 `npm test` spustí testy pravidel. Místně: `npx http-server` a `http://localhost:8080/admin.html`; vlastní uzel jde na localhostu podstrčit přes `?uzel=ws://localhost:PORT`.

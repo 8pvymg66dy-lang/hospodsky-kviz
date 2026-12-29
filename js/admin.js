@@ -1,17 +1,23 @@
-import { hostitel, noveKlice, peknyKod } from './spojeni.js';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js';
 import * as J from './jadro.js';
 import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js';
 import { panel } from './panel.js';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon } from './ui.js';
+import { odemkni, demoTrezor, obnova } from './trezor.js';
+import { POVOLENE_KODY } from '../config.js';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js';
 
-// ---------- uložené věci (jen v tomto prohlížeči) ----------
-const cti = (k, v) => { try { return JSON.parse(localStorage.getItem('kviz.' + k)) ?? v; } catch { return v; } };
-const uloz = (k, v) => { try { localStorage.setItem('kviz.' + k, JSON.stringify(v)); return true; } catch { hlaska('Prohlížeč už nemá místo. Zmenši obrázky nebo smaž starou sadu.', true); return false; } };
+// ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
+const trezor = DEMO ? demoTrezor() : await odemkni($('#obsah'), POVOLENE_KODY.length > 0);
+const { cti, uloz } = trezor;
 let sady = cti('sady', null), nast = { ...J.VYCHOZI_NASTAVENI, ...cti('nastaveni', {}) }, klice = cti('klice', null);
 let G = cti('hra', null); if (G) { G.sada = cti('hra.sada', null); if (!G.sada) G = null; }
 let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = {}, naposled = {}, posledniStav = 0, odeslanyObr = null;
 
-if (!sady) { try { sady = [{ ...zkontroluj(await (await fetch('sady/ukazka.json')).json()), id: 'ukazka' }]; } catch { sady = []; } uloz('sady', sady); }
+if (!sady) {
+  sady = [];
+  for (const n of DEMO ? ['demo'] : ['demo', 'ukazka']) try { sady.push({ ...zkontroluj(await (await fetch(`sady/${n}.json`)).json()), id: n }); } catch {}
+  uloz('sady', sady);
+}
 if (!klice) uloz('klice', (klice = await noveKlice()));
 
 const ulozHru = () => { if (G) { const { sada, ...x } = G; uloz('hra', x); } };
@@ -68,16 +74,16 @@ function prijem(cid, z) {
 const obsah = $('#obsah'), hlavicka = $('.spravce > header'), listy = $('.zalozky');
 function kresliHlavu() {
   const n = H?.rozvod.pocet || 0, c = H?.rozvod.uzly.length || 3;
-  hlavicka.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('span', { class: 'stav ' + (!n ? 'ne' : n < c ? 'cast' : '') }, n ? `Spojeno přes ${n} z ${c} uzlů` : 'Připojuji se'), H && h('span', { class: 'pravo' }, 'Kód ', h('b', {}, peknyKod(H.kod))));
+  hlavicka.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('span', { class: 'stav ' + (!n ? 'ne' : n < c ? 'cast' : '') }, n ? `Spojeno přes ${n} z ${c} uzlů` : 'Připojuji se'), H && h('span', { class: 'pravo' }, DEMO ? 'Demo, kód ' : 'Kód ', h('b', {}, peknyKod(H.kod))), !DEMO && h('button', { class: 'tichy', onclick: trezor.zamkni }, 'Zamknout') || '');
   listy.replaceChildren(...Object.entries({ hra: 'Hra', sady: 'Sady otázek', odkazy: 'QR kódy a projekce', nastaveni: 'Nastavení' }).map(([k, t]) => h('button', { role: 'tab', 'aria-selected': String(zalozka === k), onclick: () => { zalozka = k; upravuji = null; kresli(); } }, t)));
 }
 function kresli() { kresliHlavu(); obsah.replaceChildren(); ({ hra: kresliHru, sady: kresliSady, odkazy: kresliOdkazy, nastaveni: kresliNastaveni })[zalozka](); }
 
-function spustSadu(s, ponechat) {
+async function spustSadu(s, ponechat) {
   let cista; try { cista = zkontroluj(s); } catch (e) { return hlaska(e.message, true); }
   const tymy = ponechat && G ? Object.fromEntries(Object.entries(G.tymy).map(([i, t]) => [i, { ...t, uprava: 0, zolik: null }])) : {};
-  if (!uloz('hra.sada', cista)) return;
-  G = J.novaHra(cista, nast, tymy); odeslanyObr = null; zalozka = 'hra'; kresli(); zmena();
+  if (!(await uloz('hra.sada', cista))) return;
+  G = J.novaHra(cista, nast, tymy); if (DEMO) srovnej(); odeslanyObr = null; zalozka = 'hra'; kresli(); zmena();
 }
 
 let podpisHry = '';
@@ -113,7 +119,7 @@ function vysledky() {
 function kresliSady() {
   if (upravuji) return kresliEditor();
   const vloz = h('textarea', { placeholder: 'Vlož JSON (i ze staré verze kvízu) nebo řádky z Excelu: okruh, otázka, správná odpověď, špatná, špatná, špatná', 'aria-label': 'Text k importu' });
-  const nacti = (t) => { try { const s = importuj(t); sady.push(s); if (uloz('sady', sady)) { hlaska(`Načteno: ${s.nazev}`); kresliSady(); } else sady.pop(); } catch (e) { hlaska(e.message, true); } };
+  const nacti = async (t) => { try { const s = importuj(t); sady.push(s); if (await uloz('sady', sady)) { hlaska(`Načteno: ${s.nazev}`); kresliSady(); } else sady.pop(); } catch (e) { hlaska(e.message, true); } };
   const f = h('input', { type: 'file', accept: '.json,.txt,.csv,.tsv', hidden: true, onchange: async (e) => { if (e.target.files[0]) nacti(await e.target.files[0].text()); } });
   obsah.replaceChildren(h('div', { class: 'dva' },
     h('div', { class: 'sloupec' }, h('div', { class: 'rada' }, h('h2', {}, 'Sady otázek'), h('button', { class: 'pravo', onclick: () => { upravuji = prazdnaSada(); sady.push(upravuji); uloz('sady', sady); kresliSady(); } }, 'Nová sada')),
@@ -163,14 +169,15 @@ function kresliEditor(otevri) {
 
 // ---------- odkazy, QR, projekce ----------
 const POHLEDY = { auto: 'Průběh hry', qr: 'QR kód pro přihlášení', zebricek: 'Stále pořadí', cas: 'Jen odpočet' };
+let ukazModeratora = false;
 function kresliOdkazy() {
   if (zalozka !== 'odkazy' || !H || obsah.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
-  const od = (nazev, popis, url, dalsi) => h('div', { class: 'odkaz' }, h('h3', {}, nazev), h('p', { class: 'tlum' }, popis), qr(url), h('div', { class: 'rada' }, h('button', { onclick: () => kopiruj(url) }, 'Kopírovat odkaz'), h('a', { class: 'tl', href: url, target: '_blank' }, 'Otevřít')), dalsi);
+  const od = (nazev, popis, url, dalsi, tajny) => tajny && !ukazModeratora ? h('div', { class: 'odkaz' }, h('h3', {}, nazev), h('p', { class: 'tlum' }, popis), h('div', {}, h('button', { onclick: () => { ukazModeratora = true; kresliOdkazy(); setTimeout(() => { ukazModeratora = false; kresliOdkazy(); }, 60000); } }, 'Ukázat na minutu'))) : h('div', { class: 'odkaz' }, h('h3', {}, nazev), h('p', { class: 'tlum' }, popis), qr(url), h('div', { class: 'rada' }, h('button', { onclick: () => kopiruj(url) }, 'Kopírovat odkaz'), h('a', { class: 'tl', href: url, target: '_blank' }, 'Otevřít')), dalsi);
   const ziva = Object.entries(platna).filter(([, p]) => Date.now() - p.kdy < 20000).sort((a, b) => a[1].cislo - b[1].cislo);
   obsah.replaceChildren(h('div', { class: 'sloupec', style: 'gap:2rem' },
     h('div', { class: 'odkazy' },
       od('Hráči', 'Na stoly a na plátno. Kód zůstává stejný, kartičky můžeš používat opakovaně.', adresa('index.html', H.kod), h('div', {}, h('button', { class: 'hl', onclick: tiskni }, 'Vytisknout kartičky na stoly'))),
-      od('Moderátor', 'Ovládání z telefonu i se správnými odpověďmi. Neukazuj ho na plátně.', adresa('moderator.html', `${H.kod}.${klice.token}`), h('div', {}, jistota('Zneplatnit starý odkaz', 'Vytvořit nový?', () => { klice.token = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''); uloz('klice', klice); moderatori = {}; kresliOdkazy(); }, { class: 'tichy' }))),
+      od('Moderátor', 'Ovládání z telefonu i se správnými odpověďmi. Kdo má tenhle kód, řídí hru, proto je skrytý.', adresa('moderator.html', `${H.kod}.${klice.token}`), h('div', {}, jistota('Zneplatnit starý odkaz', 'Vytvořit nový?', () => { klice.token = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''); uloz('klice', klice); moderatori = {}; kresliOdkazy(); }, { class: 'tichy' })), true),
       od('Projekce', 'Otevři na každém plátně nebo televizi zvlášť, kolikrát chceš.', adresa('platno.html', H.kod))),
     h('div', { class: 'sloupec' }, h('h2', {}, 'Připojené projekce'), ziva.length ? h('ul', { class: 'seznam' }, ziva.map(([c, p]) => h('li', {}, h('span', { class: 'jm' }, h('b', {}, `Plátno ${p.cislo}`)), h('select', { 'aria-label': `Co ukazuje plátno ${p.cislo}`, onchange: (e) => { p.pohled = e.target.value; e.target.blur(); H.jednomu(c, { t: 'platno', ...p }); } }, Object.entries(POHLEDY).map(([k, t]) => h('option', { value: k, selected: p.pohled === k }, t)))))) : h('p', { class: 'tlum' }, 'Zatím žádná. Jakmile projekci otevřeš, objeví se tady a vybereš, co má ukazovat.'))));
 }
@@ -183,23 +190,44 @@ function tiskni() {
 function kresliNastaveni() {
   const zm = (k, v) => { nast[k] = v; uloz('nastaveni', nast); if (G) { G.nast = { ...nast }; zmena(); } };
   const zat = (k, t, p) => h('div', {}, h('label', { class: 'volba' }, h('input', { type: 'checkbox', checked: nast[k], onchange: (e) => zm(k, e.target.checked) }), t), h('p', { class: 'tlum' }, p));
-  const f = h('input', { type: 'file', accept: '.json', hidden: true, onchange: async (e) => { try { const d = JSON.parse(await e.target.files[0].text()); if (!d.klice?.sp || !Array.isArray(d.sady)) throw 0; const s = d.sady.map((x) => { try { return { ...zkontroluj(x) }; } catch { return x; } }); if (uloz('sady', s) && uloz('klice', d.klice) && uloz('nastaveni', d.nast || {})) { localStorage.removeItem('kviz.hra'); location.reload(); } } catch { hlaska('Tohle není záloha kvízu', true); } } });
+  const st = h('input', { type: 'password', placeholder: 'Současné heslo', 'aria-label': 'Současné heslo', autocomplete: 'current-password' }), no = h('input', { type: 'password', placeholder: 'Nové heslo, aspoň 8 znaků', 'aria-label': 'Nové heslo', autocomplete: 'new-password' });
   obsah.replaceChildren(h('div', { class: 'dva' }, h('div', { class: 'sloupec' }, h('h2', {}, 'Pravidla'),
     h('label', {}, 'Čas na otázku v sekundách', h('input', { type: 'number', min: 5, max: 600, value: nast.limit, style: 'max-width:9rem', onchange: (e) => zm('limit', Math.min(600, Math.max(5, Math.round(+e.target.value) || 30))) })),
     h('label', {}, 'Správné odpovědi ukázat', h('select', { style: 'max-width:20rem', disabled: G && !['lobby', 'okruh', 'tabulka', 'finale'].includes(G.faze), onchange: (e) => zm('odhal', e.target.value) }, h('option', { value: 'hned', selected: nast.odhal === 'hned' }, 'hned po každé otázce'), h('option', { value: 'okruh', selected: nast.odhal === 'okruh' }, 'najednou po celém okruhu'))),
     zat('zolik', 'Žolík', 'Každý tým může jednou za hru vsadit na okruh a mít z něj dvojnásobek bodů.'),
     zat('rychlost', 'Bod navíc za rychlost', 'Dostane ho nejrychlejší správná odpověď. U pomalejšího signálu to nemusí být fér.')),
-    h('div', { class: 'sloupec' }, h('h2', {}, 'Záloha'), h('p', {}, 'Sady, pravidla i kód kvízu jsou uložené jen v tomto prohlížeči. Zálohou je přeneseš na jiný počítač. Soubor obsahuje klíče ke hře, nikomu ho neposílej.'), h('div', { class: 'rada' }, h('button', { onclick: () => stahni('zaloha-kvizu.json', JSON.stringify({ sady, klice, nast })) }, 'Stáhnout zálohu'), h('button', { class: 'tichy', onclick: () => f.click() }, 'Obnovit ze zálohy'), f))));
+    !DEMO && h('div', { class: 'sloupec' }, h('h2', {}, 'Heslo a záloha'), h('p', {}, 'Sady, pravidla i kód kvízu jsou jen v tomto prohlížeči, zašifrované heslem. Zálohou je přeneseš na jiný počítač, otevře ji stejné heslo.'), h('div', { class: 'rada' }, h('button', { onclick: async () => stahni('zaloha-kvizu.json', await trezor.zaloha()) }, 'Stáhnout zálohu'), obnova()),
+      h('form', { class: 'sloupec', onsubmit: async (e) => { e.preventDefault(); if (no.value.length < 8) return hlaska('Nové heslo musí mít aspoň 8 znaků', true); if (!(await trezor.zmenHeslo(st.value, no.value))) hlaska('Současné heslo nesedí', true); } }, h('h3', {}, 'Změna hesla'), st, no, h('div', {}, h('button', {}, 'Změnit heslo')))) || ''));
+}
+
+// ---------- cvičné týmy v demu ----------
+const CVICNI = ['Pivní skauti', 'Tři v sudu', 'Poslední runda', 'Bez pěny'];
+let botKlic = '';
+const srovnej = () => { for (const [i, jm] of CVICNI.entries()) if (!J.tymKlienta(G, 'bot' + i)) J.prihlas(G, 'bot' + i, jm); };
+function cvicni() {
+  if (!G) return;
+  const bot = (i) => J.tymKlienta(G, 'bot' + i), poz = J.pozice(G); for (const i in CVICNI) naposled['bot' + i] = Date.now();
+  if (poz === botKlic) return; botKlic = poz;
+  if (G.faze === 'okruh') { const t = bot(G.o); if (t) setTimeout(() => { if (J.vsadZolika(G, t)) zmena(); }, 1500); }
+  if (G.faze !== 'otazka') return;
+  const ot = J.otazka(G), k = J.klic(G);
+  CVICNI.forEach((_, i) => setTimeout(() => {
+    const dobre = Math.random() < .75 - i * .12;
+    const v = ot.typ === 'abcd' ? (dobre ? ot.spravne : Math.floor(Math.random() * ot.moznosti.length)) : ot.typ === 'text' ? (dobre ? ot.spravne[0] : 'to nevíme') : Math.round(ot.spravne * (1 + (Math.random() - .5) * .08 * (i + 1)));
+    if (J.odpovez(G, bot(i), k, v, Date.now())) zmena(false);
+  }, 1500 + Math.random() * 7000));
 }
 
 // ---------- start ----------
 async function start() {
+  if (!DEMO && !povoleny(await kodSpravce(klice))) return obsah.replaceChildren(h('div', { class: 'zamek' }, h('h1', {}, 'Tenhle kód tu není povolený'), h('p', {}, `Tvůj kód je ${peknyKod(await kodSpravce(klice))}. Majitel webu ho musí přidat do config.js.`), h('div', { class: 'rada' }, obnova())));
   H = await hostitel(klice, { prijem, zmena: (jo) => { kresliHlavu(); if (jo) zmena(); } });
+  if (DEMO) { if (!G || G.faze === 'finale') await spustSadu(sady[0]); if (G) srovnej(); botKlic = G.faze === 'otazka' ? '' : botKlic; }
   bdeni(); kresli(); vysli();
   // Časovač běží ve workeru, protože karty na pozadí prohlížeč zpomaluje.
   const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'])));
-  let i = 0; w.onmessage = () => { if (G && J.tik(G, Date.now())) zmena(); if (++i % 16 === 0) { H.vsem({ t: 'tep', stav: posledniStav }); kresliOnline(); } };
+  let i = 0; w.onmessage = () => { if (DEMO) cvicni(); if (G && J.tik(G, Date.now())) zmena(); if (++i % 16 === 0) { H.vsem({ t: 'tep', stav: posledniStav }); kresliOnline(); } };
 }
 kresliHlavu();
 obsah.replaceChildren(h('div', { class: 'sloupec' }, h('h2', {}, 'Kvíz už je otevřený v jiném okně'), h('p', {}, 'Hru může řídit jen jeden panel. Zavři ten druhý a tenhle se sám rozběhne.')));
-navigator.locks ? navigator.locks.request('kviz-hostitel', () => { start(); return new Promise(() => {}); }) : start();
+navigator.locks ? navigator.locks.request(DEMO ? 'kviz-demo' : 'kviz-hostitel', () => { start(); return new Promise(() => {}); }) : start();

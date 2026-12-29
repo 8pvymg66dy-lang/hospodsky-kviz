@@ -65,3 +65,9 @@ label { display: grid; gap: .3rem; font-weight: 600; } .rada { display: flex; ga
 @media (max-width: 800px) { .dva { grid-template-columns: 1fr; } .spravce { padding: .8rem 1rem 4rem; } }
 @media (max-aspect-ratio: 1/1) { .platno .vstup { grid-template-columns: 1fr; justify-items: start; } .platno .vstup .qr { width: 46vmin; } }
 @media print { body { background: #fff; } .spravce, #hlasky { display: none !important; } .tisk { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; color: #000; } .tisk > div { border: 1px dashed #999; padding: 7mm; text-align: center; break-inside: avoid; display: grid; gap: 2.5mm; justify-items: center; height: 84mm; align-content: center; } .tisk .qr { width: 42mm; } .tisk h2 { font-size: 7mm; } }
+
+/* zámek a demo */
+.zamek { max-width: 30rem; margin: 6vh auto; display: grid; gap: 1.1rem; } .zamek form { display: grid; gap: .8rem; } .zamek summary { cursor: pointer; padding: .4rem 0; } .zamek details[open] { display: grid; gap: .7rem; }
+.demo { padding: 1rem 1.4rem 2rem; max-width: 110rem; margin: 0 auto; display: grid; gap: 1rem; } .demo > header { display: flex; gap: .6rem 1.4rem; align-items: center; flex-wrap: wrap; } .demo > header p { flex: 1 1 22rem; }
+.demo .stul { display: grid; grid-template-columns: minmax(0, 1fr) 21rem 21rem; gap: 1.2rem; align-items: start; } .demo figure { margin: 0; display: grid; gap: .4rem; } .demo figcaption { font-weight: 700; } .demo iframe { width: 100%; border: 0; border-radius: 10px; background: var(--lahev2); outline: 2px solid var(--lahev3); } .demo .f-platno iframe { aspect-ratio: 16/9; } .demo .f-mobil iframe { height: 43rem; } .demo .f-sprava iframe { height: 34rem; } .demo .vlevo { display: grid; gap: 1.2rem; }
+@media (max-width: 1150px) { .demo .stul { grid-template-columns: 1fr 1fr; } .demo .vlevo { grid-column: 1 / -1; } } @media (max-width: 640px) { .demo .stul { grid-template-columns: 1fr; } .demo { padding: .8rem; } }

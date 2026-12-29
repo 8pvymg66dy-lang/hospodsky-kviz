@@ -5,7 +5,7 @@
 //  - vše od správce je podepsané; kód místnosti je otisk jeho klíče, takže se za něj nikdo nevydává
 //  - vše od hráčů a moderátora i osobní odpovědi jsou šifrované mezi oběma stranami (ECDH + AES-GCM)
 //  - společný stav je zašifrovaný klíčem odvozeným z kódu místnosti
-import { UZLY } from '../config.js';
+import { UZLY, POVOLENE_KODY } from '../config.js';
 
 const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, SG = { name: 'ECDSA', namedCurve: 'P-256' }, SH = { name: 'ECDSA', hash: 'SHA-256' };
@@ -17,6 +17,8 @@ const spoj = (a, b) => { const r = new Uint8Array(a.length + b.length); r.set(a)
 const ABECEDA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 export const cistyKod = (s) => String(s || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-HJKMNP-TV-Z]/g, '').slice(0, 8);
 export const peknyKod = (k) => `${k.slice(0, 4)}-${k.slice(4)}`;
+export const povoleny = (kod) => !POVOLENE_KODY.length || POVOLENE_KODY.some((k) => cistyKod(k) === kod);
+export const kodSpravce = (klice) => kodZKlicu(z64(klice.sp), z64(klice.ep));
 async function kodZKlicu(sp, ep) {
   const h = await hash(spoj(sp, ep)); let n = 0n, s = '';
   for (let i = 0; i < 5; i++) n = (n << 8n) | BigInt(h[i]);
@@ -89,12 +91,14 @@ export async function hostitel(klice, { prijem, zmena }) {
 
 // ---------- hráč, moderátor, projekce ----------
 async function mojeKlice(role) {
-  const u = 'kviz.klic.' + role; let j = null;
-  try { j = JSON.parse((role === 'platno' ? sessionStorage : localStorage).getItem(u)); } catch {}
+  // V demu běží víc hráčů v jednom okně, každý rám má proto vlastní totožnost.
+  const ja = new URLSearchParams(location.search).get('ja'), sklad = role === 'platno' || ja ? sessionStorage : localStorage;
+  const u = 'kviz.klic.' + role + (ja ? '.' + ja.slice(0, 10) : ''); let j = null;
+  try { j = JSON.parse(sklad.getItem(u)); } catch {}
   if (!j) {
     const k = await S.generateKey(EC, true, ['deriveKey']);
     j = { p: b64(await S.exportKey('raw', k.publicKey)), k: await S.exportKey('jwk', k.privateKey) };
-    try { (role === 'platno' ? sessionStorage : localStorage).setItem(u, JSON.stringify(j)); } catch {}
+    try { sklad.setItem(u, JSON.stringify(j)); } catch {}
   }
   return { pub: j.p, priv: await S.importKey('jwk', j.k, EC, false, ['deriveKey']) };
 }

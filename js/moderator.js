@@ -1,6 +1,6 @@
-import { klient, cistyKod } from './spojeni.js';
+import { klient, cistyKod, povoleny } from './spojeni.js';
 import { panel } from './panel.js';
-import { h, $, bdeni } from './ui.js';
+import { h, $, bdeni, DEMO } from './ui.js';
 
 const [k, token] = location.hash.slice(1).split('.'), kod = cistyKod(k), hlava = $('header'), el = $('.panel');
 let K, M = null, spoj = {}, odmitnut = false, posledni = '';
@@ -11,7 +11,7 @@ const kresli = () => {
   const { zbyva, ...bez } = M.S, p = JSON.stringify([{ ...M, S: { ...bez, konec: Math.round((bez.konec || 0) / 3000) } }]);
   if (p !== posledni) { posledni = p; panel(el, M, (x) => K.posli({ t: 'povel', token, p: x })); }
 };
-if (kod.length !== 8 || !token) el.replaceChildren(h('p', {}, 'Otevři stránku QR kódem pro moderátora ze správy.'));
+if (kod.length !== 8 || !token || (!DEMO && !povoleny(kod))) el.replaceChildren(h('p', {}, 'Otevři stránku QR kódem pro moderátora ze správy.'));
 else {
   kresli(); bdeni();
   K = await klient(kod, 'moderator', { takt: 5000, ahoj: () => ({ token }), zmena: (s) => { spoj = s; kresli(); }, prijem: (z) => {

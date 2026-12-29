@@ -1,0 +1,27 @@
+{
+  "nazev": "Peníze na tácku",
+  "okruhy": [
+    { "nazev": "Co nosíme v peněžence", "otazky": [
+      { "typ": "abcd", "text": "Na které české bankovce je operní pěvkyně Ema Destinnová?", "moznosti": ["Na pětistovce", "Na tisícovce", "Na dvoutisícovce", "Na pětitisícovce"], "spravne": 2, "vysvetleni": "Na pětistovce je druhá žena, Božena Němcová." },
+      { "typ": "text", "text": "Který historik se na nás dívá z tisícikoruny? Stačí příjmení.", "spravne": ["Palacký", "František Palacký"], "vysvetleni": "František Palacký, kterému se říkalo Otec národa." },
+      { "typ": "odhad", "text": "Ve kterém roce se začalo platit samostatnou českou korunou?", "spravne": 1993, "vysvetleni": "Po rozdělení Československa, měnová odluka proběhla v únoru 1993." },
+      { "typ": "abcd", "text": "Padesátníkem se v Česku přestalo platit. Ve kterém roce?", "moznosti": ["1998", "2003", "2008", "2013"], "spravne": 2, "vysvetleni": "Platnost skončila 31. srpna 2008. Desetníky a dvacetníky zmizely už v roce 2003." },
+      { "typ": "text", "text": "Čím zaplatíš pivo ve Varšavě? Napiš název měny.", "spravne": ["zlotý", "zloté", "zlotých", "zloty", "polský zlotý", "PLN"], "poznamka": "Uznat i zlotky. Euro v Polsku neplatí." }
+    ] },
+    { "nazev": "Rozpočet a dluhy", "otazky": [
+      { "typ": "abcd", "text": "Kamarád ti nabízí půjčku. Které číslo ti nejlíp ukáže, kolik tě celkem bude stát?", "moznosti": ["Výše splátky", "RPSN", "PSČ pobočky", "Úrok za první měsíc"], "spravne": 1, "vysvetleni": "RPSN počítá s úrokem i s povinnými poplatky." },
+      { "typ": "odhad", "text": "Dvě piva po 60 korunách každý pátek. Kolik korun za 52 týdnů propiješ?", "spravne": 6240, "jednotka": "Kč", "vysvetleni": "2 × 60 × 52. A to bez utopence." },
+      { "typ": "text", "text": "Jak se jedním slovem říká tomu, když ceny rostou a za stejné peníze koupíš míň?", "spravne": ["inflace"] },
+      { "typ": "abcd", "text": "Co je kontokorent?", "moznosti": ["Možnost jít na běžném účtu do mínusu", "Účet vedený v eurech", "Pojištění platební karty", "Společný účet manželů"], "spravne": 0, "vysvetleni": "Je to půjčka jako každá jiná, z vyčerpané částky se platí úrok." },
+      { "typ": "abcd", "text": "Kdo je ve smlouvě o půjčce věřitel?", "moznosti": ["Ten, kdo si půjčil", "Ten, kdo za dluh ručí", "Ten, kdo peníze půjčil", "Ten, kdo smlouvu ověřil"], "spravne": 2 }
+    ] },
+    { "nazev": "Rezerva a investice", "otazky": [
+      { "typ": "abcd", "text": "Do jaké výše jsou ze zákona pojištěné vklady jednoho člověka u jedné české banky?", "moznosti": ["Do 10 000 eur", "Do 50 000 eur", "Do 100 000 eur", "Bez omezení"], "spravne": 2, "vysvetleni": "Vyplácí je Garanční systém finančního trhu. V některých situacích je limit dočasně vyšší." },
+      { "typ": "text", "text": "Které zvíře je symbolem rostoucí burzy?", "spravne": ["býk", "býček"], "vysvetleni": "Medvěd je symbol poklesu." },
+      { "typ": "abcd", "text": "Co znamená diverzifikace?", "moznosti": ["Vsadit vše na nejlepší akcii", "Rozložit peníze do různých investic", "Prodat, jakmile trh klesne", "Držet všechno v hotovosti"], "spravne": 1, "vysvetleni": "Riziko tím klesá, ale nezmizí úplně." },
+      { "typ": "odhad", "text": "Peníze se každý rok zhodnotí o 6 %. Za kolik let se zhruba zdvojnásobí?", "spravne": 12, "jednotka": "let", "vysvetleni": "Pomůcka: 72 děleno výnosem v procentech. Jen výpočet, skutečný výnos zaručený není." },
+      { "typ": "abcd", "text": "Co získáš, když si koupíš akcii?", "moznosti": ["Zaručený úrok", "Slevu na zboží firmy", "Právo vrátit ji za kupní cenu", "Podíl ve firmě"], "spravne": 3 }
+    ] }
+  ],
+  "rozstrel": { "text": "Kolik milimetrů měří na délku tisícikorunová bankovka?", "spravne": 158, "jednotka": "mm" }
+}
