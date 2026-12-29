@@ -1,0 +1,205 @@
+import { hostitel, noveKlice, peknyKod } from './spojeni.js';
+import * as J from './jadro.js';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js';
+import { panel } from './panel.js';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon } from './ui.js';
+
+// ---------- uložené věci (jen v tomto prohlížeči) ----------
+const cti = (k, v) => { try { return JSON.parse(localStorage.getItem('kviz.' + k)) ?? v; } catch { return v; } };
+const uloz = (k, v) => { try { localStorage.setItem('kviz.' + k, JSON.stringify(v)); return true; } catch { hlaska('Prohlížeč už nemá místo. Zmenši obrázky nebo smaž starou sadu.', true); return false; } };
+let sady = cti('sady', null), nast = { ...J.VYCHOZI_NASTAVENI, ...cti('nastaveni', {}) }, klice = cti('klice', null);
+let G = cti('hra', null); if (G) { G.sada = cti('hra.sada', null); if (!G.sada) G = null; }
+let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = {}, naposled = {}, posledniStav = 0, odeslanyObr = null;
+
+if (!sady) { try { sady = [{ ...zkontroluj(await (await fetch('sady/ukazka.json')).json()), id: 'ukazka' }]; } catch { sady = []; } uloz('sady', sady); }
+if (!klice) uloz('klice', (klice = await noveKlice()));
+
+const ulozHru = () => { if (G) { const { sada, ...x } = G; uloz('hra', x); } };
+
+// ---------- vysílání ----------
+let planS = null, planTed = 0;
+const stavZprava = () => ({ t: 'stav', S: J.verejny(G, Date.now()) });
+async function vysli() {
+  planS = null; const cis = await H.vsem(stavZprava()); if (cis) posledniStav = cis;
+  const k = G && ['otazka', 'stop', 'odhaleni', 'kontrola'].includes(G.faze) ? J.klic(G) : null;
+  if (k && J.otazka(G).obrazek && odeslanyObr !== G.hra + k) { odeslanyObr = G.hra + k; H.vsem({ t: 'obr', k, data: J.otazka(G).obrazek }); }
+  const ted = Date.now(); for (const [c, kdy] of Object.entries(moderatori)) if (ted - kdy < 20000) posliMod(c);
+}
+const posliMod = (c) => H.jednomu(c, { t: 'mod', M: J.moderatorsky(G, Date.now()) });
+/** Změna kroku jde ven hned, došlé odpovědi se sdružují, ať mobily zbytečně nestahují. */
+function zmena(hned = true) {
+  ulozHru(); kresliHru();
+  const kdy = Date.now() + (hned ? 0 : 500);
+  if (planS && planTed <= kdy) return;
+  clearTimeout(planS); planTed = kdy; planS = setTimeout(vysli, Math.max(0, kdy - Date.now()));
+}
+const osobni = (cid, tym, k) => { const t = G.tymy[tym], kk = k || (G.faze !== 'lobby' ? J.klic(G) : null), o = kk && G.odpovedi[kk]?.[tym]; H.jednomu(cid, { t: 'tym', tym: { id: tym, jm: t.jmeno, pin: t.pin, zolik: t.zolik }, odp: o ? { k: kk, v: o.v } : null }); };
+
+function povel(p) { if (G && J.povel(G, p, Date.now())) zmena(); else vysli(); }
+
+function prijem(cid, z) {
+  const ted = Date.now(); if (cid) naposled[cid] = ted;
+  if (z.t === 'stav?') { if (!planS) planS = setTimeout(vysli, 150), planTed = ted + 150; return; }
+  if (z.t === 'obr?') { if (G && z.k === J.klic(G) && ted - (prijem.obr || 0) > 3000 && G.faze !== 'lobby' && G.faze !== 'okruh') { prijem.obr = ted; odeslanyObr = null; vysli(); } return; }
+  if (z.t === 'ahoj') {
+    if (z.role === 'platno') {
+      if (!platna[cid]) { const obs = Object.values(platna).map((p) => p.cislo); let n = 1; while (obs.includes(n)) n++; platna[cid] = { cislo: n, pohled: 'auto' }; }
+      if (!platna[cid].kdy || ted - platna[cid].kdy > 12000) setTimeout(kresliOdkazy);
+      platna[cid].kdy = ted; H.jednomu(cid, { t: 'platno', ...platna[cid] });
+    } else if (z.role === 'moderator') {
+      if (z.token !== klice.token) return H.jednomu(cid, { t: 'chyba', chyba: 'token' });
+      moderatori[cid] = ted; posliMod(cid);
+    } else if (G) { const t = J.tymKlienta(G, cid); if (t) osobni(cid, t); }
+    return;
+  }
+  if (z.t === 'povel') { if (z.token === klice.token && z.p && typeof z.p === 'object') povel(z.p); return; }
+  if (!G) return;
+  if (z.t === 'prihlas') {
+    const r = J.prihlas(G, cid, z.jm, z.pin);
+    if (r.chyba) return H.jednomu(cid, { t: 'chyba', chyba: r.chyba });
+    osobni(cid, r.id); return zmena();
+  }
+  const tym = J.tymKlienta(G, cid); if (!tym) return;
+  if (z.t === 'odpoved' && J.odpovez(G, tym, z.k, z.v, ted)) { osobni(cid, tym, z.k); zmena(false); }
+  if (z.t === 'zolik' && J.vsadZolika(G, tym)) { osobni(cid, tym); zmena(); }
+}
+
+// ---------- vzhled ----------
+const obsah = $('#obsah'), hlavicka = $('.spravce > header'), listy = $('.zalozky');
+function kresliHlavu() {
+  const n = H?.rozvod.pocet || 0, c = H?.rozvod.uzly.length || 3;
+  hlavicka.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('span', { class: 'stav ' + (!n ? 'ne' : n < c ? 'cast' : '') }, n ? `Spojeno přes ${n} z ${c} uzlů` : 'Připojuji se'), H && h('span', { class: 'pravo' }, 'Kód ', h('b', {}, peknyKod(H.kod))));
+  listy.replaceChildren(...Object.entries({ hra: 'Hra', sady: 'Sady otázek', odkazy: 'QR kódy a projekce', nastaveni: 'Nastavení' }).map(([k, t]) => h('button', { role: 'tab', 'aria-selected': String(zalozka === k), onclick: () => { zalozka = k; upravuji = null; kresli(); } }, t)));
+}
+function kresli() { kresliHlavu(); obsah.replaceChildren(); ({ hra: kresliHru, sady: kresliSady, odkazy: kresliOdkazy, nastaveni: kresliNastaveni })[zalozka](); }
+
+function spustSadu(s, ponechat) {
+  let cista; try { cista = zkontroluj(s); } catch (e) { return hlaska(e.message, true); }
+  const tymy = ponechat && G ? Object.fromEntries(Object.entries(G.tymy).map(([i, t]) => [i, { ...t, uprava: 0, zolik: null }])) : {};
+  if (!uloz('hra.sada', cista)) return;
+  G = J.novaHra(cista, nast, tymy); odeslanyObr = null; zalozka = 'hra'; kresli(); zmena();
+}
+
+let podpisHry = '';
+function kresliHru() {
+  if (zalozka !== 'hra' || !H) return;
+  if (!G) return obsah.replaceChildren(h('div', { class: 'sloupec' }, h('h2', {}, 'Vyber sadu a začni'), h('p', {}, 'Otevři Sady otázek a u té správné klepni na Hrát.'), h('div', {}, h('button', { class: 'hl', onclick: () => { zalozka = 'sady'; kresli(); } }, 'Sady otázek'))));
+  if (!$('.dva', obsah)) {
+    podpisHry = '';
+    obsah.replaceChildren(h('div', { class: 'dva' }, h('div', { class: 'panel' }), h('div', { class: 'sloupec' }, h('h3', {}, 'Přihlášení týmů'), h('div', { style: 'max-width:14rem' }, qr(adresa('index.html', H.kod))), h('p', { id: 'online', class: 'tlum' }),
+      h('div', { class: 'rada' }, h('a', { class: 'tl', target: '_blank', href: adresa('platno.html', H.kod) }, 'Otevřít projekci'), h('button', { onclick: vysledky }, 'Stáhnout výsledky')),
+      h('div', { class: 'rada' }, jistota('Hrát znovu se stejnými týmy', 'Smazat body?', () => spustSadu(G.sada, true), { class: 'tichy' }), jistota('Nová hra od nuly', 'Smazat i týmy?', () => spustSadu(G.sada), { class: 'tichy' })),
+      h('p', { class: 'tlum' }, 'Tenhle panel nech během kvízu otevřený, hra běží v něm. Když ho omylem zavřeš nebo obnovíš, otevři ho znovu ve stejném prohlížeči a pokračuje se, kde se skončilo.'))));
+  }
+  const M = J.moderatorsky(G, Date.now()); if (M.S.zbyva !== undefined) M.S.konec = G.konec;
+  const { zbyva, ...bez } = M.S, p = JSON.stringify([M, bez], (k, v) => (k === 'zbyva' ? undefined : v));
+  if (p !== podpisHry) { podpisHry = p; panel($('.panel', obsah), M, povel); }
+  kresliOnline();
+}
+function kresliOnline() {
+  const e = $('#online'); if (!e || !G) return; const ted = Date.now();
+  const mrtve = Object.values(G.tymy).filter((t) => !t.klienti.some((c) => ted - (naposled[c] || 0) < 45000)).map((t) => t.jmeno);
+  e.textContent = `${tymu(Object.keys(G.tymy).length)} ve hře.` + (mrtve.length ? ` Telefon spí nebo je mimo signál: ${mrtve.join(', ')}.` : '') + ` Moderátor na telefonu: ${Object.values(moderatori).some((t) => ted - t < 20000) ? 'připojen' : 'nepřipojen'}.`;
+}
+function stahni(jmeno, data, typ = 'application/json') { const a = h('a', { href: URL.createObjectURL(new Blob([data], { type: typ })), download: jmeno }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const soubor = (s) => (J.norm(s).replace(/ /g, '-') || 'kviz');
+function vysledky() {
+  // Apostrof brání tomu, aby Excel vzal název týmu jako vzorec.
+  const b = (x) => `"${String(x).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"`;
+  stahni(`vysledky-${soubor(G.sada.nazev)}.csv`, '\ufeffPořadí;Tým;Body\r\n' + J.poradi(G).map((t) => `${t.misto};${b(t.jm)};${t.b}`).join('\r\n'), 'text/csv');
+}
+
+// ---------- sady ----------
+function kresliSady() {
+  if (upravuji) return kresliEditor();
+  const vloz = h('textarea', { placeholder: 'Vlož JSON (i ze staré verze kvízu) nebo řádky z Excelu: okruh, otázka, správná odpověď, špatná, špatná, špatná', 'aria-label': 'Text k importu' });
+  const nacti = (t) => { try { const s = importuj(t); sady.push(s); if (uloz('sady', sady)) { hlaska(`Načteno: ${s.nazev}`); kresliSady(); } else sady.pop(); } catch (e) { hlaska(e.message, true); } };
+  const f = h('input', { type: 'file', accept: '.json,.txt,.csv,.tsv', hidden: true, onchange: async (e) => { if (e.target.files[0]) nacti(await e.target.files[0].text()); } });
+  obsah.replaceChildren(h('div', { class: 'dva' },
+    h('div', { class: 'sloupec' }, h('div', { class: 'rada' }, h('h2', {}, 'Sady otázek'), h('button', { class: 'pravo', onclick: () => { upravuji = prazdnaSada(); sady.push(upravuji); uloz('sady', sady); kresliSady(); } }, 'Nová sada')),
+      h('ul', { class: 'seznam' }, sady.map((s) => h('li', {}, h('span', { class: 'jm' }, h('b', {}, s.nazev), h('br', {}), h('small', { class: 'tlum' }, `${sklon(s.okruhy.length, 'okruh', 'okruhy', 'okruhů')}, ${sklon(pocetOtazek(s), 'otázka', 'otázky', 'otázek')}${s.rozstrel ? ', rozstřel' : ''}`)),
+        G && G.faze !== 'finale' && Object.keys(G.tymy).length ? jistota('Hrát', 'Ukončit rozehranou hru?', () => spustSadu(s, true), { class: 'hl' }) : h('button', { class: 'hl', onclick: () => spustSadu(s, true) }, 'Hrát'), h('button', { onclick: () => { upravuji = s; kresliSady(); } }, 'Upravit'), h('button', { onclick: () => stahni(`${soubor(s.nazev)}.json`, JSON.stringify(s, null, 2)) }, 'Stáhnout'),
+        jistota('Smazat', 'Opravdu smazat?', () => { sady = sady.filter((x) => x !== s); uloz('sady', sady); kresliSady(); }, { class: 'tichy' }))))),
+    h('div', { class: 'sloupec' }, h('h3', {}, 'Načíst otázky'), vloz, h('div', { class: 'rada' }, h('button', { class: 'hl', onclick: () => vloz.value.trim() && nacti(vloz.value) }, 'Načíst text'), h('button', { onclick: () => f.click() }, 'Ze souboru'), f),
+      h('h3', {}, 'Nechat otázky připravit'), h('p', { class: 'tlum' }, 'Zkopíruj zadání do Claude, doplň téma a výsledek vlož sem nahoru. Fakta před kvízem zkontroluj.'), h('div', {}, h('button', { onclick: () => kopiruj(ZADANI_AI) }, 'Kopírovat zadání')))));
+}
+
+async function zmensi(file) {
+  const b = await createImageBitmap(file); let m = Math.min(1, 1100 / Math.max(b.width, b.height)), kv = .8, d;
+  do { const c = h('canvas', { width: Math.round(b.width * m), height: Math.round(b.height * m) }); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height); d = c.toDataURL('image/jpeg', kv); if (kv > .5) kv -= .1; else m *= .8; } while (d.length > 150000);
+  return d;
+}
+
+function kresliEditor(otevri) {
+  const s = upravuji; let c;
+  const ul = () => { clearTimeout(c); c = setTimeout(() => uloz('sady', sady), 400); };
+  const znovu = (o) => { uloz('sady', sady); const y = scrollY; kresliEditor(o); scrollTo(0, y); };
+  const vstup = (obj, k, a = {}) => h('input', { value: obj[k] ?? '', ...a, oninput: (e) => { const v = e.target.value; if (v === '' && a.vol) delete obj[k]; else obj[k] = a.type === 'number' ? Number(v) : v; ul(); } });
+  const popisek = (t, e) => h('label', {}, t, e);
+  const posun = (pole, i, o) => { const [x] = pole.splice(i, 1); pole.splice(i + o, 0, x); };
+  const telo = (o, okr, i) => {
+    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
+    const foto = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => { try { o.obrazek = await zmensi(e.target.files[0]); znovu(o); } catch { hlaska('Obrázek se nepodařilo načíst', true); } } });
+    return h('div', { class: 'telo' },
+      popisek('Otázka', h('textarea', { value: o.text, maxlength: 400, oninput: (e) => { o.text = e.target.value; ul(); } })),
+      o.typ === 'abcd' && h('div', { class: 'sloupec', style: 'gap:.5rem' }, h('b', {}, 'Možnosti, u správné zaškrtni kolečko'), o.moznosti.map((m, j) => h('div', { class: 'rada', style: 'flex-wrap:nowrap' }, h('input', { type: 'radio', name: 'r' + s.okruhy.indexOf(okr) + '.' + i, checked: o.spravne === j, 'aria-label': `Správná je ${'ABCDEF'[j]}`, onchange: () => { o.spravne = j; ul(); } }), h('input', { value: m, 'aria-label': `Možnost ${'ABCDEF'[j]}`, maxlength: 160, oninput: (e) => { o.moznosti[j] = e.target.value; ul(); } })))),
+      o.typ === 'text' && popisek('Správná odpověď, další uznávané odděl lomítkem', h('input', { value: o.spravne.join(' / '), oninput: (e) => { o.spravne = e.target.value.split('/').map((x) => x.trim()); ul(); } })),
+      o.typ === 'odhad' && h('div', { class: 'male' }, popisek('Správné číslo', vstup(o, 'spravne', { inputmode: 'decimal' })), popisek('Jednotka', vstup(o, 'jednotka', { vol: true, placeholder: 'm, kg, Kč…' }))),
+      h('div', { class: 'male' }, popisek('Typ', typ), popisek('Body', vstup(o, 'body', { type: 'number', min: 1, max: 20, placeholder: '1', vol: true })), popisek('Čas v sekundách', vstup(o, 'limit', { type: 'number', min: 5, max: 600, placeholder: String(nast.limit), vol: true }))),
+      h('div', { class: 'male' }, popisek('Zajímavost k odpovědi (uvidí všichni)', vstup(o, 'vysvetleni', { vol: true })), popisek('Poznámka jen pro moderátora', vstup(o, 'poznamka', { vol: true }))),
+      o.obrazek && h('img', { class: 'fotka', style: 'max-height:9rem;margin:0', src: o.obrazek, alt: 'Obrázek k otázce' }),
+      h('div', { class: 'rada' }, h('button', { onclick: () => foto.click() }, o.obrazek ? 'Vyměnit obrázek' : 'Přidat obrázek'), foto, o.obrazek && h('button', { class: 'tichy', onclick: () => { delete o.obrazek; znovu(o); } }, 'Odebrat obrázek'),
+        h('button', { class: 'tichy', disabled: i === 0, onclick: () => { posun(okr.otazky, i, -1); znovu(o); } }, 'Nahoru'), h('button', { class: 'tichy', disabled: i === okr.otazky.length - 1, onclick: () => { posun(okr.otazky, i, 1); znovu(o); } }, 'Dolů'), jistota('Smazat otázku', 'Opravdu?', () => { okr.otazky.splice(i, 1); znovu(); }, { class: 'tichy' })));
+  };
+  obsah.replaceChildren(h('div', { class: 'editor' },
+    h('div', { class: 'rada' }, h('button', { onclick: () => { clearTimeout(c); uloz('sady', sady); try { zkontroluj(s); } catch (e) { hlaska('Uloženo, ale ještě chybí: ' + e.message, true); } upravuji = null; kresliSady(); } }, 'Hotovo'), h('span', { class: 'tlum' }, 'Ukládá se průběžně do tohoto prohlížeče.')),
+    popisek('Název sady', vstup(s, 'nazev', { maxlength: 80 })),
+    s.okruhy.map((okr, oi) => h('div', { class: 'okr' }, h('div', { class: 'rada' }, vstup(okr, 'nazev', { 'aria-label': 'Název okruhu', maxlength: 60 }), h('button', { class: 'tichy', disabled: oi === 0, onclick: () => { posun(s.okruhy, oi, -1); znovu(); } }, 'Nahoru'), jistota('Smazat okruh', 'I s otázkami?', () => { s.okruhy.splice(oi, 1); znovu(); }, { class: 'tichy' })),
+      okr.otazky.map((o, i) => { const d = h('details', { open: otevri === o, ontoggle: () => { if (d.open && !$('.telo', d)) d.append(telo(o, okr, i)); } }, h('summary', {}, `${i + 1}. ${o.text || 'Nová otázka'}`)); if (otevri === o) d.append(telo(o, okr, i)); return d; }),
+      h('div', {}, h('button', { onclick: () => { const n = prazdnaOtazka(); okr.otazky.push(n); znovu(n); } }, 'Přidat otázku')))),
+    h('div', {}, h('button', { onclick: () => { s.okruhy.push({ nazev: `${s.okruhy.length + 1}. okruh`, otazky: [prazdnaOtazka()] }); znovu(); } }, 'Přidat okruh')),
+    h('div', { class: 'okr' }, h('h3', {}, 'Rozstřel při remíze'), h('p', { class: 'tlum' }, 'Otázka na číslo. Použije se jen tehdy, když na konci vede víc týmů se stejným počtem bodů.'), (() => { const r = (s.rozstrel ||= { typ: 'odhad', text: '', spravne: '' }); return h('div', { class: 'male' }, popisek('Otázka', vstup(r, 'text')), popisek('Správné číslo', vstup(r, 'spravne', { inputmode: 'decimal' })), popisek('Jednotka', vstup(r, 'jednotka', { vol: true }))); })())));
+}
+
+// ---------- odkazy, QR, projekce ----------
+const POHLEDY = { auto: 'Průběh hry', qr: 'QR kód pro přihlášení', zebricek: 'Stále pořadí', cas: 'Jen odpočet' };
+function kresliOdkazy() {
+  if (zalozka !== 'odkazy' || !H || obsah.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
+  const od = (nazev, popis, url, dalsi) => h('div', { class: 'odkaz' }, h('h3', {}, nazev), h('p', { class: 'tlum' }, popis), qr(url), h('div', { class: 'rada' }, h('button', { onclick: () => kopiruj(url) }, 'Kopírovat odkaz'), h('a', { class: 'tl', href: url, target: '_blank' }, 'Otevřít')), dalsi);
+  const ziva = Object.entries(platna).filter(([, p]) => Date.now() - p.kdy < 20000).sort((a, b) => a[1].cislo - b[1].cislo);
+  obsah.replaceChildren(h('div', { class: 'sloupec', style: 'gap:2rem' },
+    h('div', { class: 'odkazy' },
+      od('Hráči', 'Na stoly a na plátno. Kód zůstává stejný, kartičky můžeš používat opakovaně.', adresa('index.html', H.kod), h('div', {}, h('button', { class: 'hl', onclick: tiskni }, 'Vytisknout kartičky na stoly'))),
+      od('Moderátor', 'Ovládání z telefonu i se správnými odpověďmi. Neukazuj ho na plátně.', adresa('moderator.html', `${H.kod}.${klice.token}`), h('div', {}, jistota('Zneplatnit starý odkaz', 'Vytvořit nový?', () => { klice.token = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => x.toString(16).padStart(2, '0')).join(''); uloz('klice', klice); moderatori = {}; kresliOdkazy(); }, { class: 'tichy' }))),
+      od('Projekce', 'Otevři na každém plátně nebo televizi zvlášť, kolikrát chceš.', adresa('platno.html', H.kod))),
+    h('div', { class: 'sloupec' }, h('h2', {}, 'Připojené projekce'), ziva.length ? h('ul', { class: 'seznam' }, ziva.map(([c, p]) => h('li', {}, h('span', { class: 'jm' }, h('b', {}, `Plátno ${p.cislo}`)), h('select', { 'aria-label': `Co ukazuje plátno ${p.cislo}`, onchange: (e) => { p.pohled = e.target.value; e.target.blur(); H.jednomu(c, { t: 'platno', ...p }); } }, Object.entries(POHLEDY).map(([k, t]) => h('option', { value: k, selected: p.pohled === k }, t)))))) : h('p', { class: 'tlum' }, 'Zatím žádná. Jakmile projekci otevřeš, objeví se tady a vybereš, co má ukazovat.'))));
+}
+function tiskni() {
+  $('.tisk').replaceChildren(...Array.from({ length: 6 }, () => h('div', {}, h('h2', {}, 'Hospodský kvíz'), qr(adresa('index.html', H.kod)), h('b', {}, peknyKod(H.kod)), h('span', {}, 'Naskenujte, pojmenujte tým a hrajte.'), h('small', {}, 'Stačí jeden telefon na stůl.'))));
+  print();
+}
+
+// ---------- nastavení ----------
+function kresliNastaveni() {
+  const zm = (k, v) => { nast[k] = v; uloz('nastaveni', nast); if (G) { G.nast = { ...nast }; zmena(); } };
+  const zat = (k, t, p) => h('div', {}, h('label', { class: 'volba' }, h('input', { type: 'checkbox', checked: nast[k], onchange: (e) => zm(k, e.target.checked) }), t), h('p', { class: 'tlum' }, p));
+  const f = h('input', { type: 'file', accept: '.json', hidden: true, onchange: async (e) => { try { const d = JSON.parse(await e.target.files[0].text()); if (!d.klice?.sp || !Array.isArray(d.sady)) throw 0; const s = d.sady.map((x) => { try { return { ...zkontroluj(x) }; } catch { return x; } }); if (uloz('sady', s) && uloz('klice', d.klice) && uloz('nastaveni', d.nast || {})) { localStorage.removeItem('kviz.hra'); location.reload(); } } catch { hlaska('Tohle není záloha kvízu', true); } } });
+  obsah.replaceChildren(h('div', { class: 'dva' }, h('div', { class: 'sloupec' }, h('h2', {}, 'Pravidla'),
+    h('label', {}, 'Čas na otázku v sekundách', h('input', { type: 'number', min: 5, max: 600, value: nast.limit, style: 'max-width:9rem', onchange: (e) => zm('limit', Math.min(600, Math.max(5, Math.round(+e.target.value) || 30))) })),
+    h('label', {}, 'Správné odpovědi ukázat', h('select', { style: 'max-width:20rem', disabled: G && !['lobby', 'okruh', 'tabulka', 'finale'].includes(G.faze), onchange: (e) => zm('odhal', e.target.value) }, h('option', { value: 'hned', selected: nast.odhal === 'hned' }, 'hned po každé otázce'), h('option', { value: 'okruh', selected: nast.odhal === 'okruh' }, 'najednou po celém okruhu'))),
+    zat('zolik', 'Žolík', 'Každý tým může jednou za hru vsadit na okruh a mít z něj dvojnásobek bodů.'),
+    zat('rychlost', 'Bod navíc za rychlost', 'Dostane ho nejrychlejší správná odpověď. U pomalejšího signálu to nemusí být fér.')),
+    h('div', { class: 'sloupec' }, h('h2', {}, 'Záloha'), h('p', {}, 'Sady, pravidla i kód kvízu jsou uložené jen v tomto prohlížeči. Zálohou je přeneseš na jiný počítač. Soubor obsahuje klíče ke hře, nikomu ho neposílej.'), h('div', { class: 'rada' }, h('button', { onclick: () => stahni('zaloha-kvizu.json', JSON.stringify({ sady, klice, nast })) }, 'Stáhnout zálohu'), h('button', { class: 'tichy', onclick: () => f.click() }, 'Obnovit ze zálohy'), f))));
+}
+
+// ---------- start ----------
+async function start() {
+  H = await hostitel(klice, { prijem, zmena: (jo) => { kresliHlavu(); if (jo) zmena(); } });
+  bdeni(); kresli(); vysli();
+  // Časovač běží ve workeru, protože karty na pozadí prohlížeč zpomaluje.
+  const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'])));
+  let i = 0; w.onmessage = () => { if (G && J.tik(G, Date.now())) zmena(); if (++i % 16 === 0) { H.vsem({ t: 'tep', stav: posledniStav }); kresliOnline(); } };
+}
+kresliHlavu();
+obsah.replaceChildren(h('div', { class: 'sloupec' }, h('h2', {}, 'Kvíz už je otevřený v jiném okně'), h('p', {}, 'Hru může řídit jen jeden panel. Zavři ten druhý a tenhle se sám rozběhne.')));
+navigator.locks ? navigator.locks.request('kviz-hostitel', () => { start(); return new Promise(() => {}); }) : start();

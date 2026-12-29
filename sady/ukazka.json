@@ -1,0 +1,27 @@
+{
+  "nazev": "Hospodská všehochuť (ukázka)",
+  "okruhy": [
+    { "nazev": "U výčepu", "otazky": [
+      { "typ": "abcd", "text": "Která rostlina dává pivu typickou hořkost?", "moznosti": ["Ječmen", "Chmel", "Kvasnice", "Pelyněk"], "spravne": 1 },
+      { "typ": "abcd", "text": "Z jaké obiloviny se nejčastěji vyrábí slad na český ležák?", "moznosti": ["Žito", "Oves", "Pšenice", "Ječmen"], "spravne": 3 },
+      { "typ": "odhad", "text": "Ve kterém roce uvařil Josef Groll v Plzni první várku světlého ležáku?", "spravne": 1842, "vysvetleni": "Bylo to 5. října 1842." },
+      { "typ": "text", "text": "Ve kterém městě se vaří Budvar?", "spravne": ["České Budějovice", "Budějovice", "Budějice"], "poznamka": "Uznat i hovorové zkratky." },
+      { "typ": "abcd", "text": "Kolik půllitrů natočíš z padesátilitrového sudu, když nic nevyteče vedle?", "moznosti": ["50", "80", "100", "150"], "spravne": 2 }
+    ] },
+    { "nazev": "Česko od stolu", "otazky": [
+      { "typ": "abcd", "text": "Která řeka neprotéká Ostravou?", "moznosti": ["Morava", "Ostravice", "Odra", "Opava"], "spravne": 0 },
+      { "typ": "text", "text": "Kdo napsal Osudy dobrého vojáka Švejka? Stačí příjmení.", "spravne": ["Hašek", "Jaroslav Hašek"] },
+      { "typ": "odhad", "text": "Kolik metrů nad mořem má Sněžka?", "spravne": 1603, "jednotka": "m" },
+      { "typ": "abcd", "text": "Kolik má Česko krajů, když počítáme i Prahu?", "moznosti": ["10", "12", "14", "16"], "spravne": 2 },
+      { "typ": "abcd", "text": "Ve kterém japonském městě vyhráli Češi v roce 1998 olympijský hokej?", "moznosti": ["Sapporo", "Nagano", "Tokio", "Ósaka"], "spravne": 1 }
+    ] },
+    { "nazev": "Všehochuť", "otazky": [
+      { "typ": "text", "text": "Která planeta obíhá nejblíž Slunci?", "spravne": ["Merkur"] },
+      { "typ": "abcd", "text": "Který prvek má chemickou značku Au?", "moznosti": ["Stříbro", "Hliník", "Zlato", "Měď"], "spravne": 2 },
+      { "typ": "odhad", "text": "Kolik kostí má obvykle dospělý člověk?", "spravne": 206 },
+      { "typ": "abcd", "text": "Kolik strun mají housle?", "moznosti": ["Čtyři", "Pět", "Šest", "Sedm"], "spravne": 0 },
+      { "typ": "abcd", "text": "Kolik hráčů má na ledě hokejový tým v plné sestavě i s brankářem?", "moznosti": ["Pět", "Šest", "Sedm", "Jedenáct"], "spravne": 1 }
+    ] }
+  ],
+  "rozstrel": { "text": "Kolik metrů měří Eiffelova věž i s anténou?", "spravne": 330, "jednotka": "m" }
+}
