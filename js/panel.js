@@ -1,5 +1,5 @@
 // Ovládání hry. Stejný panel používá správce i moderátor na telefonu.
-import { h, pullitr, jistota, bodu } from './ui.js?v=2.3.1';
+import { h, pullitr, jistota, bodu } from './ui.js?v=2.4';
 
 const FAZE = { lobby: 'Týmy se přihlašují', okruh: 'Úvod okruhu', vypraveni: 'Vyprávíte vy', otazka: 'Odpovídá se', stop: 'Odpovědi uzavřené', odhaleni: 'Správná odpověď je venku', kontrola: 'Procházíme odpovědi', tabulka: 'Průběžné pořadí', scitani: 'Sčítání', finale: 'Konec, vítěz vyhlášen' };
 let otevrene = {};

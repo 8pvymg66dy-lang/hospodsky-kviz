@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.3.1';
-import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, jmeni, penizky, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.3.1';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.4';
+import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, jmeni, penizky, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.4';
 
 const P = $('.platno'), hlava = $('header', P), hl = $('main', P), kod = cistyKod(location.hash.slice(1));
 let S = null, pohled = 'auto', cislo = null, obrazky = {}, podpis = '', spoj = {}, K, zvuk = null;

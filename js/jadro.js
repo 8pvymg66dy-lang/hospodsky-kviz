@@ -60,7 +60,7 @@ export function uspesni(G, k) {
 export const jeZivot = (G) => !!G?.sada?.okruhy.some((o) => o.otazky.some((x) => x.typ === 'volba'));
 const zolikJde = (G) => G.nast.zolik && !jeZivot(G);
 const hnedOdhalit = (G) => G.rozstrel || G.nast.odhal === 'hned' || jeZivot(G);
-const NEROZHODL = 1, DLUH_KAZI = 2; // o kolik radosti přijde, kdo se nerozhodl a kdo je po rozhodnutí v dluhu
+const NEROZHODL = 1, DLUH_KAZI = 3; // o kolik radosti přijde, kdo se nerozhodl a kdo je po rozhodnutí v dluhu
 
 function mezitim(z, ot) {
   const m = ot.mezitim; if (!m) return;

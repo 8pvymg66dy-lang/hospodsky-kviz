@@ -4,7 +4,7 @@
  "okruhy": [
   {
    "nazev": "Kluk",
-   "pribeh": "Dámy a pánové, dnes večer jste všichni Jarda. Ročník 1945, uši odstáté, kapsy prázdné. Prožijete celý jeho život a budete za něj rozhodovat. Nejde jen o peníze: Jarda sbírá i radost. Bod za peníze dostane za každé dvě a půl tehdejší průměrné mzdy. Vyhraje ten, kdo bude mít na konci nejvíc obojího dohromady.",
+   "pribeh": "Dámy a pánové, dnes večer jste všichni Jarda. Ročník 1945, uši odstáté, kapsy prázdné. Prožijete celý jeho život a budete za něj rozhodovat. Nejde jen o peníze: Jarda sbírá i radost. Bod za peníze dostane za každé dvě tehdejší průměrné mzdy. Vyhraje ten, kdo bude mít na konci nejvíc obojího dohromady.",
    "otazky": [
     {
      "typ": "volba",
@@ -54,7 +54,7 @@
       },
       "dluh": 1
      },
-     "bod": 2750,
+     "bod": 2200,
      "mena": "Kčs",
      "poznamka": "Kurz reformy: Seznam Zprávy, ČT24. Pedro od roku 1968: MediaGuru. Babička je vymyšlená, prezidentovo ujištění o pevné měně ne.",
      "limit": 40
@@ -101,7 +101,7 @@
       },
       "dluh": 1.6058
      },
-     "bod": 3260,
+     "bod": 2610,
      "mena": "Kčs",
      "poznamka": "Mzda: ČSÚ. Výdělek na brigádě je modelový.",
      "limit": 40
@@ -149,7 +149,7 @@
       },
       "dluh": 1.5007
      },
-     "bod": 3860,
+     "bod": 3090,
      "mena": "Kčs",
      "poznamka": "Mzda ČSÚ, úrok knížky: Seznam Zprávy. Útraty jsou modelové.",
      "limit": 40
@@ -157,8 +157,8 @@
    ]
   },
   {
-   "nazev": "Svatba, auto, televize",
-   "pribeh": "Jarda dospěl. Od teď každý rok něco málo odloží sám, desetinu průměrné mzdy. Ale pozor: kdo je v dluzích, špatně spí a při každém rozhodnutí přijde o dva body radosti. O tom velkém ale pořád rozhodujete vy. A Mařenka.",
+   "nazev": "Svatba a plínky",
+   "pribeh": "Jarda dospěl. Od teď každý rok něco málo odloží sám, desetinu průměrné mzdy. Ale pozor: kdo je v dluzích, špatně spí a při každém rozhodnutí přijde o tři body radosti. O tom velkém ale pořád rozhodujete vy. A Mařenka.",
    "otazky": [
     {
      "typ": "volba",
@@ -174,7 +174,7 @@
      ],
      "nasledky": [
       {
-       "text": "Máte vlastní dveře! A klíč! Za dvě děti stát odpustil šest tisíc, zbytek splácíte z výplaty a trochu z úspor.",
+       "text": "Máte vlastní dveře! A klíč! Za každé dítě stát kus odpustí, zbytek splácíte z výplaty a trochu z úspor.",
        "ucinek": {
         "uspory": -12000,
         "radost": 9
@@ -202,11 +202,176 @@
       },
       "dluh": 1.6058
      },
-     "bod": 5410,
+     "bod": 4330,
      "mena": "Kčs",
      "poznamka": "Nařízení č. 14/1973 Sb.: příspěvek 2 000 Kčs na první a 4 000 Kčs na další dítě. Úroky: Seznam Zprávy. Zisk z uložení je modelový odhad.",
      "limit": 40
     },
+    {
+     "typ": "volba",
+     "kdy": "1974, 29 let",
+     "titulek": "První dítě",
+     "fakt": "V roce 1974 se v českých zemích narodilo rekordních 194 215 dětí.",
+     "vypravej": "Půl čtvrté ráno. Mařenka drží kufřík a vy držíte klíče od auta, které nemáte. Do porodnice vás pustili přesně po vrátnici. Pod oknem mrzne dalších šest tatínků a všichni mávají na stejné okno. Konečně se objeví sestřička a volá: „Holka! Tři čtyřicet!“ Začnete brečet. Pán vedle vás taky, a přitom ještě neví, že to platilo jemu. Vaše je až ta další. Ale taky holka! Bude to Jana.",
+     "text": "Jste táta! Co uděláte jako první?",
+     "moznosti": [
+      "Jdu to zapít s partou",
+      "Koupím nejlepší kočárek ve městě",
+      "Založím malé vkladní knížku",
+      "Zavolám na pomoc tchyni"
+     ],
+     "nasledky": [
+      {
+       "text": "Zapíjelo se tři dny. Na matrice jste pak jméno vlastní dcery napsal až na druhý pokus.",
+       "ucinek": {
+        "uspory": -1200,
+        "radost": 5
+       }
+      },
+      {
+       "text": "Hluboký, chromovaný, odpružený jako limuzína. Sousedky se koukají nejdřív do kočáru a pak teprve na dítě.",
+       "ucinek": {
+        "uspory": -1500,
+        "radost": 7
+       }
+      },
+      {
+       "text": "Mařenka je dojatá, malá to prospala. Na knížku si vzpomene v osmnácti a koupí si motorku.",
+       "ucinek": {
+        "uspory": -1000,
+        "radost": 4
+       }
+      },
+      {
+       "text": "Přijela na týden. Odjela v říjnu. Zato jste se párkrát vyspali.",
+       "ucinek": {
+        "uspory": 800,
+        "radost": -1
+       }
+      }
+     ],
+     "bez": 1,
+     "mezitim": {
+      "pricti": 2600,
+      "rust": {
+       "uspory": 1.02
+      },
+      "dluh": 1.07
+     },
+     "bod": 4470,
+     "mena": "Kčs",
+     "poznamka": "Rekord 194 215 narozených: Seznam Zprávy, Husákovy děti. Útraty jsou modelové.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "1975, 30 let",
+     "titulek": "Mateřská končí",
+     "fakt": "Placená mateřská dovolená trvá 26 týdnů. Průměrná hrubá mzda: 2 313 Kčs.",
+     "vypravej": "Malá Jana umí tři věci: jíst, spát a neudělat ani jedno, když se to hodí. A Mařence končí mateřská. Dvacet šest týdnů, to je půl roku. Na první dítě už stát mámě doma dál nepřispívá. Mařenka se na vás dívá, malá se na vás dívá a tchyně, ta se na vás nedívá, ta už balí kufr, že by jako mohla pomoct.",
+     "text": "Jak to doma zařídíte?",
+     "moznosti": [
+      "Mařenka půjde do práce a malá do jeslí",
+      "Mařenka zůstane doma, vyžijeme z jednoho platu",
+      "Hlídat bude tchyně",
+      "Doma zůstanu já"
+     ],
+     "nasledky": [
+      {
+       "text": "Máte zase dva platy. Jana si z jeslí přinesla první slovo a prvních sedm rým.",
+       "ucinek": {
+        "uspory": 7000
+       }
+      },
+      {
+       "text": "Jeden plat na tři krky. Zato jste u prvních krůčků byli oba. Vy jste je teda prospal na gauči.",
+       "ucinek": {
+        "uspory": -4000,
+        "radost": 7
+       }
+      },
+      {
+       "text": "Peníze jsou, klid není. Jana umí v roce a půl celou větu: „To se takhle nedělá.“",
+       "ucinek": {
+        "uspory": 7000,
+        "radost": -3
+       }
+      },
+      {
+       "text": "Kadrovák se smál, až mu spadly brýle. Doma zůstala Mařenka a vám celá fabrika říká maminko.",
+       "ucinek": {
+        "uspory": -4000,
+        "radost": 5
+       }
+      }
+     ],
+     "bez": 0,
+     "mezitim": {
+      "pricti": 2680,
+      "rust": {
+       "uspory": 1.02
+      },
+      "dluh": 1.07
+     },
+     "bod": 4630,
+     "mena": "Kčs",
+     "poznamka": "Mateřská 26 týdnů: důvodová zpráva z roku 1971 (psp.cz). Mateřský příspěvek na jediné dítě se tehdy vyplácel jen výjimečně. Dopad na rodinné peníze je modelový.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "1976, 31 let",
+     "titulek": "A do páru kluk",
+     "fakt": "Stará-li se máma doma o druhé dítě, dostává 500 Kčs měsíčně, nejdéle do jeho dvou let.",
+     "vypravej": "Kluk! Petr! Řve tak, že sousedi klepou na topení, a on jim odpovídá. Mařenka si sedla s tužkou: na druhé dítě dává stát pětistovku měsíčně, když zůstane doma, a přídavky na dvě děti dělají 430 korun. Vy jste si taky sedl s tužkou a spočítal, že látkové plínky se vyvařují každý den, a v neděli dvakrát.",
+     "text": "Jak to zvládnete se dvěma?",
+     "moznosti": [
+      "Mařenka doma s příspěvkem a já hned po práci domů",
+      "Mařenka doma a já beru melouchy každý víkend",
+      "Mařenka do práce, děti do jeslí"
+     ],
+     "nasledky": [
+      {
+       "text": "Přebalíte i poslepu. V hospodě si mysleli, že jste se odstěhoval.",
+       "ucinek": {
+        "uspory": -1500,
+        "radost": 8
+       }
+      },
+      {
+       "text": "Peněz jak želez. Petr vám do tří let říkal „strejdo“.",
+       "ucinek": {
+        "uspory": 12000,
+        "radost": -3
+       }
+      },
+      {
+       "text": "Dva platy a ráno závod: dvě děti, tři šály, jedna tramvaj. Vyhrává tramvaj.",
+       "ucinek": {
+        "uspory": 15000,
+        "radost": -3
+       }
+      }
+     ],
+     "bez": 0,
+     "mezitim": {
+      "pricti": 2780,
+      "rust": {
+       "uspory": 1.02
+      },
+      "dluh": 1.07
+     },
+     "bod": 4760,
+     "mena": "Kčs",
+     "poznamka": "Mateřský příspěvek 500 Kčs do dvou let dítěte: zákon č. 107/1971 Sb. Přídavky 430 Kčs na dvě děti od roku 1973 (psp.cz). Výdělky jsou modelové.",
+     "limit": 40
+    }
+   ]
+  },
+  {
+   "nazev": "Auto, stan a televize",
+   "pribeh": "Dvě děti, čtyři krky a jeden sen: jet někam, kde nevisí plínky na šňůře. Přichází doba front, chalup a bonů. A Mařenka má v kabelce síťovku, kdyby něco dávali.",
+   "otazky": [
     {
      "typ": "volba",
      "kdy": "1977, 32 let",
@@ -250,15 +415,117 @@
      ],
      "bez": 3,
      "mezitim": {
-      "pricti": 11240,
+      "pricti": 2860,
       "rust": {
-       "uspory": 1.0824
+       "uspory": 1.02
       },
-      "dluh": 1.3108
+      "dluh": 1.07
      },
-     "bod": 6160,
+     "bod": 4920,
      "mena": "Kčs",
      "poznamka": "Ceny a mzda 1977: E15 (ceník Mototechny), ČSÚ. Cena ojetého vozu je modelová.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "1979, 34 let",
+     "titulek": "Nebudeme tři?",
+     "fakt": "Přídavky na děti měsíčně: na dvě 430 Kčs, na tři 880 Kčs.",
+     "vypravej": "Děti konečně spí celou noc. Zvláštní ticho. A v tom tichu Mařenka řekne: „Jardo, co kdybychom byli tři?“ Vy na to: „My jsme přece čtyři.“ Ona myslela děti. Za tři děti jsou přídavky dvojnásobné než za dvě, jenže boty, svačiny a místo v autě se nezdvojnásobí. Z pokojíčku se ozve Petr. Že by radši psa.",
+     "text": "Co na to řeknete?",
+     "moznosti": [
+      "Jdeme do toho, bude nás pět",
+      "Dvě děti stačí",
+      "Pořídíme psa"
+     ],
+     "nasledky": [
+      {
+       "text": "Narodila se Lenka. Boty dědí po Janě, kalhoty po Petrovi a hlas po tchyni.",
+       "ucinek": {
+        "uspory": -8000,
+        "radost": 10
+       }
+      },
+      {
+       "text": "Rozumné. Mařenka týden mlčela a pak se přihlásila na aerobik. Tehdy se mu říkalo Spartakiáda.",
+       "ucinek": {
+        "radost": 2
+       }
+      },
+      {
+       "text": "Pes sežral Mařenčiny lodičky a půl gauče. Ale jako jediný vás u dveří vítá pokaždé.",
+       "ucinek": {
+        "uspory": -1500,
+        "radost": 6
+       }
+      }
+     ],
+     "bez": 1,
+     "mezitim": {
+      "pricti": 6060,
+      "rust": {
+       "uspory": 1.0404
+      },
+      "dluh": 1.1449
+     },
+     "bod": 5190,
+     "mena": "Kčs",
+     "poznamka": "Přídavky na děti od 1. ledna 1973: návrh zákona, tisk 20 (psp.cz). Náklady na dítě a psa jsou modelové.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "1980, 35 let",
+     "titulek": "Kam na dovolenou",
+     "fakt": "Průměrná hrubá mzda: 2 656 Kčs.",
+     "vypravej": "V práci visí na nástěnce poukaz do podnikového střediska. V cestovce visí plakát s Černým mořem a pod ním fronta až na ulici. Švagr nabízí stan. Prý nepromokavý. Prý ho v tom taky ujistil švagr. Děti se ptají, jestli je v moři opravdu sůl, a Mařenka se ptá, jestli je v moři opravdu vana.",
+     "text": "Kam pojede rodina?",
+     "moznosti": [
+      "K moři do Bulharska",
+      "Se stanem k Máchovu jezeru",
+      "Do podnikového střediska",
+      "Nikam, natřu plot"
+     ],
+     "nasledky": [
+      {
+       "text": "Dva dny ve vlaku, kufr konzerv a pak: moře! Děti ho ochutnaly. Je v něm sůl.",
+       "ucinek": {
+        "uspory": -9000,
+        "radost": 9
+       }
+      },
+      {
+       "text": "Stan promokl první noc. Hráli jste karty pod slunečníkem a děti dodnes tvrdí, že to bylo nejlepší léto.",
+       "ucinek": {
+        "uspory": -1500,
+        "radost": 6
+       }
+      },
+      {
+       "text": "Polopenze, stolní tenis a na vedlejším pokoji váš mistr. Budil vás na ranní.",
+       "ucinek": {
+        "uspory": -800,
+        "radost": 2
+       }
+      },
+      {
+       "text": "Plot je krásný. Děti se ve slohu „Moje prázdniny“ rozepsaly o barvě.",
+       "ucinek": {
+        "radost": -3
+       }
+      }
+     ],
+     "bez": 2,
+     "mezitim": {
+      "pricti": 3120,
+      "rust": {
+       "uspory": 1.02
+      },
+      "dluh": 1.07
+     },
+     "bod": 5310,
+     "mena": "Kčs",
+     "poznamka": "Mzda: ČSÚ. Ceny dovolených jsou modelové.",
      "limit": 40
     },
     {
@@ -297,23 +564,119 @@
      ],
      "bez": 2,
      "mezitim": {
-      "pricti": 31560,
+      "pricti": 21090,
       "rust": {
-       "uspory": 1.1951
+       "uspory": 1.1262
       },
-      "dluh": 1.8385
+      "dluh": 1.5007
      },
-     "bod": 7410,
+     "bod": 5930,
      "mena": "Kčs",
      "poznamka": "Cena televize odpovídá konci 80. let: Deník, Seznam Zprávy. Náklady na chatu jsou modelové.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "1988, 43 let",
+     "titulek": "Džíny za bony",
+     "fakt": "Průměrná hrubá mzda: 3 095 Kčs. Pravé džíny jsou v Tuzexu a tam se platí bony.",
+     "vypravej": "Janě je čtrnáct a přestala s vámi mluvit. Důvod má nohavice a nýty. „Všichni ve třídě mají džíny! Jenom já chodím v teplákách jak soudruh tělocvikář!“ Před Tuzexem stojí pán v lesklé bundě a šeptá: „Bony, bony?“ Babička šeptá taky: že má doma modrou látku a šicí stroj.",
+     "text": "Jak to vyřešíte?",
+     "moznosti": [
+      "Koupím bony od pána v bundě",
+      "Ušije je babička",
+      "Tepláky jsou taky kalhoty"
+     ],
+     "nasledky": [
+      {
+       "text": "Pán vám tykal a hodinky měl tři. Jana v džínách i spala. Mluví s vámi! Říká: „Dáš mi na kino?“",
+       "ucinek": {
+        "uspory": -1500,
+        "radost": 6
+       }
+      },
+      {
+       "text": "Mají švy i tam, kde by to amerického krejčího nikdy nenapadlo. Jana je nosí jen na sběr brambor.",
+       "ucinek": {
+        "uspory": -150,
+        "radost": -1
+       }
+      },
+      {
+       "text": "Jana mlčela do Vánoc. Pak jste to vzdal a koupil jí je stejně, jen dráž.",
+       "ucinek": {
+        "uspory": -2000,
+        "radost": -3
+       }
+      }
+     ],
+     "bez": 1,
+     "mezitim": {
+      "pricti": 7260,
+      "rust": {
+       "uspory": 1.0404
+      },
+      "dluh": 1.1449
+     },
+     "bod": 6190,
+     "mena": "Kčs",
+     "poznamka": "Mzda: ČSÚ. Prodej za bony v Tuzexu: Seznam Zprávy. Ceny jsou modelové.",
      "limit": 40
     }
    ]
   },
   {
    "nazev": "Divoká devadesátá",
-   "pribeh": "Cinklo se klíči a všechno je jinak. Kolega z dílny má firmu, soused má tři a jeden známý už má i soud. Jardovi je pětačtyřicet a kolem něj všichni bohatnou. Aspoň to říkají.",
+   "pribeh": "Cinklo se klíči a všechno je jinak. Kolega z dílny má firmu, soused má tři a jeden známý už má i soud. Jardovi je přes čtyřicet a kolem něj všichni bohatnou. Aspoň to říkají.",
    "otazky": [
+    {
+     "typ": "volba",
+     "kdy": "1989, 44 let",
+     "titulek": "Hurá do Vídně",
+     "fakt": "Od 4. prosince 1989 nechce Rakousko víza. Na pas dostanete 300 šilinků za 530 Kčs.",
+     "vypravej": "Prosinec 1989. Ještě vám cinká v uších od klíčů a už stojíte ve frontě na hranicích. Pětihodinové. Celá rodina v autě, na klíně řízky, v kapse tři sta šilinků na osobu. Ve Vídni svítí i to, co svítit nemusí. Petr stojí před výlohou s magnetofonem, Jana před výlohou s botami a Mařenka před záchodem, který je placený.",
+     "text": "Co s prvními šilinky?",
+     "moznosti": [
+      "Utratíme všechno: čokoláda, žvýkačky, dárky",
+      "Koupíme jednu kávu a dorty na čtyři vidličky",
+      "Jen se podíváme, řízky máme svoje"
+     ],
+     "nasledky": [
+      {
+       "text": "Žvýkačky chutnaly po svobodě. Ještě o Velikonocích. Pořád ta samá.",
+       "ucinek": {
+        "uspory": -2100,
+        "radost": 9
+       }
+      },
+      {
+       "text": "Seděli jste jako páni. Účet jste si nechali zarámovat, protože za ty peníze to jinak nešlo.",
+       "ucinek": {
+        "uspory": -1000,
+        "radost": 7
+       }
+      },
+      {
+       "text": "Pokoukali jste zadarmo a šilinky prodali se ziskem švagrovi. Děti o tom vyprávějí doteď, ale jinak.",
+       "ucinek": {
+        "uspory": 300,
+        "radost": 1
+       }
+      }
+     ],
+     "bez": 2,
+     "mezitim": {
+      "pricti": 3710,
+      "rust": {
+       "uspory": 1.02
+      },
+      "dluh": 1.07
+     },
+     "bod": 6340,
+     "mena": "Kčs",
+     "poznamka": "Zrušení víz 4. 12. 1989 a kurz 300 šilinků za 530 Kčs: Radio Prague International. Útraty jsou modelové.",
+     "limit": 40
+    },
     {
      "typ": "volba",
      "kdy": "1991, 45 let",
@@ -350,13 +713,13 @@
      ],
      "bez": 1,
      "mezitim": {
-      "pricti": 19390,
+      "pricti": 7820,
       "rust": {
-       "uspory": 1.1041
+       "uspory": 1.0404
       },
-      "dluh": 1.4026
+      "dluh": 1.1449
      },
-     "bod": 9490,
+     "bod": 7590,
      "mena": "Kčs",
      "poznamka": "Inflace 1991: ČSÚ. Výdělek stánku je smyšlený model.",
      "limit": 40
@@ -404,17 +767,71 @@
       },
       "dluh": 1.12
      },
-     "bod": 11610,
+     "bod": 9290,
      "mena": "Kčs",
      "poznamka": "ČT24 (účast, slogan, 16 miliard, průměrný třicetinásobek), Finex (cena). Vlastní výběr mohl dopadnout i špatně, počítáme s průměrem.",
      "limit": 40
     },
     {
      "typ": "volba",
+     "kdy": "1993, 48 let",
+     "titulek": "Dcera míří do Prahy",
+     "fakt": "Od ledna 1993 jsme Česká republika. Průměrná hrubá mzda: 5 817 Kč.",
+     "vypravej": "Rozdělil se stát a u vás se dělí domácnost. Jana odmaturovala a oznámila, že jde na vysokou. Do Prahy. Mařenka brečí, protože jí dítě odchází. Vy brečíte, protože jste viděl cenu koleje, skript a jídla. A Petrovi je sedmnáct a už si ve sklepě měří dceřin pokoj. Tedy ne dceřin. Teď už svůj.",
+     "text": "Jak ji podpoříte?",
+     "moznosti": [
+      "Studuj, zaplatíme ti všechno",
+      "Studuj, ale na útratu si vydělej",
+      "Škol už bylo dost, běž vydělávat"
+     ],
+     "nasledky": [
+      {
+       "text": "Pět let posíláte peníze a buchty. Vrací se krabičky od buchet. Na promoci jste tleskal ve špatnou chvíli, ale nejhlasitěji.",
+       "ucinek": {
+        "uspory": -30000,
+        "radost": 9
+       }
+      },
+      {
+       "text": "Roznáší pivo a ví o ekonomice víc než profesor. Občas zavolá, že posílá peníze ona vám. Vtipkuje.",
+       "ucinek": {
+        "uspory": -12000,
+        "radost": 6
+       }
+      },
+      {
+       "text": "Doma přibyl plat a ubyl úsměv. Na vysokou šla o deset let později, večerně a s dvěma dětmi.",
+       "ucinek": {
+        "uspory": 5000,
+        "radost": -4
+       }
+      }
+     ],
+     "bez": 1,
+     "mezitim": {
+      "pricti": 5570,
+      "rust": {
+       "uspory": 1.07
+      },
+      "dluh": 1.12
+     },
+     "bod": 11630,
+     "mena": "Kč",
+     "poznamka": "Mzda: ČSÚ. Náklady na studium jsou modelové.",
+     "limit": 40
+    }
+   ]
+  },
+  {
+   "nazev": "Byt, veselka a velká voda",
+   "pribeh": "Jardovi táhne na padesát. Děti vylétávají z hnízda a pokaždé si přitom vezmou něco z lednice. Peněz prochází rukama víc než kdy dřív. Otázka je, co z nich v těch rukou zůstane.",
+   "otazky": [
+    {
+     "typ": "volba",
      "kdy": "1995, 50 let",
      "titulek": "Byt od města",
      "fakt": "Město prodává byty nájemníkům za 800 Kč za metr. 60 metrů vyjde na 48 000 Kč.",
-     "vypravej": "Padesátka! Dostal jste hodinky, vrtačku a dopis z radnice: město prodává byty nájemníkům. Ten váš za čtyřicet osm tisíc, půl roku průměrné hrubé mzdy. Švagr říká, že kupovat vlastní panelák je hloupost, když v něm už stejně bydlíte. Děti chtějí poprvé k moři. A na rohu otevřeli kampeličku, kde mají krásné úroky a ještě krásnější koberec.",
+     "vypravej": "Padesátka! Dostal jste hodinky, vrtačku a dopis z radnice: město prodává byty nájemníkům. Ten váš za čtyřicet osm tisíc, půl roku průměrné hrubé mzdy. Švagr říká, že kupovat vlastní panelák je hloupost, když v něm už stejně bydlíte. Děti jsou dospělé a chtějí jet ještě jednou všichni spolu k moři. A na rohu otevřeli kampeličku, kde mají krásné úroky a ještě krásnější koberec.",
      "text": "Kam půjde 48 000 korun?",
      "moznosti": [
       "Koupím byt",
@@ -431,7 +848,7 @@
        }
       },
       {
-       "text": "Spálená záda, řízky na pláži a fotka, která visí v obýváku dodnes. Mařenka na ní vypadá na čtyřicet a směje se.",
+       "text": "Spálená záda, řízky na pláži a fotka, která visí v obýváku dodnes. Mařenka se na ní směje jako na chmelu.",
        "ucinek": {
         "uspory": -48000,
         "radost": 10
@@ -447,23 +864,66 @@
      ],
      "bez": 1,
      "mezitim": {
-      "pricti": 22130,
+      "pricti": 15750,
       "rust": {
-       "uspory": 1.2262
+       "uspory": 1.146
       },
-      "dluh": 1.4062
+      "dluh": 1.2555
      },
-     "bod": 20430,
+     "bod": 16340,
      "mena": "Kč",
      "poznamka": "Cena 800 Kč/m² je z Příbrami 1995 (Finance.cz podle MF Dnes). Odškodnění kampeliček 80 % do 100 000 Kč (Finance.cz).",
      "limit": 40
-    }
-   ]
-  },
-  {
-   "nazev": "Voda, burza a hodinky",
-   "pribeh": "Děti jsou z domu a Jarda zjistil, že má čas. Taky zjistil, že má záda. Do důchodu zbývá deset let a život se rozhodl, že ho ještě pořádně vyzkouší.",
-   "otazky": [
+    },
+    {
+     "typ": "volba",
+     "kdy": "1996, 51 let",
+     "titulek": "Dcera se vdává",
+     "fakt": "Průměrná hrubá mzda: 9 676 Kč.",
+     "vypravej": "Jana se vdává! Přivedla Tomáše. Je slušný, zdraví a snědl čtyři knedlíky, takže ho Mařenka schválila. Teď jde o svatbu. Jana si představuje malou. Mařenka si představuje sto dvacet lidí, kapelu a prase. Tomáš si nepředstavuje nic, protože se ho nikdo neptal. A všichni tři se dívají na vás a na vaši peněženku.",
+     "text": "Jakou svatbu vystrojíte?",
+     "moznosti": [
+      "Velkou, ať na ni vzpomíná celá vesnice",
+      "Malou na zahradě",
+      "Místo hostiny jim dám peníze do začátku"
+     ],
+     "nasledky": [
+      {
+       "text": "Sto dvacet lidí, kapela a prase. Tančil jste s Mařenkou do čtyř a druhý den jste nemohl do schodů.",
+       "ucinek": {
+        "uspory": -50000,
+        "radost": 10
+       }
+      },
+      {
+       "text": "Třicet lidí, lampiony a déšť přesně na přípitek. Tomáš řekl první větu večera a byla hezká.",
+       "ucinek": {
+        "uspory": -12000,
+        "radost": 7
+       }
+      },
+      {
+       "text": "Koupili ledničku, postel a vysavač. Mařenka vám to připomíná na každé cizí svatbě.",
+       "ucinek": {
+        "uspory": -30000,
+        "radost": 1
+       }
+      }
+     ],
+     "bez": 1,
+     "mezitim": {
+      "pricti": 9810,
+      "rust": {
+       "uspory": 1.0696,
+       "byt": 1.25
+      },
+      "dluh": 1.1196
+     },
+     "bod": 19350,
+     "mena": "Kč",
+     "poznamka": "Mzda: ČSÚ. Náklady na svatbu jsou modelové.",
+     "limit": 40
+    },
     {
      "typ": "volba",
      "kdy": "1997, 52 let",
@@ -501,14 +961,14 @@
      ],
      "bez": 2,
      "mezitim": {
-      "pricti": 22080,
+      "pricti": 11610,
       "rust": {
-       "uspory": 1.1422,
-       "byt": 1.5
+       "uspory": 1.0679,
+       "byt": 1.2
       },
-      "dluh": 1.2516
+      "dluh": 1.1179
      },
-     "bod": 26730,
+     "bod": 21380,
      "mena": "Kč",
      "poznamka": "Povodně 1997: škody 67 mld. Kč, pojišťovny vyplatily 9,8 mld. (Finance.cz). Škoda 100 000 Kč a cena pojistky jsou modelové.",
      "limit": 40
@@ -553,13 +1013,117 @@
       "pricti": 12830,
       "rust": {
        "uspory": 1.0771,
-       "byt": 1.1111
+       "byt": 1.11111
       },
       "dluh": 1.1271
      },
-     "bod": 29230,
+     "bod": 23390,
      "mena": "Kč",
      "poznamka": "Index PX 316 bodů dne 8. 10. 1998 (Wikipedie, burza Praha). Dividendy a poplatky hra nepočítá.",
+     "limit": 40
+    }
+   ]
+  },
+  {
+   "nazev": "Děda Jarda",
+   "pribeh": "Nové tisíciletí. Počítače měly spadnout a nespadly, zato Jardovi spadlo rameno. Do důchodu zbývá pár let. A doma přibyl někdo, kdo mu říká dědo.",
+   "otazky": [
+    {
+     "typ": "volba",
+     "kdy": "2001, 56 let",
+     "titulek": "Vnučka",
+     "fakt": "Průměrná hrubá mzda: 14 669 Kč.",
+     "vypravej": "Vnučka! Jmenuje se Eliška a má vaše uši. Mařenka tvrdí, že z toho vyroste. Vám to říkala maminka taky. V porodnici už tatínkové nemávají zespoda na okna, Tomáš byl přímo u porodu. Omdlel jako první z rodiny. Jana je doma s malou a vy najednou víte přesně, jak se drží dítě, zavazuje šátek a vaří kaše. Kde se to ve vás vzalo?",
+     "text": "Jaký budete děda?",
+     "moznosti": [
+      "Hlídací: každý víkend je Eliška u nás",
+      "Spořicí: ukládám jí na budoucnost",
+      "Sváteční: já už si své odpracoval"
+     ],
+     "nasledky": [
+      {
+       "text": "Naučil jste ji mariáš, hvízdat na prsty a jedno slovo, které řekla ve školce. Jana se ptala, odkud ho má.",
+       "ucinek": {
+        "uspory": -3000,
+        "radost": 9
+       }
+      },
+      {
+       "text": "Každý měsíc pár stovek. Za dvacet let vám za to poděkuje, zatím by radši lízátko.",
+       "ucinek": {
+        "uspory": -20000,
+        "radost": 4
+       }
+      },
+      {
+       "text": "Máte klid. Eliška vám při každé návštěvě vyká.",
+       "ucinek": {
+        "radost": -4
+       }
+      }
+     ],
+     "bez": 0,
+     "mezitim": {
+      "pricti": 47080,
+      "rust": {
+       "uspory": 1.1678,
+       "akcie": 1.65127,
+       "byt": 1.66667
+      },
+      "dluh": 1.3422
+     },
+     "bod": 29340,
+     "mena": "Kč",
+     "poznamka": "Mzda: ČSÚ. Částky jsou modelové.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "2004, 59 let",
+     "titulek": "Tati, podepiš to",
+     "fakt": "Průměrná hrubá mzda: 17 882 Kč.",
+     "vypravej": "Přišel Petr. Je mu osmadvacet, má lesklé sako a ještě lesklejší nápad: otevře si bar. „Tati, banka mi půjčí dvě stě tisíc, jenom potřebuju ručitele. Je to čistě formalita.“ Kdykoliv v životě slyšíte „čistě formalita“, sáhněte si na peněženku. Mařenka se dívá do stropu a Petr vám podává propisku. Vlastní, s logem baru.",
+     "text": "Podepíšete?",
+     "moznosti": [
+      "Podepíšu, je to přece můj syn",
+      "Nepodepíšu, ale 30 000 mu dám",
+      "Ne a ještě mu to rozmluvím"
+     ],
+     "nasledky": [
+      {
+       "text": "Bar vydržel půl roku a nejlepším hostem byl Petr. Banka přišla za ručitelem. Čistě formalita za sto dvacet tisíc.",
+       "ucinek": {
+        "uspory": -120000,
+        "radost": -3
+       }
+      },
+      {
+       "text": "Víc ztratit nemůžete a on to ví. Bar nebyl, je z toho pojízdná kávovarna. A ta jede dodnes.",
+       "ucinek": {
+        "uspory": -30000,
+        "radost": 5
+       }
+      },
+      {
+       "text": "Petr měsíc nemluvil. Za rok ten samý nápad zkrachoval jeho kamarádovi a Petr přinesl lahev.",
+       "ucinek": {
+        "radost": 1
+       }
+      }
+     ],
+     "bez": 2,
+     "mezitim": {
+      "pricti": 57430,
+      "rust": {
+       "uspory": 1.0632,
+       "akcie": 1.97777,
+       "byt": 1.4
+      },
+      "dluh": 1.2273
+     },
+     "bod": 35760,
+     "mena": "Kč",
+     "poznamka": "Ručitel odpovídá za dluh, když ho dlužník neplatí. Částky a osud baru jsou modelové.",
      "limit": 40
     },
     {
@@ -615,15 +1179,15 @@
      ],
      "bez": 3,
      "mezitim": {
-      "pricti": 180240,
+      "pricti": 68800,
       "rust": {
-       "uspory": 1.2874,
-       "akcie": 5.7437,
-       "byt": 3.0
+       "uspory": 1.0368,
+       "akcie": 1.75872,
+       "byt": 1.28571
       },
-      "dluh": 1.9738
+      "dluh": 1.1982
      },
-     "bod": 53500,
+     "bod": 42800,
      "mena": "Kč",
      "poznamka": "PX: 1 815 bodů na konci roku 2007. Důchodový věk ročníku 1945: příručka ČSSZ.",
      "limit": 40
@@ -689,12 +1253,12 @@
       "pricti": 0,
       "rust": {
        "uspory": 1.0132,
-       "akcie": 0.4728,
-       "byt": 1.0833
+       "akcie": 0.47284,
+       "byt": 1.08333
       },
       "dluh": 1.0632
      },
-     "bod": 57320,
+     "bod": 45860,
      "mena": "Kč",
      "poznamka": "PX 2008: −52,72 % na 858,2 bodu (burza Praha). Důchod: ČSSZ. Kdo akcie nemá, první volba se ho netýká.",
      "limit": 40
@@ -738,14 +1302,112 @@
       "pricti": 0,
       "rust": {
        "uspory": 1.0617,
-       "akcie": 1.1524,
-       "byt": 0.9231
+       "akcie": 1.15241,
+       "byt": 0.92308
       },
       "dluh": 1.3511
      },
-     "bod": 76440,
+     "bod": 61160,
      "mena": "Kč",
      "poznamka": "Příklad vysavače: ČT24, květen 2013. Cena lázní je modelová.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "2022, 77 let",
+     "titulek": "Obálka ve skříni",
+     "fakt": "Průměrná inflace za rok 2022: 15,1 %.",
+     "vypravej": "Mařenka se vrátila z nákupu bledá. Tenhle výraz už jste jednou viděl, v jednadevadesátém. „Jardo, máslo si zase koupilo Mercedes. A tentokrát v příplatkové výbavě.“ Ve skříni pod svetry máte obálku, na horší časy. Otevřete ji. Peníze tam jsou všechny. Jen vypadají nějak menší.",
+     "text": "Co s úsporami?",
+     "moznosti": [
+      "Nechám to v obálce, tam na ně vidím",
+      "Najdu si spořicí účet s lepším úrokem",
+      "Nakoupím olej, cukr a toaletní papír"
+     ],
+     "nasledky": [
+      {
+       "text": "Vidět na ně je. Koupíte si za ně každý měsíc o kousek míň.",
+       "ucinek": {}
+      },
+      {
+       "text": "Vnučka Eliška vám ho založila v telefonu za čtyři minuty. Heslo máte na papírku. Papírek je v obálce.",
+       "ucinek": {
+        "radost": 3,
+        "krat": {
+         "uspory": 1.06
+        }
+       }
+      },
+      {
+       "text": "Sklep vypadá jako v roce 1991. Mařenka říká, že váš celoživotní styl se konečně jmenuje investiční strategie.",
+       "ucinek": {
+        "uspory": -6000,
+        "radost": 3
+       }
+      }
+     ],
+     "bez": 0,
+     "mezitim": {
+      "pricti": 0,
+      "rust": {
+       "uspory": 1.0401,
+       "akcie": 1.3276,
+       "byt": 2.68462
+      },
+      "dluh": 1.6105
+     },
+     "bod": 88690,
+     "mena": "Kč",
+     "poznamka": "Inflace: ČSÚ. Lepší úrok o 6 % je zjednodušený model. Výnos spoření inflaci v roce 2022 nedohnal.",
+     "limit": 40
+    },
+    {
+     "typ": "volba",
+     "kdy": "2023, 78 let",
+     "titulek": "Zlatá svatba",
+     "fakt": "Padesát let od svatby. Průměrný starobní důchod: 20 264 Kč.",
+     "vypravej": "Padesát let! Mařenka to s vámi vydržela dýl než Československo. Ráno chodí po kuchyni, usmívá se a říká: „Jardo, víš, co je dneska za den?“ A vy to víte. Doufám. V hlavě vám běží pátek, svoz plastů, narozeniny Karla. Pak se podíváte na zeď, na svatební fotku, a spadne vám kámen ze srdce i hrnek z ruky.",
+     "text": "Jak to oslavíte?",
+     "moznosti": [
+      "Pozvu celou rodinu a zahraje kapela",
+      "Pojedeme sami dva k moři",
+      "Neříkám nic. Třeba na to taky zapomněla"
+     ],
+     "nasledky": [
+      {
+       "text": "Všichni přišli. Petr uvařil kávu, Eliška zazpívala a Mařenka řekla, že by si vás vzala znovu. Po krátkém váhání.",
+       "ucinek": {
+        "uspory": -40000,
+        "radost": 10
+       }
+      },
+      {
+       "text": "Dvě lehátka, jeden slunečník a řízky z domova. Některé věci se za padesát let nemění.",
+       "ucinek": {
+        "uspory": -50000,
+        "radost": 9
+       }
+      },
+      {
+       "text": "Nezapomněla.",
+       "ucinek": {
+        "radost": -8
+       }
+      }
+     ],
+     "bez": 0,
+     "mezitim": {
+      "pricti": 0,
+      "rust": {
+       "uspory": 1.014,
+       "akcie": 1.02742,
+       "byt": 1.06972
+      },
+      "dluh": 1.064
+     },
+     "bod": 91750,
+     "mena": "Kč",
+     "poznamka": "Důchod: ČSSZ. Ceny oslav jsou modelové.",
      "limit": 40
     },
     {
@@ -788,13 +1450,13 @@
      "mezitim": {
       "pricti": 0,
       "rust": {
-       "uspory": 1.1197,
-       "akcie": 2.6542,
-       "byt": 3.4333
+       "uspory": 1.0617,
+       "akcie": 1.94589,
+       "byt": 1.19554
       },
-      "dluh": 2.1001
+      "dluh": 1.2256
      },
-     "bod": 126160,
+     "bod": 100930,
      "mena": "Kč",
      "poznamka": "Průměrná škoda leden až červenec 2026: Česká bankovní asociace. Rada policie i bank: zavěsit a zavolat do banky na číslo, které znáte.",
      "limit": 40
@@ -839,13 +1501,11 @@
      "mezitim": {
       "pricti": 0,
       "rust": {
-       "uspory": 1,
-       "akcie": 1.0,
-       "byt": 1.0
+       "uspory": 1
       },
       "dluh": 1
      },
-     "bod": 126160,
+     "bod": 100930,
      "mena": "Kč",
      "poznamka": "Důchod: ČSSZ, září 2026 (na konci roku 2007 to bylo 8 747 Kč).",
      "limit": 40
@@ -860,12 +1520,12 @@
  },
  "konce": [
   {
-   "radost": 38,
+   "radost": 65,
    "penize": 12,
    "text": "Váš Jarda měl plnou peněženku i plný stůl. Mařenka tvrdí, že to všechno řídila ona. Má pravdu."
   },
   {
-   "radost": 38,
+   "radost": 65,
    "text": "Váš Jarda toho moc nenechal, zato na něj vzpomíná celá hospoda. A pořád se u toho směje."
   },
   {

@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.3.1';
-import { h, $, pullitr, carky, bdeni, bodu, jmeni, penizky, cisloCz, hlaska, DEMO } from './ui.js?v=2.3.1';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.4';
+import { h, $, pullitr, carky, bdeni, bodu, jmeni, penizky, cisloCz, hlaska, DEMO } from './ui.js?v=2.4';
 
 const hlava = $('.hrac > header'), hl = $('.hrac main');
 const kod = cistyKod(location.hash.slice(1));
@@ -38,7 +38,7 @@ function ucet(cele) {
   const m = S.tymy.find((t) => t.id === ja.id), z = m?.zv; if (!z) return null;
   if (!cele) return h('p', { class: 'mame' }, z.u < 0 ? 'Dluh ' : 'V kapse ', h('b', {}, penizky(Math.abs(z.u), S.mena)), z.a > 0 && [', akcie ', h('b', {}, penizky(z.a, S.mena))], ', radost ', h('b', {}, z.r));
   const r = (a, b) => h('div', {}, h('dt', {}, a), h('dd', {}, b));
-  return h('dl', { class: 'papir jarduv' }, r(z.u < 0 ? 'Dluh' : 'Úspory', penizky(Math.abs(z.u), S.mena)), z.a > 0 && r('Akcie', penizky(z.a, S.mena)), z.b > 0 && r('Podíl bytu', penizky(z.b, S.mena)), r('Body za peníze', z.p), r('Body za radost', z.r), h('div', { class: 'celkem' }, h('dt', {}, 'Celkem'), h('dd', {}, bodu(m.b))), z.d && h('p', {}, 'Jarda má dluh a špatně spí. Dva body radosti pryč.'));
+  return h('dl', { class: 'papir jarduv' }, r(z.u < 0 ? 'Dluh' : 'Úspory', penizky(Math.abs(z.u), S.mena)), z.a > 0 && r('Akcie', penizky(z.a, S.mena)), z.b > 0 && r('Podíl bytu', penizky(z.b, S.mena)), r('Body za peníze', z.p), r('Body za radost', z.r), h('div', { class: 'celkem' }, h('dt', {}, 'Celkem'), h('dd', {}, bodu(m.b))), z.d && h('p', {}, 'Jarda má dluh a špatně spí. Tři body radosti pryč.'));
 }
 
 function posliOdpoved(k, v) {

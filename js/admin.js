@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.3.1';
-import * as J from './jadro.js?v=2.3.1';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.3.1';
-import { panel } from './panel.js?v=2.3.1';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.3.1';
-import { POVOLENE_KODY } from '../config.js?v=2.3.1';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.3.1';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.4';
+import * as J from './jadro.js?v=2.4';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.4';
+import { panel } from './panel.js?v=2.4';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.4';
+import { POVOLENE_KODY } from '../config.js?v=2.4';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.4';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const VERZE = new URL(import.meta.url).searchParams.get('v') || '';
@@ -16,10 +16,19 @@ let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = 
 
 // Vestavěné sady se přidají jednou. Kdo si některou smaže, tomu se nevrátí, ale nové sady dostane i stará správa.
 {
-  const VESTAVENE = DEMO ? ['demo', 'jarda'] : ['demo', 'ukazka', 'jarda'];
+  const VESTAVENE = DEMO ? ['demo', 'jarda@2'] : ['demo', 'ukazka', 'jarda@2'];
   const mam = sady ? cti('vestavene', ['demo', 'ukazka']) : [], nove = VESTAVENE.filter((n) => !mam.includes(n));
   sady ||= [];
-  for (const n of nove) try { if (!sady.some((s) => s.id === n)) sady.push({ ...zkontroluj(await (await fetch(`sady/${n}.json?v=${VERZE}`)).json()), id: n }); mam.push(n); } catch {}
+  // Číslo za zavináčem je vydání sady. Starší vydání ve správě zůstane jako kopie, v demu se nahradí i s rozehranou hrou.
+  for (const n of nove) try {
+    const id = n.split('@')[0], nova = { ...zkontroluj(await (await fetch(`sady/${id}.json?v=${VERZE}`)).json()), id }, stara = sady.find((s) => s.id === id);
+    if (stara && n !== id) {
+      if (DEMO) { sady = sady.filter((s) => s !== stara); if (G?.sada.id === id) G = null; }
+      else { stara.id = Math.random().toString(36).slice(2, 10); stara.nazev = `${stara.nazev} (starší verze)`.slice(0, 80); }
+    }
+    if (!sady.some((s) => s.id === id)) sady.push(nova);
+    mam.push(n);
+  } catch {}
   if (nove.length) { await uloz('sady', sady); await uloz('vestavene', mam); }
 }
 if (!klice) uloz('klice', (klice = await noveKlice()));

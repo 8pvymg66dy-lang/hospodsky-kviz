@@ -80,11 +80,11 @@ test('import: ukázka, původní formát, tabulka, chyby', () => {
 
 test('Jarda, rozhodni se!: každý tým má svůj život dopočítaný z rozhodnutí', () => {
   const s = importuj(readFileSync(new URL('../sady/jarda.json', import.meta.url), 'utf8')), vse = s.okruhy.flatMap((o) => o.otazky);
-  assert.equal(vse.length, 16); assert.equal(s.konce.length, 4);
+  assert.equal(vse.length, 29); assert.equal(s.konce.length, 4);
   for (const o of vse) { assert.ok(o.vypravej && o.kdy && o.fakt && o.titulek && o.bez !== undefined); assert.equal(o.moznosti.length, o.nasledky.length); }
   const G = J.novaHra(s), [a, b, c] = ['Alfa', 'Beta', 'Gama'].map((n, i) => J.prihlas(G, 'c' + i, n).id);
   // Čísla musí sedět s nezávislým výpočtem v generátoru sady (jarda.py).
-  const volby = { [a]: [2, 2, 1, 1, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1, 1, 2], [b]: [2, 1, 2, 0, 1, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 0] };
+  const volby = { [a]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [b]: [0, 1, 2, 0, 0, 1, 0, 3, 2, 1, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 2, 3, 0, 1, 2, 0, 1] };
   let n = 0; dal(G); assert.equal(J.verejny(G, 0).zolik, false); assert.ok(!J.vsadZolika(G, a));
   while (G.faze !== 'finale') {
     const S = J.verejny(G, 0);
@@ -95,9 +95,9 @@ test('Jarda, rozhodni se!: každý tým má svůj život dopočítaný z rozhodn
   }
   const Z = J.zivoty(G), S = J.verejny(G, 0), B = J.body(G);
   const soucet = (z) => Math.round(z.uspory + z.akcie + z.byt);
-  assert.deepEqual([Z[a].radost, Z[b].radost], [4, 55]);
-  assert.ok(Math.abs(soucet(Z[a]) - 2811595) < 5 && Math.abs(soucet(Z[b]) - 2544228) < 5);
+  assert.deepEqual([Z[a].radost, Z[b].radost], [106, 43]);
+  assert.ok(Math.abs(soucet(Z[a]) - 123576) < 5 && Math.abs(soucet(Z[b]) - -443141) < 5);
   assert.equal(B[b], Z[b].radost + Z[b].penize); assert.ok(Number.isInteger(B[c]));
-  assert.deepEqual(S.tymy.filter((t) => t.id !== c).map((t) => [t.id, t.k]), [[b, 0], [a, 2]]);
-  G.odpovedi['0.0'][a].v = 0; assert.equal(J.zivoty(G)[a].radost, 7); // oprava se promítne do celého života
+  for (const t of S.tymy) assert.equal(t.k, s.konce.findIndex((x) => t.zv.r >= (x.radost ?? -1e9) && t.zv.p >= (x.penize ?? -1e9)));
+  G.odpovedi['0.0'][a].v = 0; assert.ok(J.zivoty(G)[a].radost > Z[a].radost); // oprava se promítne do celého života
 });
