@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.3';
-import * as J from './jadro.js?v=2.3';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.3';
-import { panel } from './panel.js?v=2.3';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.3';
-import { POVOLENE_KODY } from '../config.js?v=2.3';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.3';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.3.1';
+import * as J from './jadro.js?v=2.3.1';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.3.1';
+import { panel } from './panel.js?v=2.3.1';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.3.1';
+import { POVOLENE_KODY } from '../config.js?v=2.3.1';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.3.1';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const VERZE = new URL(import.meta.url).searchParams.get('v') || '';
