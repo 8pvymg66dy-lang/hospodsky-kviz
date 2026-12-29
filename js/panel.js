@@ -1,5 +1,5 @@
 // Ovládání hry. Stejný panel používá správce i moderátor na telefonu.
-import { h, pullitr, jistota, bodu } from './ui.js?v=2.1.1';
+import { h, pullitr, jistota, bodu } from './ui.js?v=2.1.2';
 
 const FAZE = { lobby: 'Týmy se přihlašují', okruh: 'Úvod okruhu', otazka: 'Odpovídá se', stop: 'Odpovědi uzavřené', odhaleni: 'Správná odpověď je venku', kontrola: 'Procházíme odpovědi', tabulka: 'Průběžné pořadí', scitani: 'Sčítání', finale: 'Konec, vítěz vyhlášen' };
 let otevrene = {};
@@ -13,7 +13,7 @@ export function panel(el, M, posli) {
   if (S.faze === 'otazka') { sklo = pullitr(); sklo.nastav(S.konec - Date.now(), S.celkem); }
   const od = S.tymy.filter((t) => t.od).length, ma = S.rozstrel ? S.rozstrel.length : S.tymy.length;
   const neodp = S.tymy.filter((t) => !t.od && (!S.rozstrel || S.rozstrel.includes(t.id))).map((t) => t.jm);
-  el.replaceChildren(
+  el.replaceChildren(...[
     h('div', { class: 'ted' },
       h('p', { class: 'tlum' }, [S.pauza ? `Pauza: ${S.pauza.text}` : FAZE[S.faze], S.okruh && !S.rozstrel && `okruh ${S.okruh.i + 1}/${S.okruh.z}`, ot && (S.rozstrel ? 'rozstřel' : `otázka ${ot.i + 1}/${S.okruh.otazek}`)].filter(Boolean).join(', ')),
       h('div', { class: 'zadani' }, sklo, h('h2', {}, ot ? ot.text : S.okruh && S.faze === 'okruh' ? S.okruh.nazev : S.nazev)),
@@ -26,5 +26,5 @@ export function panel(el, M, posli) {
       h('div', { class: 'rada' }, h('button', { disabled: !M.zpet && !S.pauza, onclick: () => p('zpet') }, 'Krok zpět'),
         ['otazka', 'stop'].includes(S.faze) ? h('button', { onclick: () => p('cas') }, S.faze === 'stop' ? 'Otevřít na 15 s' : '+15 s') : h('button', { disabled: !!S.pauza, onclick: () => p('pauza', { text: 'Přestávka', minut: 10 }) }, 'Pauza 10 min'))),
     M.odpovedi && det('odp', `Odpovědi týmů (${M.odpovedi.length})`, h('ul', {}, M.odpovedi.map((a) => h('li', {}, h('span', { class: 'jm' }, a.jm), h('span', { class: a.ok ? 'ok' : '' }, a.v + (a.ok ? ' ✓' : '')), M.uznavani && h('button', { onclick: () => p('uznat', { klic: M.klic, text: a.v, ano: !a.ok }) }, a.ok ? 'Neuznat' : 'Uznat'))))),
-    det('tymy', `Týmy a body (${M.tymy.length})`, h('ul', {}, M.tymy.map((t) => h('li', {}, h('span', { class: 'jm' }, t.jm, h('br', {}), h('small', { class: 'tlum' }, `PIN ${t.pin}${t.zolik !== null ? `, žolík ${t.zolik + 1}. okruh` : ''}${t.uprava ? `, ručně ${t.uprava > 0 ? '+' : ''}${t.uprava}` : ''}`)), h('b', {}, bodu(t.b)), h('button', { 'aria-label': `Ubrat bod: ${t.jm}`, onclick: () => p('uprav', { tym: t.id, o: -1 }) }, '−'), h('button', { 'aria-label': `Přidat bod: ${t.jm}`, onclick: () => p('uprav', { tym: t.id, o: 1 }) }, '+'), jistota('Vyřadit', 'Opravdu?', () => p('vyhodit', { tym: t.id }), { class: 'tichy' }))))));
+    det('tymy', `Týmy a body (${M.tymy.length})`, h('ul', {}, M.tymy.map((t) => h('li', {}, h('span', { class: 'jm' }, t.jm, h('br', {}), h('small', { class: 'tlum' }, `PIN ${t.pin}${t.zolik !== null ? `, žolík ${t.zolik + 1}. okruh` : ''}${t.uprava ? `, ručně ${t.uprava > 0 ? '+' : ''}${t.uprava}` : ''}`)), h('b', {}, bodu(t.b)), h('button', { 'aria-label': `Ubrat bod: ${t.jm}`, onclick: () => p('uprav', { tym: t.id, o: -1 }) }, '−'), h('button', { 'aria-label': `Přidat bod: ${t.jm}`, onclick: () => p('uprav', { tym: t.id, o: 1 }) }, '+'), jistota('Vyřadit', 'Opravdu?', () => p('vyhodit', { tym: t.id }), { class: 'tichy' })))))].filter(Boolean));
 }

@@ -1,6 +1,6 @@
 // Demo na jedné stránce: skutečné stránky kvízu v rámech, vlastní oddělená hra a čtyři cvičné týmy.
-import { noveKlice, kodSpravce } from './spojeni.js?v=2.1.1';
-import { h, $, qr } from './ui.js?v=2.1.1';
+import { noveKlice, kodSpravce } from './spojeni.js?v=2.1.2';
+import { h, $, qr } from './ui.js?v=2.1.2';
 
 const uzel = new URLSearchParams(location.search).get('uzel'), Q = (ja) => `?demo=1${ja ? `&ja=${ja}` : ''}${uzel ? `&uzel=${encodeURIComponent(uzel)}` : ''}`;
 let klice; try { klice = JSON.parse(localStorage.getItem('kviz.demo.klice')); } catch {}

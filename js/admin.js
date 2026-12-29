@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.1.1';
-import * as J from './jadro.js?v=2.1.1';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.1.1';
-import { panel } from './panel.js?v=2.1.1';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.1.1';
-import { POVOLENE_KODY } from '../config.js?v=2.1.1';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.1.1';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.1.2';
+import * as J from './jadro.js?v=2.1.2';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.1.2';
+import { panel } from './panel.js?v=2.1.2';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.1.2';
+import { POVOLENE_KODY } from '../config.js?v=2.1.2';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.1.2';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const trezor = DEMO ? demoTrezor() : await odemkni($('#obsah'), POVOLENE_KODY.length > 0);
@@ -74,7 +74,7 @@ function prijem(cid, z) {
 const obsah = $('#obsah'), hlavicka = $('.spravce > header'), listy = $('.zalozky');
 function kresliHlavu() {
   const n = H?.rozvod.pocet || 0, c = H?.rozvod.uzly.length || 3;
-  hlavicka.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('span', { class: 'stav ' + (!n ? 'ne' : n < c ? 'cast' : '') }, n ? `Spojeno přes ${n} z ${c} uzlů` : 'Připojuji se'), H && h('span', { class: 'pravo' }, DEMO ? 'Demo, kód ' : 'Kód ', h('b', {}, peknyKod(H.kod))), !DEMO && h('button', { class: 'tichy', onclick: trezor.zamkni }, 'Zamknout') || '');
+  hlavicka.replaceChildren(h('h1', {}, 'Hospodský kvíz'), h('span', { class: 'stav ' + (!n ? 'ne' : n < Math.min(2, c) ? 'cast' : '') }, n ? `Spojeno přes ${n} z ${c} uzlů` : 'Připojuji se'), H && h('span', { class: 'pravo' }, DEMO ? 'Demo, kód ' : 'Kód ', h('b', {}, peknyKod(H.kod))), !DEMO && h('button', { class: 'tichy', onclick: trezor.zamkni }, 'Zamknout') || '');
   listy.replaceChildren(...Object.entries({ hra: 'Hra', sady: 'Sady otázek', odkazy: 'QR kódy a projekce', nastaveni: 'Nastavení' }).map(([k, t]) => h('button', { role: 'tab', 'aria-selected': String(zalozka === k), onclick: () => { zalozka = k; upravuji = null; kresli(); } }, t)));
 }
 function kresli() { kresliHlavu(); obsah.replaceChildren(); ({ hra: kresliHru, sady: kresliSady, odkazy: kresliOdkazy, nastaveni: kresliNastaveni })[zalozka](); }
