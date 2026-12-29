@@ -24,7 +24,7 @@ Sady otázek, klíče i rozehraná hra jsou uložené jen v prohlížeči správ
 - Když do `POVOLENE_KODY` v `config.js` napíšeš svůj kód, na webu nepůjde založit ani spustit žádný jiný kvíz.
 
 ## Vývoj
-`npm test` spustí testy pravidel. Místně: `npx http-server` a `http://localhost:8080/admin.html`; vlastní uzel jde na localhostu podstrčit přes `?uzel=ws://localhost:PORT`.
+`npm test` spustí testy pravidel. Před nahráním změn spusť `sh testy/verze.sh 2.2`, ať prohlížeče nemíchají staré soubory s novými. Místně: `npx http-server` a `http://localhost:8080/admin.html`; vlastní uzel jde na localhostu podstrčit přes `?uzel=ws://localhost:PORT`.
 
 ## Použité knihovny
 [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), písmo [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL 1.1).

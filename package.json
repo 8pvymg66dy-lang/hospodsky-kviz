@@ -1,1 +1,1 @@
-{"name":"hospodsky-kviz","version":"2.1.0","private":true,"type":"module","scripts":{"test":"node --test testy/*.test.mjs"}}
+{"name":"hospodsky-kviz","version":"2.1.1","private":true,"type":"module","scripts":{"test":"node --test testy/*.test.mjs"}}

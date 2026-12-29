@@ -1,5 +1,5 @@
 // Sady otázek: kontrola, import (vlastní formát, původní formát v01, tabulka), export.
-import { cislo } from './jadro.js';
+import { cislo } from './jadro.js?v=2.1.1';
 
 export const id = () => Math.random().toString(36).slice(2, 10);
 export const prazdnaOtazka = (typ = 'abcd') => ({

@@ -1,6 +1,6 @@
-import { klient, cistyKod, povoleny } from './spojeni.js';
-import { panel } from './panel.js';
-import { h, $, bdeni, DEMO } from './ui.js';
+import { klient, cistyKod, povoleny } from './spojeni.js?v=2.1.1';
+import { panel } from './panel.js?v=2.1.1';
+import { h, $, bdeni, DEMO } from './ui.js?v=2.1.1';
 
 const [k, token] = location.hash.slice(1).split('.'), kod = cistyKod(k), hlava = $('header'), el = $('.panel');
 let K, M = null, spoj = {}, odmitnut = false, posledni = '';

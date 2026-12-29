@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js';
-import * as J from './jadro.js';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js';
-import { panel } from './panel.js';
-import { odemkni, demoTrezor, obnova } from './trezor.js';
-import { POVOLENE_KODY } from '../config.js';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.1.1';
+import * as J from './jadro.js?v=2.1.1';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.1.1';
+import { panel } from './panel.js?v=2.1.1';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.1.1';
+import { POVOLENE_KODY } from '../config.js?v=2.1.1';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.1.1';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const trezor = DEMO ? demoTrezor() : await odemkni($('#obsah'), POVOLENE_KODY.length > 0);
