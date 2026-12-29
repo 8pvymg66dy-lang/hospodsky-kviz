@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.2';
-import * as J from './jadro.js?v=2.2';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.2';
-import { panel } from './panel.js?v=2.2';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.2';
-import { POVOLENE_KODY } from '../config.js?v=2.2';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.2';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.3';
+import * as J from './jadro.js?v=2.3';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.3';
+import { panel } from './panel.js?v=2.3';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.3';
+import { POVOLENE_KODY } from '../config.js?v=2.3';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.3';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const VERZE = new URL(import.meta.url).searchParams.get('v') || '';
@@ -16,7 +16,7 @@ let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = 
 
 // Vestavěné sady se přidají jednou. Kdo si některou smaže, tomu se nevrátí, ale nové sady dostane i stará správa.
 {
-  const VESTAVENE = DEMO ? ['demo', 'zivot'] : ['demo', 'ukazka', 'zivot'];
+  const VESTAVENE = DEMO ? ['demo', 'jarda'] : ['demo', 'ukazka', 'jarda'];
   const mam = sady ? cti('vestavene', ['demo', 'ukazka']) : [], nove = VESTAVENE.filter((n) => !mam.includes(n));
   sady ||= [];
   for (const n of nove) try { if (!sady.some((s) => s.id === n)) sady.push({ ...zkontroluj(await (await fetch(`sady/${n}.json?v=${VERZE}`)).json()), id: n }); mam.push(n); } catch {}
@@ -148,11 +148,13 @@ function kresliEditor(otevri) {
   const popisek = (t, e) => h('label', {}, t, e);
   const posun = (pole, i, o) => { const [x] = pole.splice(i, 1); pole.splice(i + o, 0, x); };
   const telo = (o, okr, i) => {
-    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'kdy', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
+    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'kdy', 'titulek', 'fakt', 'vypravej', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo'], ['volba', 'Rozhodnutí v příběhu']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
     const foto = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => { try { o.obrazek = await zmensi(e.target.files[0]); znovu(o); } catch { hlaska('Obrázek se nepodařilo načíst', true); } } });
     return h('div', { class: 'telo' },
       popisek('Otázka', h('textarea', { value: o.text, maxlength: 400, oninput: (e) => { o.text = e.target.value; ul(); } })),
       o.typ === 'abcd' && h('div', { class: 'sloupec', style: 'gap:.5rem' }, h('b', {}, 'Možnosti, u správné zaškrtni kolečko'), o.moznosti.map((m, j) => h('div', { class: 'rada', style: 'flex-wrap:nowrap' }, h('input', { type: 'radio', name: 'r' + s.okruhy.indexOf(okr) + '.' + i, checked: o.spravne === j, 'aria-label': `Správná je ${'ABCDEF'[j]}`, onchange: () => { o.spravne = j; ul(); } }), h('input', { value: m, 'aria-label': `Možnost ${'ABCDEF'[j]}`, maxlength: 160, oninput: (e) => { o.moznosti[j] = e.target.value; ul(); } })))),
+      o.typ === 'volba' && h('div', { class: 'sloupec' }, popisek('Nadpis', vstup(o, 'titulek', { vol: true, maxlength: 60 })), popisek('Vyprávění, čte jen moderátor', h('textarea', { value: o.vypravej || '', maxlength: 900, rows: 6, oninput: (e) => { o.vypravej = e.target.value; ul(); } })), popisek('Dobový fakt na plátno', vstup(o, 'fakt', { vol: true, maxlength: 200 })),
+        o.moznosti.map((m, j) => { const n = (o.nasledky[j] ||= { text: '', ucinek: {} }), P = 'ABCDEF'[j]; return h('div', { class: 'sloupec', style: 'gap:.5rem' }, popisek(`Možnost ${P}`, h('input', { value: m, maxlength: 160, oninput: (e) => { o.moznosti[j] = e.target.value; ul(); } })), popisek(`Jak dopadne ${P}`, h('textarea', { value: n.text, maxlength: 260, rows: 2, oninput: (e) => { n.text = e.target.value; ul(); } })), h('div', { class: 'male' }, popisek('Peníze + / −', vstup(n.ucinek, 'uspory', { vol: true })), popisek('Radost + / −', vstup(n.ucinek, 'radost', { vol: true })))); })),
       o.typ === 'text' && popisek('Správná odpověď, další uznávané odděl lomítkem', h('input', { value: o.spravne.join(' / '), oninput: (e) => { o.spravne = e.target.value.split('/').map((x) => x.trim()); ul(); } })),
       o.typ === 'odhad' && h('div', { class: 'male' }, popisek('Správné číslo', vstup(o, 'spravne', { inputmode: 'decimal' })), popisek('Jednotka', vstup(o, 'jednotka', { vol: true, placeholder: 'm, kg, Kč…' }))),
       h('div', { class: 'male' }, popisek('Typ', typ), popisek('Body', vstup(o, 'body', { type: 'number', min: 1, max: 20, placeholder: '1', vol: true })), popisek('Čas v sekundách', vstup(o, 'limit', { type: 'number', min: 5, max: 600, placeholder: String(nast.limit), vol: true }))),
@@ -166,7 +168,7 @@ function kresliEditor(otevri) {
     h('div', { class: 'rada' }, h('button', { onclick: () => { clearTimeout(c); uloz('sady', sady); try { zkontroluj(s); } catch (e) { hlaska('Uloženo, ale ještě chybí: ' + e.message, true); } upravuji = null; kresliSady(); } }, 'Hotovo'), h('span', { class: 'tlum' }, 'Ukládá se průběžně do tohoto prohlížeče.')),
     popisek('Název sady', vstup(s, 'nazev', { maxlength: 80 })),
     s.okruhy.map((okr, oi) => h('div', { class: 'okr' }, h('div', { class: 'rada' }, vstup(okr, 'nazev', { 'aria-label': 'Název okruhu', maxlength: 60 }), h('button', { class: 'tichy', disabled: oi === 0, onclick: () => { posun(s.okruhy, oi, -1); znovu(); } }, 'Nahoru'), jistota('Smazat okruh', 'I s otázkami?', () => { s.okruhy.splice(oi, 1); znovu(); }, { class: 'tichy' })),
-      popisek('Příběh na úvod okruhu (nepovinné)', vstup(okr, 'pribeh', { vol: true, maxlength: 300 })),
+      popisek('Příběh na úvod okruhu (nepovinné)', vstup(okr, 'pribeh', { vol: true, maxlength: 450 })),
       okr.otazky.map((o, i) => { const d = h('details', { open: otevri === o, ontoggle: () => { if (d.open && !$('.telo', d)) d.append(telo(o, okr, i)); } }, h('summary', {}, `${i + 1}. ${o.text || 'Nová otázka'}`)); if (otevri === o) d.append(telo(o, okr, i)); return d; }),
       h('div', {}, h('button', { onclick: () => { const n = prazdnaOtazka(); okr.otazky.push(n); znovu(n); } }, 'Přidat otázku')))),
     h('div', {}, h('button', { onclick: () => { s.okruhy.push({ nazev: `${s.okruhy.length + 1}. okruh`, otazky: [prazdnaOtazka()] }); znovu(); } }, 'Přidat okruh')),
@@ -219,7 +221,7 @@ function cvicni() {
   const ot = J.otazka(G), k = J.klic(G);
   CVICNI.forEach((_, i) => setTimeout(() => {
     const dobre = Math.random() < .75 - i * .12;
-    const v = ot.typ === 'abcd' ? (dobre ? ot.spravne : Math.floor(Math.random() * ot.moznosti.length)) : ot.typ === 'text' ? (dobre ? ot.spravne[0] : 'to nevíme') : Math.round(ot.spravne * (1 + (Math.random() - .5) * .08 * (i + 1)));
+    const v = ot.typ === 'volba' ? Math.floor(Math.random() * ot.moznosti.length) : ot.typ === 'abcd' ? (dobre ? ot.spravne : Math.floor(Math.random() * ot.moznosti.length)) : ot.typ === 'text' ? (dobre ? ot.spravne[0] : 'to nevíme') : Math.round(ot.spravne * (1 + (Math.random() - .5) * .08 * (i + 1)));
     if (J.odpovez(G, bot(i), k, v, Date.now())) zmena(false);
   }, 1500 + Math.random() * 7000));
 }

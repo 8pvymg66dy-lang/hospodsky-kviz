@@ -1,6 +1,6 @@
 // Trezor správce: otázky, klíče ke hře i rozehraná hra leží v prohlížeči zašifrované heslem.
 // Bez hesla je nepřečte ani ten, kdo si sedne k počítači. Heslo se nikam neposílá a nejde obnovit.
-import { h, $, jistota, hlaska } from './ui.js?v=2.2';
+import { h, $, jistota, hlaska } from './ui.js?v=2.3';
 
 const S = crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder(), POLOZKY = ['klice', 'sady', 'vestavene', 'nastaveni', 'hra', 'hra.sada'], IT = 600000;
 const b64 = (u) => { u = new Uint8Array(u); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };

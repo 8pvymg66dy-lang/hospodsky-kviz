@@ -16,12 +16,15 @@ export const h = (tag, a, ...d) => prvek(document.createElement(tag), a, d);
 export const s = (tag, a, ...d) => prvek(document.createElementNS(NS, tag), a, d);
 
 export const sklon = (n, a, b, c) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`;
-export const bodu = (n) => sklon(n, 'bod', 'body', 'bodů');
+export const bodu = (n) => (n < 0 ? '−' : '') + sklon(Math.abs(n), 'bod', 'body', 'bodů');
 export const tymu = (n) => sklon(n, 'tým', 'týmy', 'týmů');
 export const cas = (ms) => { const v = Math.ceil(ms / 1000); return v >= 60 ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}` : String(v); };
 export const cisloCz = (n) => (typeof n === 'number' && Math.abs(n) >= 10000 ? n.toLocaleString('cs-CZ') : String(n).replace('.', ','));
 
 /** Čárky na účtu: po pěti, pátá přeškrtne čtyři. */
+/** Peníze a radost jednoho Jardy na pár slov. */
+export const jmeni = (z) => z.u + z.a + z.b;
+export const penizky = (n, mena = 'Kč') => `${Math.round(n).toLocaleString('cs-CZ')} ${mena}`;
 export function carky(n, max = 30) {
   const k = Math.min(Math.max(n, 0), max), skupin = Math.max(1, Math.ceil(k / 5));
   const g = s('svg', { class: 'carky', viewBox: `0 0 ${skupin * 34} 26`, 'aria-hidden': 'true' });

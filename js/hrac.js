@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.2';
-import { h, $, pullitr, carky, bdeni, bodu, cisloCz, hlaska, DEMO } from './ui.js?v=2.2';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.3';
+import { h, $, pullitr, carky, bdeni, bodu, jmeni, penizky, cisloCz, hlaska, DEMO } from './ui.js?v=2.3';
 
 const hlava = $('.hrac > header'), hl = $('.hrac main');
 const kod = cistyKod(location.hash.slice(1));
@@ -31,7 +31,15 @@ function prihlaseni() {
       i, p, chyba && h('p', { role: 'alert' }, T[chyba]), h('button', { class: 'hl' }, 'Jdeme hrát'))];
 }
 
-const tabulka = () => h('div', { class: 'papir' }, h('ol', { class: 'ucet' }, S.tymy.map((t) => h('li', { class: t.id === ja.id && 'ja' }, h('span', { class: 'misto' }, t.misto + '.'), h('span', { class: 'jm' }, t.jm), carky(t.b, 15), h('b', {}, t.b)))));
+const tabulka = () => h('div', { class: 'papir' }, h('ol', { class: 'ucet' }, S.tymy.map((t) => h('li', { class: t.id === ja.id && 'ja' }, h('span', { class: 'misto' }, t.misto + '.'), h('span', { class: 'jm' }, t.jm, t.zv && h('small', {}, `radost ${t.zv.r}, ${penizky(jmeni(t.zv))}`)), !t.zv && carky(t.b, 15), h('b', {}, t.b)))));
+
+// Jak se daří našemu Jardovi. Před rozhodnutím stručně, po něm celé.
+function ucet(cele) {
+  const m = S.tymy.find((t) => t.id === ja.id), z = m?.zv; if (!z) return null;
+  if (!cele) return h('p', { class: 'mame' }, z.u < 0 ? 'Dluh ' : 'V kapse ', h('b', {}, penizky(Math.abs(z.u), S.mena)), z.a > 0 && [', akcie ', h('b', {}, penizky(z.a, S.mena))], ', radost ', h('b', {}, z.r));
+  const r = (a, b) => h('div', {}, h('dt', {}, a), h('dd', {}, b));
+  return h('dl', { class: 'papir jarduv' }, r(z.u < 0 ? 'Dluh' : 'Úspory', penizky(Math.abs(z.u), S.mena)), z.a > 0 && r('Akcie', penizky(z.a, S.mena)), z.b > 0 && r('Podíl bytu', penizky(z.b, S.mena)), r('Body za peníze', z.p), r('Body za radost', z.r), h('div', { class: 'celkem' }, h('dt', {}, 'Celkem'), h('dd', {}, bodu(m.b))), z.d && h('p', {}, 'Jarda má dluh a špatně spí. Dva body radosti pryč.'));
+}
 
 function posliOdpoved(k, v) {
   moje[k] = v; nepotvrzeno = { t: 'odpoved', k, v, kdy: Date.now() }; K.posli(nepotvrzeno); navigator.vibrate?.(20); kresli(true);
@@ -42,20 +50,25 @@ const potvrzeni = (k) => h('p', { role: 'status' }, moje[k] === undefined ? '' :
 
 function otazka() {
   const o = S.ot, hraje = !S.rozstrel || S.rozstrel.includes(ja.id), otevreno = S.faze === 'otazka' && hraje, m = moje[o.k];
-  const ven = [h('p', { class: 'tlum' }, S.rozstrel ? 'Rozstřel o první místo' : `${S.okruh.nazev}, otázka ${o.i + 1} z ${S.okruh.otazek}${o.body > 1 ? `, za ${bodu(o.body)}` : ''}`), o.kdy && !S.rozstrel && h('p', { class: 'kdy' }, o.kdy)];
+  const ven = [h('p', { class: 'tlum' }, S.rozstrel ? 'Rozstřel o první místo' : S.zivot ? S.okruh.nazev : `${S.okruh.nazev}, otázka ${o.i + 1} z ${S.okruh.otazek}${o.body > 1 ? `, za ${bodu(o.body)}` : ''}`), o.kdy && !S.rozstrel && h('p', { class: 'kdy' }, o.kdy)];
   let sklo; if (S.faze === 'otazka') { sklo = pullitr(); sklo.nastav(S.konec - Date.now(), S.celkem); }
   ven.push(h('div', { class: 'zadani' }, sklo, h('h2', {}, o.text)));
   if (o.obr) ven.push(obrazky[o.k] ? h('img', { class: 'fotka', src: obrazky[o.k], alt: 'Obrázek k otázce' }) : h('p', { class: 'tlum' }, 'Načítám obrázek…'));
   if (!hraje) return [...ven, h('p', {}, 'Tuhle otázku hrají jen týmy, které mají na prvním místě stejně bodů. Držte palce.')];
   const odhal = 'spravne' in S;
-  if (o.typ === 'abcd') ven.push(h('div', { class: 'moznosti' }, o.moznosti.map((x, i) => h('button', { disabled: !otevreno, class: [m === i && 'moje', odhal && S.spravne === i && 'dobre'].filter(Boolean).join(' '), 'aria-pressed': String(m === i), onclick: () => posliOdpoved(o.k, i) }, h('span', { class: 'tacek' }, 'ABCDEF'[i]), x))));
+  if (o.typ === 'volba' && S.nasledky) {
+    const v = m ?? S.bez;
+    return [...ven, h('div', { class: 'vysledek' }, h('strong', {}, m === undefined ? 'Nerozhodli jste se, rozhodla rodina' : o.moznosti[m]), v !== undefined && h('p', {}, S.nasledky[v]), m === undefined && h('p', { class: 'tlum' }, 'Za váhání bod radosti dolů.')), ucet(true)];
+  }
+  if (o.typ === 'volba' && S.faze === 'otazka') ven.push(ucet());
+  if (o.moznosti) ven.push(h('div', { class: 'moznosti' }, o.moznosti.map((x, i) => h('button', { disabled: !otevreno, class: [m === i && 'moje', odhal && S.spravne === i && 'dobre'].filter(Boolean).join(' '), 'aria-pressed': String(m === i), onclick: () => posliOdpoved(o.k, i) }, h('span', { class: 'tacek' }, 'ABCDEF'[i]), x))));
   else if (otevreno) {
     const i = h('input', { value: koncept[o.k] ?? m ?? '', inputmode: o.typ === 'odhad' ? 'decimal' : 'text', maxlength: 80, autocomplete: 'off', placeholder: o.typ === 'odhad' ? `Váš tip${o.jednotka ? ` (${o.jednotka})` : ''}` : 'Vaše odpověď', 'aria-label': 'Odpověď', oninput: (e) => { koncept[o.k] = e.target.value; } });
     ven.push(h('form', { onsubmit: (e) => { e.preventDefault(); const v = i.value.trim(); if (!v) return; if (o.typ === 'odhad' && !/^-?[\d\s\u00a0]+([.,]\d+)?$/.test(v)) return hlaska('Napište jen číslo', true); i.blur(); posliOdpoved(o.k, v); } }, i, h('button', { class: 'hl' }, m === undefined ? 'Odeslat' : 'Změnit odpověď')));
     if (m !== undefined) ven.push(h('p', {}, 'Odesláno: ', h('b', {}, m)));
   }
   if (S.faze === 'otazka') ven.push(potvrzeni(o.k));
-  else if (S.faze === 'stop') ven.push(h('p', { class: 'vysledek' }, m === undefined ? 'Čas vypršel, tentokrát bez odpovědi.' : ['Odpovědi jsou uzavřené.', o.typ !== 'abcd' && h('span', {}, ' Vaše: ', h('b', {}, m))]));
+  else if (S.faze === 'stop') ven.push(h('p', { class: 'vysledek' }, m === undefined ? 'Čas vypršel, tentokrát bez odpovědi.' : ['Odpovědi jsou uzavřené.', !o.moznosti && h('span', {}, ' Vaše: ', h('b', {}, m))]));
   if (odhal) {
     const ok = S.ok.includes(ja.id);
     ven.push(h('div', { class: 'papir vysledek' }, h('strong', {}, ok ? 'Čárka pro vás!' : m === undefined ? 'Bez odpovědi' : 'Tady nic'), o.typ !== 'abcd' && h('p', {}, 'Správně: ', h('b', {}, `${cisloCz(S.spravne)} ${o.jednotka || ''}`)), o.typ !== 'abcd' && m !== undefined && h('p', {}, 'Vaše odpověď: ' + m), S.vysvetleni && h('p', {}, S.vysvetleni)));
@@ -72,12 +85,13 @@ function obsah() {
     case 'lobby': return [h('h1', {}, 'Jste ve hře'), h('p', {}, 'Otázky uvidíte tady i na plátně. Za chvíli začínáme.'), h('p', { class: 'tlum' }, 'Kdyby se vybil telefon, na jiném se přihlásíte stejným názvem a PINem ', h('b', {}, ja.pin), '.')];
     case 'okruh': {
       const vsazen = ja.zolik;
-      return [h('p', { class: 'tlum' }, `${S.okruh.i + 1}. okruh z ${S.okruh.z}`), h('h1', {}, S.okruh.nazev), S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh), h('p', {}, `Otázek: ${S.okruh.otazek}. Ve hře je ${bodu(S.okruh.bodu)}.`),
+      return [h('p', { class: 'tlum' }, `${S.okruh.i + 1}. ${S.zivot ? 'kapitola' : 'okruh'} z ${S.okruh.z}`), h('h1', {}, S.okruh.nazev), S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh), S.zivot ? h('p', {}, 'Tohle je váš Jarda. Rozhodujete za něj a počítají se mu peníze i radost.') : h('p', {}, `Otázek: ${S.okruh.otazek}. Ve hře je ${bodu(S.okruh.bodu)}.`),
         S.zolik && (vsazen === S.okruh.i ? h('p', {}, h('b', {}, 'Žolík vsazen. V tomto okruhu máte body dvakrát.')) : vsazen === null && [h('p', {}, 'Věříte si? Žolík zdvojnásobí body z celého okruhu. Máte jen jednoho.'), h('button', { onclick: () => K.posli({ t: 'zolik' }) }, 'Vsadit žolíka na tento okruh')])];
     }
+    case 'vypraveni': return [h('p', { class: 'kdy' }, S.uvod.kdy), h('h1', {}, S.uvod.titulek), S.uvod.fakt && h('p', { class: 'pribeh' }, S.uvod.fakt), ucet(), h('p', { class: 'tlum' }, 'Moderátor vypráví. Za chvíli se tu objeví možnosti.')];
     case 'tabulka': return [h('h1', {}, 'Průběžné pořadí'), tabulka()];
     case 'scitani': return [h('h1', {}, 'Sčítáme čárky'), h('p', {}, 'Sledujte plátno.')];
-    case 'finale': { const m = S.tymy.find((t) => t.id === ja.id); return [h('h1', {}, m.misto === 1 ? 'Vyhráli jste!' : `Konečné ${m.misto}. místo`), S.konce && h('p', { class: 'pribeh' }, S.konce[m.k]), tabulka()]; }
+    case 'finale': { const m = S.tymy.find((t) => t.id === ja.id); return [h('h1', {}, m.misto === 1 ? 'Vyhráli jste!' : `Konečné ${m.misto}. místo`), S.konce && h('p', { class: 'pribeh' }, S.konce[m.k]), ucet(true), tabulka()]; }
     default: return otazka();
   }
 }
@@ -85,7 +99,7 @@ function obsah() {
 function kresli(sila) {
   kresliHlavu();
   // Při psaní odpovědi se obrazovka nesmí překreslit pod rukama, proto jen při skutečné změně.
-  const t = vHre(), p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, !!S?.pauza, S?.spravne, S?.ok, t, ja?.zolik, chyba, !!obrazky[S?.ot?.k], ['tabulka', 'finale'].includes(S?.faze) && S.tymy, S?.faze === 'otazka' && Math.round(S.konec / 3000)]);
+  const t = vHre(), p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, !!S?.pauza, S?.uvod?.k, !!S?.nasledky, S?.zivot && S.tymy.find((t) => t.id === ja?.id)?.zv, S?.spravne, S?.ok, t, ja?.zolik, chyba, !!obrazky[S?.ot?.k], ['tabulka', 'finale'].includes(S?.faze) && S.tymy, S?.faze === 'otazka' && Math.round(S.konec / 3000)]);
   if (!sila && p === podpis) return;
   const zam = document.activeElement?.tagName === 'INPUT' && document.activeElement.getAttribute('aria-label'), kde = zam && document.activeElement.selectionStart;
   podpis = p; hl.className = S?.ot && t && !S.pauza && ['otazka', 'stop', 'odhaleni', 'kontrola'].includes(S.faze) ? 'ot' : '';

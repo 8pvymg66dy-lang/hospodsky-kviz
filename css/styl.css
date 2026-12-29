@@ -75,3 +75,8 @@ label { display: grid; gap: .3rem; font-weight: 600; } .rada { display: flex; ga
 /* příběhové sady */
 .kdy { color: var(--pivo); font-weight: 700; } .pribeh { font-size: 1.12rem; line-height: 1.45; max-width: 60ch; }
 .platno .kdy { font-size: 4.4vmin; } .platno .pribeh { font-size: 4.2vmin; line-height: 1.3; max-width: none; }
+.scenar { font-size: 1.3rem; line-height: 1.5; background: var(--papir); color: var(--inkoust); border-radius: 8px; padding: 1rem 1.1rem; white-space: pre-line; }
+.panel .volby { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; } .panel .volby li { display: block; padding: .7rem .9rem; } .panel .volby p { margin: .25rem 0; font-size: 1.1rem; }
+.mame { font-size: 1.05rem; } .jarduv { margin: 0; display: grid; gap: .3rem; } .jarduv div { display: flex; justify-content: space-between; gap: 1rem; } .jarduv dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; } .jarduv .celkem { border-top: 2px solid; padding-top: .3rem; font-size: 1.2rem; } .jarduv p { margin: .2rem 0 0; }
+.ucet small { display: block; font-weight: 500; opacity: .75; } .platno .listek small { font-size: .68em; font-weight: 600; opacity: .75; white-space: nowrap; }
+.platno .mrizka.nasl small { display: block; font-size: 2.75vmin; font-weight: 500; line-height: 1.25; margin-top: .8vmin; } .platno .mrizka.nasl div { font-size: 3.2vmin; align-items: flex-start; padding: 1.8vmin 2.2vmin; } .platno .mrizka.nasl .nikdo { opacity: .55; }

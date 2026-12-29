@@ -78,17 +78,26 @@ test('import: ukázka, původní formát, tabulka, chyby', () => {
   assert.throws(() => importuj('{"okruhy":[{"nazev":"N","otazky":[{"text":"t","moznosti":["a","b"]}]}]}'), /N, otázka 1/);
 });
 
-test('příběhová sada: rok a příběh se ukážou, konec podle bodů, odpověď předem neunikne', () => {
-  const s = importuj(readFileSync(new URL('../sady/zivot.json', import.meta.url), 'utf8'));
-  assert.equal(s.okruhy.flatMap((o) => o.otazky).length, 21); assert.equal(s.konce.length, 4);
-  const G = J.novaHra(s), a = J.prihlas(G, 'c1', 'Alfa').id, b = J.prihlas(G, 'c2', 'Beta').id;
-  dal(G); assert.match(J.verejny(G, 0).okruh.pribeh, /Jarda/);
+test('Jarda, rozhodni se!: každý tým má svůj život dopočítaný z rozhodnutí', () => {
+  const s = importuj(readFileSync(new URL('../sady/jarda.json', import.meta.url), 'utf8')), vse = s.okruhy.flatMap((o) => o.otazky);
+  assert.equal(vse.length, 16); assert.equal(s.konce.length, 4);
+  for (const o of vse) { assert.ok(o.vypravej && o.kdy && o.fakt && o.titulek && o.bez !== undefined); assert.equal(o.moznosti.length, o.nasledky.length); }
+  const G = J.novaHra(s), [a, b, c] = ['Alfa', 'Beta', 'Gama'].map((n, i) => J.prihlas(G, 'c' + i, n).id);
+  // Čísla musí sedět s nezávislým výpočtem v generátoru sady (jarda.py).
+  const volby = { [a]: [2, 2, 1, 1, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1, 1, 2], [b]: [2, 1, 2, 0, 1, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 0] };
+  let n = 0; dal(G); assert.equal(J.verejny(G, 0).zolik, false); assert.ok(!J.vsadZolika(G, a));
   while (G.faze !== 'finale') {
-    if (G.faze === 'otazka') {
-      const S = J.verejny(G, 0), ot = J.otazka(G); if (!G.rozstrel) assert.ok(S.ot.kdy);
-      assert.ok(!('spravne' in S) && !('konce' in S)); J.odpovez(G, a, J.klic(G), [].concat(ot.spravne)[0], 1);
-    }
+    const S = J.verejny(G, 0);
+    if (G.faze === 'vypraveni') { assert.ok(S.uvod.titulek && !S.ot && !JSON.stringify(S).includes(J.otazka(G).vypravej)); assert.ok(J.moderatorsky(G, 0).vypravej); assert.ok(!J.odpovez(G, a, J.klic(G), 0, 1)); }
+    if (G.faze === 'otazka') { assert.ok(!S.nasledky); for (const t of [a, b]) assert.ok(J.odpovez(G, t, J.klic(G), volby[t][n], 1)); n++; }
+    if (G.faze === 'odhaleni') assert.equal(S.nasledky.length, S.ot.moznosti.length);
     dal(G);
   }
-  const t = Object.fromEntries(J.verejny(G, 0).tymy.map((x) => [x.id, x.k])); assert.deepEqual([t[a], t[b]], [0, 3]);
+  const Z = J.zivoty(G), S = J.verejny(G, 0), B = J.body(G);
+  const soucet = (z) => Math.round(z.uspory + z.akcie + z.byt);
+  assert.deepEqual([Z[a].radost, Z[b].radost], [4, 55]);
+  assert.ok(Math.abs(soucet(Z[a]) - 2811595) < 5 && Math.abs(soucet(Z[b]) - 2544228) < 5);
+  assert.equal(B[b], Z[b].radost + Z[b].penize); assert.ok(Number.isInteger(B[c]));
+  assert.deepEqual(S.tymy.filter((t) => t.id !== c).map((t) => [t.id, t.k]), [[b, 0], [a, 2]]);
+  G.odpovedi['0.0'][a].v = 0; assert.equal(J.zivoty(G)[a].radost, 7); // oprava se promítne do celého života
 });
