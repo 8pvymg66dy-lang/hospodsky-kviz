@@ -21,19 +21,19 @@
      ],
      "nasledky": [
       {
-       "text": "Břicho bolí do úterý. V pondělí přišla měnová reforma a z každé stovky je dvacka. Vy jste stovku aspoň projedli.",
+       "text": "Břicho vás bolí do úterý. A teď se držte: byl to nejlepší nákup v celé ulici! V pondělí už za stovku skoro nic nebylo.",
        "ucinek": {
         "radost": 4
        }
       },
       {
-       "text": "V pondělí je měnová reforma a ze stokoruny je dvacka. První lekce: peníze pod polštářem taky nespí v bezpečí.",
+       "text": "V pondělí jdete do cukrárny se stovkou, paní ji otočí a řekne: „Za tu ti dám zboží za dvacku.“ Cože se to přes víkend stalo?",
        "ucinek": {
         "uspory": 20
        }
       },
       {
-       "text": "Taky z ní zbude dvacka. Zato máte první knížku a babička vás dává za vzor celé ulici.",
+       "text": "V pondělí je na knížce místo stovky dvacka. Paní za přepážkou se dívá do země a babička do nebe.",
        "ucinek": {
         "uspory": 20,
         "radost": 1
@@ -57,6 +57,13 @@
      "bod": 2200,
      "mena": "Kčs",
      "poznamka": "Kurz reformy: Seznam Zprávy, ČT24. Pedro od roku 1968: MediaGuru. Babička je vymyšlená, prezidentovo ujištění o pevné měně ne.",
+     "udalost": {
+      "nazev": "Měnová reforma",
+      "cislo": "100 Kčs → 20 Kčs",
+      "text": "Rozhlas vyhlásil reformu v sobotu, platí od pondělí 1. června. Hotovost do 300 korun se mění 5 : 1, všechno nad to 50 : 1. Celoživotní úspory se přes víkend rozplynuly. Ještě těsně předtím prezident lidi ujišťoval, že měna je pevná. V Plzni vyšlo do ulic přes 20 000 lidí.",
+      "lekce": "Hotovost je jen slib, že si za ni zítra něco koupíte. Proto nemějte všechno na jedné hromádce a v jedné podobě.",
+      "zdroj": "Seznam Zprávy, Novinky.cz (70 let od reformy)"
+     },
      "limit": 40
     },
     {
@@ -104,6 +111,13 @@
      "bod": 2610,
      "mena": "Kčs",
      "poznamka": "Mzda: ČSÚ. Výdělek na brigádě je modelový.",
+     "udalost": {
+      "nazev": "Zlevňuje se!",
+      "cislo": "Ceny −9 % za pět let",
+      "text": "Mezi lety 1955 a 1960 ceny v Československu opravdu klesly. Neurčoval je ale trh, určoval je úřad. Když je cena nízká a zboží málo, neplatí se penězi, platí se časem ve frontě a známostmi.",
+      "lekce": "Cena na cedulce není všechno. Ptejte se, jestli to zboží za tu cenu taky seženete a v jaké kvalitě.",
+      "zdroj": "Cenový index ČSÚ (Měšec), vlastní součin let 1956 až 1960"
+     },
      "limit": 40
     },
     {
@@ -152,6 +166,13 @@
      "bod": 3090,
      "mena": "Kčs",
      "poznamka": "Mzda ČSÚ, úrok knížky: Seznam Zprávy. Útraty jsou modelové.",
+     "udalost": {
+      "nazev": "Knížka za dvě procenta",
+      "cislo": "Úrok 2 %, ceny asi +1 % ročně",
+      "text": "Vkladní knížka byla skoro jediné místo, kam šlo peníze bezpečně uložit. Nesla dvě procenta a oficiální ceny rostly do roku 1973 v průměru asi o procento ročně. Vydělali jste tedy zhruba to jedno zbylé procento.",
+      "lekce": "Úrok mínus inflace: to je váš skutečný výdělek. Tenhle příklad si počítejte i dnes.",
+      "zdroj": "Úrok: Seznam Zprávy. Ceny: index ČSÚ (Měšec), roky 1966 až 1973"
+     },
      "limit": 40
     }
    ]
@@ -205,6 +226,13 @@
      "bod": 4330,
      "mena": "Kčs",
      "poznamka": "Nařízení č. 14/1973 Sb.: příspěvek 2 000 Kčs na první a 4 000 Kčs na další dítě. Úroky: Seznam Zprávy. Zisk z uložení je modelový odhad.",
+     "udalost": {
+      "nazev": "Půjčka od státu",
+      "cislo": "30 000 Kčs = 14 mezd",
+      "text": "Stát chtěl víc dětí, tak nabídl mladým manželům levnou půjčku a za každé dítě kus dluhu odpustil. V poměru ke mzdě to bylo tolik, jako dnes asi 700 000 korun. Úrok byl jedno procento na byt a dva a půl na vybavení.",
+      "lekce": "Dluh může pomoct, když má nízký úrok, jasnou splátku a koupí vám něco, co vydrží déle než on sám.",
+      "zdroj": "Nařízení č. 14/1973 Sb., Seznam Zprávy, mzdy ČSÚ"
+     },
      "limit": 40
     },
     {
@@ -261,6 +289,13 @@
      "bod": 4470,
      "mena": "Kčs",
      "poznamka": "Rekord 194 215 narozených: Seznam Zprávy, Husákovy děti. Útraty jsou modelové.",
+     "udalost": {
+      "nazev": "Husákovy děti",
+      "cislo": "194 215 → 84 311 dětí",
+      "text": "V roce 1974 se narodilo rekordních 194 215 dětí. O padesát let později jich bylo 84 311, nejméně v historii měření. Jeslí, škol a bytů najednou nebylo dost. A tahle silná generace půjde jednou skoro naráz do důchodu.",
+      "lekce": "Dnešní důchody platí dnešní pracující. Až jich bude míň na víc důchodců, bude se hodit mít něco i vlastního.",
+      "zdroj": "Seznam Zprávy, Husákovy děti (údaje 1974 a 2024). Poučení je názor autora hry"
+     },
      "limit": 40
     },
     {
@@ -316,6 +351,13 @@
      "bod": 4630,
      "mena": "Kčs",
      "poznamka": "Mateřská 26 týdnů: důvodová zpráva z roku 1971 (psp.cz). Mateřský příspěvek na jediné dítě se tehdy vyplácel jen výjimečně. Dopad na rodinné peníze je modelový.",
+     "udalost": {
+      "nazev": "Půl roku a dost",
+      "cislo": "Mateřská: 26 → 28 týdnů",
+      "text": "V roce 1975 trvala placená mateřská 26 týdnů. Dnes je to u jednoho dítěte 28 týdnů a dávka je 70 procent upraveného výdělku. Tehdy pak šlo dítě často do jeslí a máma ke stroji. Dnes navazuje rodičovský příspěvek.",
+      "lekce": "Dítě znamená, že příjem na čas klesne a výdaje stoupnou. Rezerva na několik měsíců je lepší než tchyně.",
+      "zdroj": "Důvodová zpráva 1971 (psp.cz), ČSSZ"
+     },
      "limit": 40
     },
     {
@@ -364,6 +406,13 @@
      "bod": 4760,
      "mena": "Kčs",
      "poznamka": "Mateřský příspěvek 500 Kčs do dvou let dítěte: zákon č. 107/1971 Sb. Přídavky 430 Kčs na dvě děti od roku 1973 (psp.cz). Výdělky jsou modelové.",
+     "udalost": {
+      "nazev": "Pětistovka od státu",
+      "cislo": "500 Kčs = pětina mzdy",
+      "text": "Mateřský příspěvek dostala máma, která zůstala doma s druhým dítětem, nejdéle do jeho dvou let. Bylo to 500 korun měsíčně, asi jednadvacet procent průměrné hrubé mzdy. Zbytek musela rodina dorovnat z jednoho platu.",
+      "lekce": "Dávka je pomoc, ne náhrada výplaty. Než příjem vypadne, zkuste z menšího rozpočtu pár měsíců žít nanečisto.",
+      "zdroj": "Zákon č. 107/1971 Sb., mzdy ČSÚ"
+     },
      "limit": 40
     }
    ]
@@ -387,7 +436,7 @@
      ],
      "nasledky": [
       {
-       "text": "Dvě děti, čtyři kufry a stan na střeše. Balaton jste dali za čtrnáct hodin a v zatáčkách jste v zatáčkách jste zpívali.",
+       "text": "Dvě děti, čtyři kufry a stan na střeše. Balaton jste dali za čtrnáct hodin a v zatáčkách jste zpívali.",
        "ucinek": {
         "uspory": -36500,
         "radost": 11
@@ -424,6 +473,13 @@
      "bod": 4920,
      "mena": "Kčs",
      "poznamka": "Ceny a mzda 1977: E15 (ceník Mototechny), ČSÚ. Cena ojetého vozu je modelová.",
+     "udalost": {
+      "nazev": "Auto za patnáct výplat",
+      "cislo": "36 500 Kčs = 15 mezd",
+      "text": "Nejlevnější nové auto stálo patnáct průměrných hrubých mezd. Kdybychom to převedli na dnešní výplaty, vyjde Trabant asi na 750 000 korun. A na některá auta se čekalo i roky, přestože jste měli peníze v ruce.",
+      "lekce": "Přepočítejte si velký nákup na výplaty. Číslo, kolik měsíců na to budete pracovat, řekne víc než sleva.",
+      "zdroj": "E15 (ceny 1977), TN.cz (čekání), mzdy ČSÚ; přepočet mzdou za 3. čtvrtletí 2026"
+     },
      "limit": 40
     },
     {
@@ -471,6 +527,13 @@
      "bod": 5190,
      "mena": "Kčs",
      "poznamka": "Přídavky na děti od 1. ledna 1973: návrh zákona, tisk 20 (psp.cz). Náklady na dítě a psa jsou modelové.",
+     "udalost": {
+      "nazev": "Přídavky na tři děti",
+      "cislo": "880 Kčs = třetina mzdy",
+      "text": "Na dvě děti dával stát 430 korun měsíčně, na tři 880. Bylo to schválně: třetí dítě mělo rodinu co nejvíc motivovat. Takhle stát penězi postrkuje lidi i dnes, jen jednou k dětem, jindy ke spoření nebo k bydlení.",
+      "lekce": "Podporu od státu si vezměte, když se vám hodí. Ale nerozhodujte se jen kvůli ní, pravidla se mění.",
+      "zdroj": "Návrh zákona, tisk 20 (psp.cz), účinnost 1. 1. 1973; mzdy ČSÚ"
+     },
      "limit": 40
     },
     {
@@ -526,6 +589,13 @@
      "bod": 5310,
      "mena": "Kčs",
      "poznamka": "Mzda: ČSÚ. Ceny dovolených jsou modelové.",
+     "udalost": {
+      "nazev": "Na Západ jen na povolení",
+      "cislo": "1 žádost z 10",
+      "text": "Do Bulharska stačil pas s doložkou. Na Západ jste potřebovali devizový příslib od banky, doložku a souhlas zaměstnavatele. Kladně se vyřizovala zhruba každá desátá žádost o příslib. A mít doma západní peníze bylo nelegální.",
+      "lekce": "Svoboda nakládat s vlastními penězi není samozřejmost. Dnes ji máme, tak je škoda ji nevyužít.",
+      "zdroj": "JSNS, Vzpomínáme: Za hranice všedních dní"
+     },
      "limit": 40
     },
     {
@@ -573,6 +643,13 @@
      "bod": 5930,
      "mena": "Kčs",
      "poznamka": "Cena televize odpovídá konci 80. let: Deník, Seznam Zprávy. Náklady na chatu jsou modelové.",
+     "udalost": {
+      "nazev": "Televize za čtyři výplaty",
+      "cislo": "13 500 Kčs = přes 4 mzdy",
+      "text": "Barevná televize stála přes čtyři průměrné hrubé mzdy, podle dnešních výplat víc než 200 000 korun. Dnes ji koupíte za zlomek jedné mzdy. Technika v poměru k výplatám zlevnila, byty a pozemky zdražily.",
+      "lekce": "Než utratíte hodně peněz, zeptejte se: co z toho budu mít za deset let? Radost je taky správná odpověď.",
+      "zdroj": "Deník a Seznam Zprávy (ceny konce 80. let), mzdy ČSÚ"
+     },
      "limit": 40
     },
     {
@@ -621,6 +698,13 @@
      "bod": 6190,
      "mena": "Kčs",
      "poznamka": "Mzda: ČSÚ. Prodej za bony v Tuzexu: Seznam Zprávy. Ceny jsou modelové.",
+     "udalost": {
+      "nazev": "Dvojí peníze",
+      "cislo": "Koruna × bon",
+      "text": "Tuzex fungoval od roku 1957 a prodával západní zboží za bony. Za obyčejné koruny jste tam nekoupili nic. Kdo neměl příbuzné v cizině, kupoval bony načerno na ulici. Vedle oficiálního kurzu tak žil ještě jeden, skutečný.",
+      "lekce": "Když vám někdo na ulici nabízí výhodný kurz, vydělává na něm on. Platí to od veksláků po dnešní pochybné směnárny.",
+      "zdroj": "Seznam Zprávy, Veksláci, Tuzex, bony"
+     },
      "limit": 40
     }
    ]
@@ -675,6 +759,13 @@
      "bod": 6340,
      "mena": "Kčs",
      "poznamka": "Zrušení víz 4. 12. 1989 a kurz 300 šilinků za 530 Kčs: Radio Prague International. Útraty jsou modelové.",
+     "udalost": {
+      "nazev": "Hranice se otevřely",
+      "cislo": "300 šilinků za 530 Kčs",
+      "text": "Rakousko zrušilo víza 4. prosince 1989 a na hranicích stály kilometry aut. Na pas se měnilo 300 šilinků za 530 korun, krátce nato už za 647. Koruna oproti šilinku zeslábla a stejná čokoláda byla najednou o pětinu dražší.",
+      "lekce": "Kurz rozhoduje, co si za hranicemi koupíte. Kdo má výdaje v cizí měně, nese i riziko, že se kurz pohne.",
+      "zdroj": "Radio Prague International"
+     },
      "limit": 40
     },
     {
@@ -722,6 +813,13 @@
      "bod": 7590,
      "mena": "Kčs",
      "poznamka": "Inflace 1991: ČSÚ. Výdělek stánku je smyšlený model.",
+     "udalost": {
+      "nazev": "Ceny utržené ze řetězu",
+      "cislo": "100 000 → 64 000 Kčs",
+      "text": "Od ledna 1991 si většinu cen určuje trh a ne úřad. Za jediný rok vyrostly v průměru o 56,6 procenta. Kdo měl na začátku roku 100 000 korun doma v obálce, koupil si za ně na konci zboží jen za 64 000. Nikdo mu přitom nic neukradl.",
+      "lekce": "Inflace je tichý zloděj: číslo zůstane, hodnota zmizí. Peníze na dlouhou dobu potřebují aspoň šanci růst s cenami.",
+      "zdroj": "Inflace 1991: ČSÚ. Přepočet: 100 000 ÷ 1,566"
+     },
      "limit": 40
     },
     {
@@ -770,6 +868,13 @@
      "bod": 9290,
      "mena": "Kčs",
      "poznamka": "ČT24 (účast, slogan, 16 miliard, průměrný třicetinásobek), Finex (cena). Vlastní výběr mohl dopadnout i špatně, počítáme s průměrem.",
+     "udalost": {
+      "nazev": "Kupónová privatizace",
+      "cislo": "8,5 milionu akcionářů",
+      "text": "Stát rozdal kus státních podniků lidem. Přes noc tu bylo 8,5 milionu akcionářů, kteří nikdy neviděli akcii. Mnozí svěřili body fondům. Z Harvardských fondů pak podle České televize zmizelo 16 miliard korun. Kdo vybíral a prodával sám, často vydělal.",
+      "lekce": "Slib jistého desetinásobku je varování, ne nabídka. Jistota a vysoký výnos spolu nechodí.",
+      "zdroj": "ČT24"
+     },
      "limit": 40
     },
     {
@@ -818,6 +923,13 @@
      "bod": 11630,
      "mena": "Kč",
      "poznamka": "Mzda: ČSÚ. Náklady na studium jsou modelové.",
+     "udalost": {
+      "nazev": "Rozdělená koruna",
+      "cislo": "1 Kčs = 1 Kč, 8. února 1993",
+      "text": "Stát se rozdělil v lednu, měna až v únoru. Připravovalo se to v tajnosti a na staré bankovky se lepily kolky, bylo jich 160 milionů. Tentokrát se měnilo jedna ku jedné a nikdo nepřišel o úspory. Srovnejte si to s rokem 1953.",
+      "lekce": "Důvěra v měnu se buduje roky a ztratí se za víkend. A vzdělání vám žádná reforma nevymění ani v poměru 50 : 1.",
+      "zdroj": "E15, Rozpad společného státu zpečetila měnová odluka"
+     },
      "limit": 40
     }
    ]
@@ -873,6 +985,13 @@
      "bod": 16340,
      "mena": "Kč",
      "poznamka": "Cena 800 Kč/m² je z Příbrami 1995 (Finance.cz podle MF Dnes). Odškodnění kampeliček 80 % do 100 000 Kč (Finance.cz).",
+     "udalost": {
+      "nazev": "Panelák za pár výplat",
+      "cislo": "800 → 68 600 Kč za metr",
+      "text": "Města prodávala byty nájemníkům hluboko pod dnešní cenou. V Příbrami to bylo 800 korun za metr. Starší byt v Moravskoslezském kraji dnes stojí v průměru asi 68 600 korun za metr. Průměrná mzda za tu dobu vyrostla zhruba šestkrát.",
+      "lekce": "Vlastní bydlení byla v tomhle případě trefa. Příště to tak být nemusí: počítejte i opravy a to, že byt rychle neprodáte.",
+      "zdroj": "Finance.cz (Příbram 1995), ČTK a EHS (2. čtvrtletí 2026). Jiné město, jiná cena, jde o řád"
+     },
      "limit": 40
     },
     {
@@ -922,6 +1041,13 @@
      "bod": 19350,
      "mena": "Kč",
      "poznamka": "Mzda: ČSÚ. Náklady na svatbu jsou modelové.",
+     "udalost": {
+      "nazev": "Banky padají",
+      "cislo": "17 bank skončilo do roku 1999",
+      "text": "Rok 1996 byl nejhorší: centrální banka brala licence a zaváděla nucené správy jednu za druhou. Do roku 1999 skončilo nebo ztratilo samostatnost 17 bank. O pár let později se podobně sypaly kampeličky a lidé čekali na svoje peníze.",
+      "lekce": "Dnes jsou vklady ze zákona pojištěné do 100 000 eur na člověka a banku. Pojištění se netýká investic ani dluhopisů firem.",
+      "zdroj": "Finance.cz, Jak u nás krachovaly banky; ČNB"
+     },
      "limit": 40
     },
     {
@@ -971,6 +1097,13 @@
      "bod": 21380,
      "mena": "Kč",
      "poznamka": "Povodně 1997: škody 67 mld. Kč, pojišťovny vyplatily 9,8 mld. (Finance.cz). Škoda 100 000 Kč a cena pojistky jsou modelové.",
+     "udalost": {
+      "nazev": "Velká voda",
+      "cislo": "67 miliard škod, 9,8 zaplaceno",
+      "text": "Povodně v červenci 1997 zničily domy, mosty i celé ulice na Moravě a ve Slezsku. Škody dosáhly 67 miliard korun, pojišťovny z nich zaplatily 9,8 miliardy. Zbytek šel z kapes lidí, obcí a státu.",
+      "lekce": "Pojišťujte hlavně to, co byste sami nezaplatili, a na skutečnou hodnotu. Smlouvu z doby babičky si občas přečtěte.",
+      "zdroj": "Finance.cz"
+     },
      "limit": 40
     },
     {
@@ -1020,6 +1153,13 @@
      "bod": 23390,
      "mena": "Kč",
      "poznamka": "Index PX 316 bodů dne 8. 10. 1998 (Wikipedie, burza Praha). Dividendy a poplatky hra nepočítá.",
+     "udalost": {
+      "nazev": "Burza na dně",
+      "cislo": "1 000 → 316 bodů",
+      "text": "Pražský index začal v dubnu 1994 na tisíci bodech. V říjnu 1998 měl 316, tedy o dvě třetiny míň. V novinách psali, že akcie jsou mrtvé. Dnes má přes 2 600 bodů. Jenže to tehdy nevěděl nikdo, ani Karel.",
+      "lekce": "Nejlevněji bývá, když se všichni bojí. Do akcií ale patří jen peníze, které dlouho nepotřebujete, a nikdy ne do jediné firmy.",
+      "zdroj": "Burza Praha, ČNB (index PX, prosinec 2026). Minulý vývoj nezaručuje budoucí"
+     },
      "limit": 40
     }
    ]
@@ -1075,6 +1215,13 @@
      "bod": 29340,
      "mena": "Kč",
      "poznamka": "Mzda: ČSÚ. Částky jsou modelové.",
+     "udalost": {
+      "nazev": "Zlatý věk stavebka",
+      "cislo": "4 500 Kč ročně → 1 000 Kč",
+      "text": "Stát tehdy přidával ke stavebnímu spoření 25 procent, nejvýš 4 500 korun ročně. Dnes přidá 5 procent a nejvýš 1 000 korun. Kdo spořil pro vnoučata tehdy, dostal za stejnou trpělivost mnohem víc.",
+      "lekce": "U dětí pracuje hlavně čas. Malá částka každý měsíc po dvacet let udělá víc než velká na poslední chvíli.",
+      "zdroj": "Finance.cz (podpora 2000 a od roku 2024)"
+     },
      "limit": 40
     },
     {
@@ -1124,6 +1271,13 @@
      "bod": 35760,
      "mena": "Kč",
      "poznamka": "Ručitel odpovídá za dluh, když ho dlužník neplatí. Částky a osud baru jsou modelové.",
+     "udalost": {
+      "nazev": "Vstup do Unie a do dluhů",
+      "cislo": "1 podpis, celý dluh",
+      "text": "V květnu 2004 jsme vstoupili do Evropské unie. Půjčit si začalo být snadné a s půjčkami přišli i ručitelé. Kdo podepsal ručení, platil místo dlužníka, i když z těch peněz neviděl ani korunu.",
+      "lekce": "Ručte jen za tolik, kolik byste byli ochotni darovat. Říct dítěti ne je levnější než mlčet deset let.",
+      "zdroj": "Vstup do EU 1. 5. 2004. Ručení: Měšec, Finance.cz"
+     },
      "limit": 40
     },
     {
@@ -1190,6 +1344,13 @@
      "bod": 42800,
      "mena": "Kč",
      "poznamka": "PX: 1 815 bodů na konci roku 2007. Důchodový věk ročníku 1945: příručka ČSSZ.",
+     "udalost": {
+      "nazev": "Burza na vrcholu",
+      "cislo": "316 → 1 815 bodů",
+      "text": "Za devět let vyrostl pražský index skoro šestkrát. Všichni radili kupovat, i ti, co před devíti lety radili opak. V Americe přitom už přestávali lidé splácet hypotéky. A první Jardův důchod? Průměr byl na konci roku 8 747 korun.",
+      "lekce": "Těsně před důchodem si peníze na nejbližší roky dejte stranou od burzy. Na ztrátu už nemusíte mít čas čekat.",
+      "zdroj": "Burza Praha, ČSSZ"
+     },
      "limit": 40
     }
    ]
@@ -1261,6 +1422,13 @@
      "bod": 45860,
      "mena": "Kč",
      "poznamka": "PX 2008: −52,72 % na 858,2 bodu (burza Praha). Důchod: ČSSZ. Kdo akcie nemá, první volba se ho netýká.",
+     "udalost": {
+      "nazev": "Světová finanční krize",
+      "cislo": "−52,7 % za jediný rok",
+      "text": "Padaly americké banky a s nimi burzy po celém světě. Pražská přišla za rok o víc než polovinu. A pozor na počty: když něco klesne o polovinu, musí to pak vyrůst o sto procent, aby bylo zpátky na svém.",
+      "lekce": "Pokles na papíře se mění ve ztrátu, až když prodáte. Kdo na to nemá nervy, má mít akcií míň, a to už předem.",
+      "zdroj": "Burza Praha, index PX 2008"
+     },
      "limit": 40
     },
     {
@@ -1310,6 +1478,13 @@
      "bod": 61160,
      "mena": "Kč",
      "poznamka": "Příklad vysavače: ČT24, květen 2013. Cena lázní je modelová.",
+     "udalost": {
+      "nazev": "Doba šmejdů",
+      "cislo": "4 000 → 60 000 Kč",
+      "text": "Autobus, řízek a zamčený sál. Vysavač za čtyři tisíce prodávali na předváděcích akcích i za šedesát. O praktikách prodejců natočila Silvie Dymáková film Šmejdi a zákony se pak postupně zpřísnily. Dnes lze od takové smlouvy odstoupit do 30 dnů.",
+      "lekce": "„Jen dnes a jen pro vás“ znamená: jděte domů. Dobrá nabídka vydrží do zítřka a snese i druhý názor.",
+      "zdroj": "ČT24 (cena vysavače), BusinessInfo (30 dnů od ledna 2023), film Šmejdi 2013"
+     },
      "limit": 40
     },
     {
@@ -1359,6 +1534,13 @@
      "bod": 88690,
      "mena": "Kč",
      "poznamka": "Inflace: ČSÚ. Lepší úrok o 6 % je zjednodušený model. Výnos spoření inflaci v roce 2022 nedohnal.",
+     "udalost": {
+      "nazev": "Inflace je zpátky",
+      "cislo": "15,1 % za rok 2022",
+      "text": "Po letech klidu ceny vyletěly: covid, drahé energie, válka na Ukrajině. Za 100 000 korun z obálky jste po roce koupili zboží jen asi za 87 000. Nejvíc od začátku devadesátých let. Mařenka to poznala u másla jako první.",
+      "lekce": "Pár měsíčních výdajů mějte po ruce, ať klidně nic nevynášejí. Na zbytek si aspoň jednou ročně zkontrolujte úrok.",
+      "zdroj": "Inflace: ČSÚ. Přepočet: 100 000 ÷ 1,151"
+     },
      "limit": 40
     },
     {
@@ -1408,6 +1590,13 @@
      "bod": 91750,
      "mena": "Kč",
      "poznamka": "Důchod: ČSSZ. Ceny oslav jsou modelové.",
+     "udalost": {
+      "nazev": "Za dva roky o čtvrtinu dráž",
+      "cislo": "+27 % za roky 2022 a 2023",
+      "text": "K patnácti procentům z roku 2022 přidal rok 2023 dalších 10,7. Dohromady to dělá 27, ne 26, protože se zdražuje i to, co už zdražilo. Průměrný důchod se mezitím zvýšil z 15 425 na 20 264 korun.",
+      "lekce": "Procenta se nabalují jako sněhová koule. U cen proti vám, u úspor pro vás. Proto se vyplatí začít brzo.",
+      "zdroj": "Inflace: ČSÚ, 1,151 × 1,107. Důchody: ČSSZ, 2021 a 2023"
+     },
      "limit": 40
     },
     {
@@ -1459,6 +1648,13 @@
      "bod": 100930,
      "mena": "Kč",
      "poznamka": "Průměrná škoda leden až červenec 2026: Česká bankovní asociace. Rada policie i bank: zavěsit a zavolat do banky na číslo, které znáte.",
+     "udalost": {
+      "nazev": "Podvod po telefonu",
+      "cislo": "30 335 Kč průměrná škoda",
+      "text": "Falešný bankéř, falešný policista, falešný vnuk. Od ledna do července 2026 přišel okradený klient banky v průměru o 30 335 korun. Podvodníci neútočí na hloupé lidi. Útočí na lidi ve spěchu a ve strachu.",
+      "lekce": "Banka po vás nikdy nechce převod na bezpečný účet ani kód z SMS. Zavěste a zavolejte na číslo ze své karty.",
+      "zdroj": "Česká bankovní asociace"
+     },
      "limit": 40
     },
     {
@@ -1508,6 +1704,13 @@
      "bod": 100930,
      "mena": "Kč",
      "poznamka": "Důchod: ČSSZ, září 2026 (na konci roku 2007 to bylo 8 747 Kč).",
+     "udalost": {
+      "nazev": "Celý život v jednom čísle",
+      "cislo": "21 814 Kč = 43 % mzdy",
+      "text": "Průměrný důchod je 21 814 korun, průměrná hrubá mzda 50 463. Jarda zažil měnovou reformu, rozdělení měny, dvě velké inflace, dva pády burzy a krach bank. A pokaždé někdo říkal, že tentokrát je to jiné.",
+      "lekce": "Nikdo neuhodne, co přijde. Pomáhá rezerva, rozložené peníze, málo dluhů a lidi, se kterými to všechno prožijete.",
+      "zdroj": "ČSSZ, září 2026; ČSÚ, 3. čtvrtletí 2026"
+     },
      "limit": 40
     }
    ]

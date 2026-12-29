@@ -18,7 +18,7 @@ Hru řídí otevřený panel správce, musí tedy běžet po celou dobu kvízu. 
 
 Sady otázek, klíče i rozehraná hra jsou uložené jen v prohlížeči správce. **Ostré sady s odpověďmi do tohoto veřejného repozitáře nenahrávej.** Zálohu stáhneš v Nastavení.
 
-Sada může vyprávět příběh: okruh má `pribeh`, otázka `kdy` (rok a věk) a sada `konce` (závěr podle procenta získaných bodů). Otázka typu `volba` je rozhodnutí bez správné odpovědi: moderátor nejdřív čte `vypravej`, týmy pak vybírají z `moznosti` a každá má svůj následek v `nasledky` (text a účinek na úspory, akcie, byt a radost). `mezitim` říká, co se s penězi stalo od minulého rozhodnutí, `bod` kolik peněz je jeden bod. Vzorem je `sady/jarda.json`. Jde o hru s dobovými čísly a zjednodušeným modelem, ne o investiční doporučení.
+Sada může vyprávět příběh: okruh má `pribeh`, otázka `kdy` (rok a věk) a sada `konce` (závěr podle procenta získaných bodů). Otázka typu `volba` je rozhodnutí bez správné odpovědi: moderátor nejdřív čte `vypravej`, týmy pak vybírají z `moznosti` a každá má svůj následek v `nasledky` (text a účinek na úspory, akcie, byt a radost). Nepovinná `udalost` (název, velké číslo, vysvětlení, poučení, zdroj) se ukáže na vlastní obrazovce hned po výsledku. `mezitim` říká, co se s penězi stalo od minulého rozhodnutí, `bod` kolik peněz je jeden bod. Vzorem je `sady/jarda.json`. Jde o hru s dobovými čísly a zjednodušeným modelem, ne o investiční doporučení.
 
 ## Zabezpečení správy
 - Správa se otevře až po zadání hesla. Heslem jsou zašifrované sady, klíče i rozehraná hra (PBKDF2 a AES-GCM). Heslo nejde obnovit.

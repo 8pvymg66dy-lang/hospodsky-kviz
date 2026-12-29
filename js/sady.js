@@ -1,5 +1,5 @@
 // Sady otázek: kontrola, import (vlastní formát, původní formát v01, tabulka), export.
-import { cislo } from './jadro.js?v=2.4';
+import { cislo } from './jadro.js?v=2.5';
 
 export const id = () => Math.random().toString(36).slice(2, 10);
 export const prazdnaOtazka = (typ = 'abcd') => ({
@@ -59,6 +59,7 @@ function otazkaZ(x, kde) {
   if (b && b !== 1) o.body = b;
   if (l) o.limit = l;
   for (const [k, n] of [['titulek', 60], ['fakt', 200], ['vypravej', 900]]) if (t(x[k])) o[k] = t(x[k], n);
+  if (t(x.udalost?.nazev)) { o.udalost = {}; for (const [k, n] of [['nazev', 50], ['cislo', 40], ['text', 420], ['lekce', 220], ['zdroj', 200]]) if (t(x.udalost[k])) o.udalost[k] = t(x.udalost[k], n); }
   if (t(x.kdy)) o.kdy = t(x.kdy, 40);
   if (t(x.poznamka)) o.poznamka = t(x.poznamka);
   if (t(x.vysvetleni)) o.vysvetleni = t(x.vysvetleni);

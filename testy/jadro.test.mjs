@@ -81,18 +81,20 @@ test('import: ukázka, původní formát, tabulka, chyby', () => {
 test('Jarda, rozhodni se!: každý tým má svůj život dopočítaný z rozhodnutí', () => {
   const s = importuj(readFileSync(new URL('../sady/jarda.json', import.meta.url), 'utf8')), vse = s.okruhy.flatMap((o) => o.otazky);
   assert.equal(vse.length, 29); assert.equal(s.konce.length, 4);
-  for (const o of vse) { assert.ok(o.vypravej && o.kdy && o.fakt && o.titulek && o.bez !== undefined); assert.equal(o.moznosti.length, o.nasledky.length); }
+  for (const o of vse) { assert.ok(o.vypravej && o.kdy && o.fakt && o.titulek && o.bez !== undefined && o.udalost.cislo && o.udalost.lekce && o.udalost.zdroj); assert.equal(o.moznosti.length, o.nasledky.length); }
   const G = J.novaHra(s), [a, b, c] = ['Alfa', 'Beta', 'Gama'].map((n, i) => J.prihlas(G, 'c' + i, n).id);
   // Čísla musí sedět s nezávislým výpočtem v generátoru sady (jarda.py).
   const volby = { [a]: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [b]: [0, 1, 2, 0, 0, 1, 0, 3, 2, 1, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 2, 3, 0, 1, 2, 0, 1] };
-  let n = 0; dal(G); assert.equal(J.verejny(G, 0).zolik, false); assert.ok(!J.vsadZolika(G, a));
+  let n = 0, d = 0; dal(G); assert.equal(J.verejny(G, 0).zolik, false); assert.ok(!J.vsadZolika(G, a));
   while (G.faze !== 'finale') {
     const S = J.verejny(G, 0);
     if (G.faze === 'vypraveni') { assert.ok(S.uvod.titulek && !S.ot && !JSON.stringify(S).includes(J.otazka(G).vypravej)); assert.ok(J.moderatorsky(G, 0).vypravej); assert.ok(!J.odpovez(G, a, J.klic(G), 0, 1)); }
     if (G.faze === 'otazka') { assert.ok(!S.nasledky); for (const t of [a, b]) assert.ok(J.odpovez(G, t, J.klic(G), volby[t][n], 1)); n++; }
+    if (G.faze === 'dejiny') { d++; assert.equal(S.dejiny.nazev, J.otazka(G).udalost.nazev); assert.ok(!S.dejiny.zdroj); }
     if (G.faze === 'odhaleni') assert.equal(S.nasledky.length, S.ot.moznosti.length);
     dal(G);
   }
+  assert.equal(d, 29);
   const Z = J.zivoty(G), S = J.verejny(G, 0), B = J.body(G);
   const soucet = (z) => Math.round(z.uspory + z.akcie + z.byt);
   assert.deepEqual([Z[a].radost, Z[b].radost], [106, 43]);

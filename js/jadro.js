@@ -134,6 +134,8 @@ function otevri(G, ted) {
 }
 // Příběh nejdřív vypráví moderátor, odpovídat se začne až po dalším kliknutí.
 const spust = (G, ted) => { if (!G.rozstrel && otazka(G).vypravej) G.faze = 'vypraveni'; else otevri(G, ted); };
+// Po výsledku volby následuje velká historická událost s vysvětlením.
+const maDejiny = (G) => G.faze === 'odhaleni' && !G.rozstrel && !!otazka(G).udalost?.nazev;
 const pustit = (G, q) => (okruh(G).otazky[q].vypravej ? `Vyprávět: ${okruh(G).otazky[q].titulek || `${q + 1}. část`}` : `Pustit ${q + 1}. otázku`);
 const posledniOt = (G) => G.q >= okruh(G).otazky.length - 1;
 const posledniOkruh = (G) => G.o >= G.sada.okruhy.length - 1;
@@ -150,7 +152,9 @@ export function popisDalsi(G) {
     case 'otazka': return 'Uzavřít odpovědi';
     case 'stop': return hnedOdhalit(G) ? (otazka(G).typ === 'volba' ? 'Ukázat, jak to dopadlo' : 'Ukázat správnou odpověď')
       : posledniOt(G) ? 'Projít správné odpovědi' : pustit(G, G.q + 1);
-    case 'odhaleni': return G.rozstrel ? 'Vyhlásit vítěze' : !posledniOt(G) ? pustit(G, G.q + 1)
+    case 'dejiny':
+    case 'odhaleni': if (maDejiny(G)) return `Co se tehdy dělo: ${otazka(G).udalost.nazev}`;
+      return G.rozstrel ? 'Vyhlásit vítěze' : !posledniOt(G) ? pustit(G, G.q + 1)
       : posledniOkruh(G) ? 'Spustit sčítání' : 'Ukázat pořadí';
     case 'kontrola': return !posledniOt(G) ? `Odpověď na ${G.q + 2}. otázku` : posledniOkruh(G) ? 'Spustit sčítání' : 'Ukázat pořadí';
     case 'tabulka': return `Uvést ${G.o + 2}. okruh`;
@@ -175,8 +179,10 @@ function dalsi(G, ted) {
       else if (!posledniOt(G)) { G.q++; spust(G, ted); }
       else { G.q = 0; odhal('kontrola'); }
       break;
+    case 'dejiny':
     case 'odhaleni':
-      if (G.rozstrel) { G.rozstrel = null; G.faze = 'finale'; }
+      if (maDejiny(G)) G.faze = 'dejiny';
+      else if (G.rozstrel) { G.rozstrel = null; G.faze = 'finale'; }
       else if (!posledniOt(G)) { G.q++; spust(G, ted); }
       else poOkruhu(G);
       break;
@@ -303,6 +309,7 @@ export function verejny(G, ted) {
     S.okruh = { ...(G.faze === 'okruh' && { pribeh: o.pribeh }), i: G.o, z: G.sada.okruhy.length, nazev: o.nazev, otazek: o.otazky.length, bodu: o.otazky.reduce((a, x) => a + (x.body || 1), 0) };
   }
   if (G.faze === 'vypraveni') { const ot = otazka(G); S.uvod = { k: klic(G), i: G.q, kdy: ot.kdy, titulek: ot.titulek || ot.text, fakt: ot.fakt }; }
+  if (G.faze === 'dejiny') { const ot = otazka(G), { zdroj, ...u } = ot.udalost; S.dejiny = { k: klic(G), kdy: ot.kdy, ...u }; }
   if (['otazka', 'stop', 'odhaleni', 'kontrola'].includes(G.faze)) {
     const ot = otazka(G), k = klic(G);
     S.ot = { k, i: G.q, typ: ot.typ, kdy: ot.kdy, text: ot.text, moznosti: ot.moznosti, jednotka: ot.jednotka, body: ot.body || 1, obr: !!ot.obrazek };
@@ -341,8 +348,9 @@ export function moderatorsky(G, ted) {
     M.klic = k;
   }
   if (G.faze === 'vypraveni') { const ot = otazka(G); M.vypravej = ot.vypravej; M.poznamka = ot.poznamka; M.moznosti = ot.moznosti; }
+  if (G.faze === 'dejiny') M.poznamka = otazka(G).udalost.zdroj;
   if (!G.rozstrel) {
-    const n = G.faze === 'okruh' ? okruh(G).otazky[0] : ['stop', 'odhaleni'].includes(G.faze) && !posledniOt(G) ? okruh(G).otazky[G.q + 1] : null;
+    const n = G.faze === 'okruh' ? okruh(G).otazky[0] : ['stop', 'odhaleni', 'dejiny'].includes(G.faze) && !posledniOt(G) ? okruh(G).otazky[G.q + 1] : null;
     if (n) M.pristi = n.titulek || n.text;
   }
   return M;

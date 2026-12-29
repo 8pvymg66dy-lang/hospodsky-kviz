@@ -1,10 +1,10 @@
-import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.4';
-import * as J from './jadro.js?v=2.4';
-import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.4';
-import { panel } from './panel.js?v=2.4';
-import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.4';
-import { POVOLENE_KODY } from '../config.js?v=2.4';
-import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.4';
+import { hostitel, noveKlice, peknyKod, kodSpravce, povoleny } from './spojeni.js?v=2.5';
+import * as J from './jadro.js?v=2.5';
+import { importuj, zkontroluj, prazdnaSada, prazdnaOtazka, pocetOtazek, ZADANI_AI } from './sady.js?v=2.5';
+import { panel } from './panel.js?v=2.5';
+import { odemkni, demoTrezor, obnova } from './trezor.js?v=2.5';
+import { POVOLENE_KODY } from '../config.js?v=2.5';
+import { h, $, qr, adresa, bdeni, hlaska, jistota, kopiruj, tymu, sklon, DEMO } from './ui.js?v=2.5';
 
 // ---------- uložené věci (jen v tomto prohlížeči, zašifrované heslem) ----------
 const VERZE = new URL(import.meta.url).searchParams.get('v') || '';
@@ -16,7 +16,7 @@ let H, zalozka = G ? 'hra' : 'sady', upravuji = null, platna = {}, moderatori = 
 
 // Vestavěné sady se přidají jednou. Kdo si některou smaže, tomu se nevrátí, ale nové sady dostane i stará správa.
 {
-  const VESTAVENE = DEMO ? ['demo', 'jarda@2'] : ['demo', 'ukazka', 'jarda@2'];
+  const VESTAVENE = DEMO ? ['demo', 'jarda@3'] : ['demo', 'ukazka', 'jarda@3'];
   const mam = sady ? cti('vestavene', ['demo', 'ukazka']) : [], nove = VESTAVENE.filter((n) => !mam.includes(n));
   sady ||= [];
   // Číslo za zavináčem je vydání sady. Starší vydání ve správě zůstane jako kopie, v demu se nahradí i s rozehranou hrou.
@@ -157,12 +157,13 @@ function kresliEditor(otevri) {
   const popisek = (t, e) => h('label', {}, t, e);
   const posun = (pole, i, o) => { const [x] = pole.splice(i, 1); pole.splice(i + o, 0, x); };
   const telo = (o, okr, i) => {
-    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'kdy', 'titulek', 'fakt', 'vypravej', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo'], ['volba', 'Rozhodnutí v příběhu']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
+    const typ = h('select', { onchange: (e) => { const n = { ...prazdnaOtazka(e.target.value), text: o.text }; for (const k of ['body', 'limit', 'kdy', 'titulek', 'fakt', 'vypravej', 'udalost', 'poznamka', 'vysvetleni', 'obrazek']) if (o[k]) n[k] = o[k]; okr.otazky[i] = n; znovu(n); } }, [['abcd', 'Výběr z možností'], ['text', 'Psaná odpověď'], ['odhad', 'Tip na číslo'], ['volba', 'Rozhodnutí v příběhu']].map(([v, t]) => h('option', { value: v, selected: o.typ === v }, t)));
     const foto = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => { try { o.obrazek = await zmensi(e.target.files[0]); znovu(o); } catch { hlaska('Obrázek se nepodařilo načíst', true); } } });
     return h('div', { class: 'telo' },
       popisek('Otázka', h('textarea', { value: o.text, maxlength: 400, oninput: (e) => { o.text = e.target.value; ul(); } })),
       o.typ === 'abcd' && h('div', { class: 'sloupec', style: 'gap:.5rem' }, h('b', {}, 'Možnosti, u správné zaškrtni kolečko'), o.moznosti.map((m, j) => h('div', { class: 'rada', style: 'flex-wrap:nowrap' }, h('input', { type: 'radio', name: 'r' + s.okruhy.indexOf(okr) + '.' + i, checked: o.spravne === j, 'aria-label': `Správná je ${'ABCDEF'[j]}`, onchange: () => { o.spravne = j; ul(); } }), h('input', { value: m, 'aria-label': `Možnost ${'ABCDEF'[j]}`, maxlength: 160, oninput: (e) => { o.moznosti[j] = e.target.value; ul(); } })))),
       o.typ === 'volba' && h('div', { class: 'sloupec' }, popisek('Nadpis', vstup(o, 'titulek', { vol: true, maxlength: 60 })), popisek('Vyprávění, čte jen moderátor', h('textarea', { value: o.vypravej || '', maxlength: 900, rows: 6, oninput: (e) => { o.vypravej = e.target.value; ul(); } })), popisek('Dobový fakt na plátno', vstup(o, 'fakt', { vol: true, maxlength: 200 })),
+        (() => { const u = (o.udalost ||= {}); return h('div', { class: 'sloupec' }, h('b', {}, 'Historická událost po výsledku (nepovinné)'), h('div', { class: 'male' }, popisek('Název', vstup(u, 'nazev', { vol: true, maxlength: 50 })), popisek('Velké číslo', vstup(u, 'cislo', { vol: true, maxlength: 40 }))), popisek('Co se dělo', h('textarea', { value: u.text || '', maxlength: 420, rows: 4, oninput: (e) => { u.text = e.target.value; ul(); } })), popisek('Co si z toho vzít', vstup(u, 'lekce', { vol: true, maxlength: 220 }))); })(),
         o.moznosti.map((m, j) => { const n = (o.nasledky[j] ||= { text: '', ucinek: {} }), P = 'ABCDEF'[j]; return h('div', { class: 'sloupec', style: 'gap:.5rem' }, popisek(`Možnost ${P}`, h('input', { value: m, maxlength: 160, oninput: (e) => { o.moznosti[j] = e.target.value; ul(); } })), popisek(`Jak dopadne ${P}`, h('textarea', { value: n.text, maxlength: 260, rows: 2, oninput: (e) => { n.text = e.target.value; ul(); } })), h('div', { class: 'male' }, popisek('Peníze + / −', vstup(n.ucinek, 'uspory', { vol: true })), popisek('Radost + / −', vstup(n.ucinek, 'radost', { vol: true })))); })),
       o.typ === 'text' && popisek('Správná odpověď, další uznávané odděl lomítkem', h('input', { value: o.spravne.join(' / '), oninput: (e) => { o.spravne = e.target.value.split('/').map((x) => x.trim()); ul(); } })),
       o.typ === 'odhad' && h('div', { class: 'male' }, popisek('Správné číslo', vstup(o, 'spravne', { inputmode: 'decimal' })), popisek('Jednotka', vstup(o, 'jednotka', { vol: true, placeholder: 'm, kg, Kč…' }))),

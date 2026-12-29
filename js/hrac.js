@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.4';
-import { h, $, pullitr, carky, bdeni, bodu, jmeni, penizky, cisloCz, hlaska, DEMO } from './ui.js?v=2.4';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.5';
+import { h, $, pullitr, carky, bdeni, bodu, jmeni, penizky, cisloCz, hlaska, DEMO } from './ui.js?v=2.5';
 
 const hlava = $('.hrac > header'), hl = $('.hrac main');
 const kod = cistyKod(location.hash.slice(1));
@@ -89,6 +89,7 @@ function obsah() {
         S.zolik && (vsazen === S.okruh.i ? h('p', {}, h('b', {}, 'Žolík vsazen. V tomto okruhu máte body dvakrát.')) : vsazen === null && [h('p', {}, 'Věříte si? Žolík zdvojnásobí body z celého okruhu. Máte jen jednoho.'), h('button', { onclick: () => K.posli({ t: 'zolik' }) }, 'Vsadit žolíka na tento okruh')])];
     }
     case 'vypraveni': return [h('p', { class: 'kdy' }, S.uvod.kdy), h('h1', {}, S.uvod.titulek), S.uvod.fakt && h('p', { class: 'pribeh' }, S.uvod.fakt), ucet(), h('p', { class: 'tlum' }, 'Moderátor vypráví. Za chvíli se tu objeví možnosti.')];
+    case 'dejiny': { const d = S.dejiny; return [h('p', { class: 'kdy' }, d.kdy.split(',')[0]), h('h1', {}, d.nazev), d.cislo && h('p', { class: 'cislo' }, d.cislo), h('p', {}, d.text), d.lekce && h('p', { class: 'lekce' }, h('b', {}, 'Co si z toho vzít: '), d.lekce)]; }
     case 'tabulka': return [h('h1', {}, 'Průběžné pořadí'), tabulka()];
     case 'scitani': return [h('h1', {}, 'Sčítáme čárky'), h('p', {}, 'Sledujte plátno.')];
     case 'finale': { const m = S.tymy.find((t) => t.id === ja.id); return [h('h1', {}, m.misto === 1 ? 'Vyhráli jste!' : `Konečné ${m.misto}. místo`), S.konce && h('p', { class: 'pribeh' }, S.konce[m.k]), ucet(true), tabulka()]; }
@@ -99,7 +100,7 @@ function obsah() {
 function kresli(sila) {
   kresliHlavu();
   // Při psaní odpovědi se obrazovka nesmí překreslit pod rukama, proto jen při skutečné změně.
-  const t = vHre(), p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, !!S?.pauza, S?.uvod?.k, !!S?.nasledky, S?.zivot && S.tymy.find((t) => t.id === ja?.id)?.zv, S?.spravne, S?.ok, t, ja?.zolik, chyba, !!obrazky[S?.ot?.k], ['tabulka', 'finale'].includes(S?.faze) && S.tymy, S?.faze === 'otazka' && Math.round(S.konec / 3000)]);
+  const t = vHre(), p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, !!S?.pauza, S?.uvod?.k, S?.dejiny?.k, !!S?.nasledky, S?.zivot && S.tymy.find((t) => t.id === ja?.id)?.zv, S?.spravne, S?.ok, t, ja?.zolik, chyba, !!obrazky[S?.ot?.k], ['tabulka', 'finale'].includes(S?.faze) && S.tymy, S?.faze === 'otazka' && Math.round(S.konec / 3000)]);
   if (!sila && p === podpis) return;
   const zam = document.activeElement?.tagName === 'INPUT' && document.activeElement.getAttribute('aria-label'), kde = zam && document.activeElement.selectionStart;
   podpis = p; hl.className = S?.ot && t && !S.pauza && ['otazka', 'stop', 'odhaleni', 'kontrola'].includes(S.faze) ? 'ot' : '';

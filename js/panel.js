@@ -1,7 +1,7 @@
 // Ovládání hry. Stejný panel používá správce i moderátor na telefonu.
-import { h, pullitr, jistota, bodu } from './ui.js?v=2.4';
+import { h, pullitr, jistota, bodu } from './ui.js?v=2.5';
 
-const FAZE = { lobby: 'Týmy se přihlašují', okruh: 'Úvod okruhu', vypraveni: 'Vyprávíte vy', otazka: 'Odpovídá se', stop: 'Odpovědi uzavřené', odhaleni: 'Správná odpověď je venku', kontrola: 'Procházíme odpovědi', tabulka: 'Průběžné pořadí', scitani: 'Sčítání', finale: 'Konec, vítěz vyhlášen' };
+const FAZE = { lobby: 'Týmy se přihlašují', okruh: 'Úvod okruhu', vypraveni: 'Vyprávíte vy', dejiny: 'Vysvětlete, co se tehdy dělo', otazka: 'Odpovídá se', stop: 'Odpovědi uzavřené', odhaleni: 'Správná odpověď je venku', kontrola: 'Procházíme odpovědi', tabulka: 'Průběžné pořadí', scitani: 'Sčítání', finale: 'Konec, vítěz vyhlášen' };
 let otevrene = {};
 
 export function panel(el, M, posli) {
@@ -16,10 +16,11 @@ export function panel(el, M, posli) {
   el.replaceChildren(...[
     h('div', { class: 'ted' },
       h('p', { class: 'tlum' }, [S.pauza ? `Pauza: ${S.pauza.text}` : S.zivot && S.faze === 'odhaleni' ? 'Přečtěte, jak to dopadlo' : FAZE[S.faze], S.okruh && !S.rozstrel && `${S.zivot ? 'kapitola' : 'okruh'} ${S.okruh.i + 1}/${S.okruh.z}`, ot && (S.rozstrel ? 'rozstřel' : `${S.zivot ? 'rozhodnutí' : 'otázka'} ${ot.i + 1}/${S.okruh.otazek}`)].filter(Boolean).join(', ')),
-      h('div', { class: 'zadani' }, sklo, h('h2', {}, ot ? ot.text : S.uvod ? S.uvod.titulek : S.okruh && S.faze === 'okruh' ? S.okruh.nazev : S.nazev)),
+      h('div', { class: 'zadani' }, sklo, h('h2', {}, ot ? ot.text : S.uvod ? S.uvod.titulek : S.dejiny ? S.dejiny.nazev : S.okruh && S.faze === 'okruh' ? S.okruh.nazev : S.nazev)),
       !ot && S.faze === 'okruh' && S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh),
       ot?.kdy && !S.rozstrel && h('p', { class: 'kdy' }, ot.kdy),
       S.uvod && [h('p', { class: 'kdy' }, S.uvod.kdy), h('p', { class: 'scenar' }, M.vypravej), h('p', {}, h('b', {}, 'Možnosti: '), M.moznosti.join(' / ')), S.uvod.fakt && h('p', { class: 'tlum' }, 'Na plátně: ' + S.uvod.fakt), M.poznamka && h('p', { class: 'tlum' }, 'Zdroje: ' + M.poznamka)],
+      S.dejiny && [S.dejiny.cislo && h('p', { class: 'cislo' }, S.dejiny.cislo), h('p', { class: 'scenar' }, S.dejiny.text, S.dejiny.lekce && [h('br', {}), h('br', {}), h('b', {}, S.dejiny.lekce)]), M.poznamka && h('p', { class: 'tlum' }, 'Zdroje: ' + M.poznamka)],
       M.volby && h('ol', { class: 'volby' }, M.volby.map((v, i) => h('li', {}, h('b', {}, `${'ABCDEF'[i]}: ${v.m}`), S.faze !== 'otazka' && [h('p', {}, v.n), h('small', { class: 'tlum' }, v.kdo.length ? v.kdo.join(', ') : 'nikdo')]))),
       ot && !M.volby && h('div', { class: 'spravne' }, h('b', {}, M.spravne), M.poznamka && h('p', {}, 'Poznámka: ' + M.poznamka), M.vysvetleni && h('p', {}, M.vysvetleni)),
       ot && h('p', {}, `Odpovědělo ${od} z ${ma}.`, S.faze === 'otazka' && neodp.length > 0 && neodp.length <= 6 ? ` Čeká se na: ${neodp.join(', ')}.` : ''),

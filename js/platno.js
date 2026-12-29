@@ -1,5 +1,5 @@
-import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.4';
-import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, jmeni, penizky, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.4';
+import { klient, cistyKod, peknyKod, povoleny } from './spojeni.js?v=2.5';
+import { h, $, pullitr, carky, qr, adresa, bdeni, bodu, jmeni, penizky, tymu, cisloCz, cas, DEMO } from './ui.js?v=2.5';
 
 const P = $('.platno'), hlava = $('header', P), hl = $('main', P), kod = cistyKod(location.hash.slice(1));
 let S = null, pohled = 'auto', cislo = null, obrazky = {}, podpis = '', spoj = {}, K, zvuk = null;
@@ -30,9 +30,9 @@ const sklenice = () => { const g = pullitr(); g.nastav(S.konec - Date.now(), S.c
 function otazka() {
   const o = S.ot, odhal = 'spravne' in S, ven = [];
   if (o.kdy && !S.rozstrel) ven.push(h('p', { class: 'kdy' }, o.kdy));
-  ven.push(h('div', { class: 'zadani' }, S.faze === 'otazka' && sklenice(), h('h1', { class: o.text.length > 90 || o.obr ? 'dlouha' : '' }, o.text), o.obr && obrazky[o.k] && h('img', { class: 'fotka', src: obrazky[o.k], alt: '' })));
+  ven.push(h('div', { class: 'zadani' }, S.faze === 'otazka' && sklenice(), h('h1', { class: o.text.length > 90 || o.obr ? 'dlouha' : '' }, S.nasledky ? 'Jak to dopadlo' : o.text), o.obr && obrazky[o.k] && h('img', { class: 'fotka', src: obrazky[o.k], alt: '' })));
   if (o.typ === 'volba') {
-    ven.push(h('div', { class: 'mrizka' + (S.nasledky ? ' nasl' : '') }, o.moznosti.map((m, i) => h('div', { class: S.nasledky && !S.pocty[i] ? 'nikdo' : '' }, h('span', { class: 'tacek' }, 'ABCDEF'[i]), h('span', {}, m, S.nasledky && h('small', {}, S.nasledky[i])), S.pocty && h('span', { class: 'pocet' }, S.pocty[i] + '×')))));
+    ven.push(h('div', { class: 'mrizka' + (S.nasledky ? ' nasl' : '') }, o.moznosti.map((m, i) => h('div', { class: S.nasledky && !S.pocty[i] && S.pocty.some(Boolean) ? 'nikdo' : '' }, h('span', { class: 'tacek' }, 'ABCDEF'[i]), h('span', {}, m, S.nasledky && h('small', {}, S.nasledky[i])), S.pocty && h('span', { class: 'pocet' }, S.pocty[i] + '×')))));
     if (!S.nasledky) ven.push(h('p', { class: 'velka tlum', id: 'odpovedelo' }, ''));
     return ven;
   }
@@ -56,6 +56,7 @@ function obsah() {
     case 'lobby': return [vstupenka(S.nazev)];
     case 'okruh': return [h('p', { class: 'velka tlum' }, `${S.okruh.i + 1}. ${S.zivot ? 'kapitola' : 'okruh'} z ${S.okruh.z}`), h('h1', { class: 'obr' }, S.okruh.nazev), S.okruh.pribeh && h('p', { class: 'pribeh' }, S.okruh.pribeh), S.zivot ? h('p', { class: 'velka tlum' }, 'Každý tým má svého Jardu. Počítají se peníze i radost.') : h('p', { class: 'velka' }, `Ve hře je ${bodu(S.okruh.bodu)}.${S.zolik ? ' Teď můžete v telefonu vsadit žolíka, body se zdvojnásobí.' : ''}`), h('div', { class: 'jmena', id: 'zolici' })];
     case 'vypraveni': return [h('p', { class: 'kdy' }, S.uvod.kdy), h('h1', { class: 'obr' }, S.uvod.titulek), S.uvod.fakt && h('p', { class: 'pribeh' }, S.uvod.fakt), h('p', { class: 'velka tlum' }, 'Poslouchejte moderátora, za chvíli rozhodujete.')];
+    case 'dejiny': { const d = S.dejiny; return [h('p', { class: 'kdy' }, `${d.kdy.split(',')[0]}: co se tehdy dělo`), h('h1', { class: 'obr' }, d.nazev), d.cislo && h('p', { class: 'cislo' }, d.cislo), h('p', { class: 'pribeh' }, d.text), d.lekce && h('p', { class: 'lekce' }, h('b', {}, 'Co si z toho vzít: '), d.lekce)]; }
     case 'tabulka': return [h('h1', {}, 'Průběžné pořadí'), listky(S.tymy)];
     case 'scitani': return [h('h1', { class: 'obr' }, 'Sčítáme čárky…')];
     case 'finale': return [h('h1', {}, 'Konečné pořadí'), listky(S.tymy, true), S.konce && S.tymy.length > 0 && S.tymy.length <= 16 && h('p', { class: 'pribeh' }, `${S.tymy[0].jm}: ${S.konce[S.tymy[0].k]}`)];
@@ -64,9 +65,9 @@ function obsah() {
 }
 
 function kresli() {
-  const p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, S?.uvod, !!S?.nasledky, S?.pocty, S?.spravne, S?.ok, !!S?.pauza, pohled, !!obrazky[S?.ot?.k], S?.faze === 'otazka' && Math.round(S.konec / 3000), (pohled !== 'auto' || ['lobby', 'nic', 'tabulka', 'finale'].includes(S?.faze)) && S?.tymy.map((t) => [t.jm, t.b])]);
+  const p = JSON.stringify([S?.hra, S?.faze, S?.ot?.k, S?.uvod, S?.dejiny, !!S?.nasledky, S?.pocty, S?.spravne, S?.ok, !!S?.pauza, pohled, !!obrazky[S?.ot?.k], S?.faze === 'otazka' && Math.round(S.konec / 3000), (pohled !== 'auto' || ['lobby', 'nic', 'tabulka', 'finale'].includes(S?.faze)) && S?.tymy.map((t) => [t.jm, t.b])]);
   if (p !== podpis) { podpis = p; hl.replaceChildren(...obsah().filter(Boolean)); }
-  hlava.replaceChildren(h('span', {}, S?.nazev || 'Hospodský kvíz'), (S?.uvod && pohled === 'auto' && h('span', {}, S.okruh.nazev)) || '', S?.ot && pohled === 'auto' && h('span', {}, S.rozstrel ? 'Rozstřel o první místo' : S.zivot ? S.okruh.nazev : `${S.okruh.nazev}, otázka ${S.ot.i + 1} z ${S.okruh.otazek}`) || '', h('span', { class: 'pravo stav ' + (spoj.hostitel ? '' : spoj.uzly ? 'cast' : 'ne') }, spoj.hostitel ? (cislo ? `Plátno ${cislo}` : '') : 'Obnovuji spojení'));
+  hlava.replaceChildren(h('span', {}, S?.nazev || 'Hospodský kvíz'), ((S?.uvod || S?.dejiny) && pohled === 'auto' && h('span', {}, S.okruh.nazev)) || '', S?.ot && pohled === 'auto' && h('span', {}, S.rozstrel ? 'Rozstřel o první místo' : S.zivot ? S.okruh.nazev : `${S.okruh.nazev}, otázka ${S.ot.i + 1} z ${S.okruh.otazek}`) || '', h('span', { class: 'pravo stav ' + (spoj.hostitel ? '' : spoj.uzly ? 'cast' : 'ne') }, spoj.hostitel ? (cislo ? `Plátno ${cislo}` : '') : 'Obnovuji spojení'));
   const o = $('#odpovedelo'); if (o) { const od = S.tymy.filter((t) => t.od).length, z = S.rozstrel ? S.rozstrel.length : S.tymy.length; o.textContent = S.faze === 'stop' ? 'Odpovědi jsou uzavřené.' : `Odpovědělo ${od} z ${z}`; }
   const z = $('#zolici'); if (z) z.replaceChildren(...S.tymy.filter((t) => t.z).map((t) => h('span', {}, 'Žolík: ' + t.jm)));
 }
@@ -80,7 +81,7 @@ else {
       const drive = S?.faze + (S?.ot?.k || ''); S = z.S;
       if (S.zbyva !== undefined) S.konec = Date.now() + S.zbyva;
       if (S.pauza?.zbyva) S.pauzaDo = Date.now() + S.pauza.zbyva;
-      if (S.faze + (S.ot?.k || '') !== drive) { if (S.faze === 'otazka') pip(520, .3); if ('spravne' in S || S.nasledky) { pip(660, .15); setTimeout(() => pip(880, .35), 140); } if (S.ot?.obr && !obrazky[S.ot.k]) setTimeout(() => { if (S.ot?.obr && !obrazky[S.ot.k]) K.posli({ t: 'obr?', k: S.ot.k }); }, 2500); }
+      if (S.faze + (S.ot?.k || '') !== drive) { if (S.faze === 'otazka') pip(520, .3); if ('spravne' in S || S.nasledky || S.dejiny) { pip(660, .15); setTimeout(() => pip(880, .35), 140); } if (S.ot?.obr && !obrazky[S.ot.k]) setTimeout(() => { if (S.ot?.obr && !obrazky[S.ot.k]) K.posli({ t: 'obr?', k: S.ot.k }); }, 2500); }
     } else if (z.t === 'obr') obrazky = { [z.k]: z.data };
     else if (z.t === 'platno') { pohled = z.pohled; cislo = z.cislo; }
     kresli();
